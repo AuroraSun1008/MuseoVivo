@@ -57,6 +57,7 @@ function room(id){
        ${btn('voice',t('朗读讲解','Read aloud'),g('voice'))}
        ${btn('pause',t('暂停','Pause'),g('pause'))}
        <span class="turn-count"></span>
+       ${btn('earlier',t('回看上一句','Previous comment'),g('prev'))}
        ${btn('more',t('下一句','Next comment'),g('next'))}
       </div>
       <p aria-live="polite" class="spoken"></p>
@@ -66,7 +67,7 @@ function room(id){
     </div>
     <div class="foot-left">
      ${btn('chat',staticGallery?t('看对话','Read the discussion'):t('发问或看对话','Ask or read the discussion'),g('ask')+`<span>${staticGallery?t('导览','Guide'):t('聊一聊','Talk to them')}</span>`,'glass ask-them')}
-     ${btn('moreInfo',t('讲解与原作信息','Work & sources'),'<i>i</i>','glass')}
+     ${btn('moreInfo',t('作品导赏','Art guide'),t('作品导赏','Art guide'),'glass museum-open')}
     </div>
     <div class="foot-right">
      ${btn('prev',t('上一件','Previous work'),g('prev'),'glass')}
@@ -220,20 +221,25 @@ function hint(msg){
  tipTimer=setTimeout(()=>tip.classList.remove('visible'),3300);
 }
 function scheduleRead(){
+ view?.querySelectorAll('.considering').forEach(el=>el.classList.remove('considering'));
  clearTimeout(timer);readAloud.cancel();
- if(!on||paused||view.classList.contains('quiet')||!queue.length||!$v('.study').hidden)return;
+ if(!on||blocked()||paused||view.classList.contains('quiet')||!queue.length||!$v('.study').hidden)return;
  const message=queue[index];
  if(!message)return;
  function advance(){
   if(!on||paused)return;
-  if(index+1<queue.length){index++;showMessage()}else waiting=true;
+  if(index+1<queue.length){
+    const actor=$v('[data-actor="'+queue[index+1].speaker+'"]');
+    actor?.classList.add('considering');
+    timer=setTimeout(()=>{actor?.classList.remove('considering');index++;showMessage()},560);
+   }else waiting=true;
  }
  if(listen){
   readAloud.speak(message.text,lang,(error)=>{
    if(error){listen=false;syncPlay();toast(t('本机缺少可用朗读声音。','A reading voice is unavailable on this device.'));scheduleRead()}
    else timer=setTimeout(advance,680);
   });
- }else timer=setTimeout(advance,Math.min(36000,Math.max(6500,message.text.length*(lang?82:215))));
+ }else timer=setTimeout(advance,Math.min(36000,Math.max(4200,message.text.length*(lang?66:176))));
 }
 function syncPlay(){
  $v('[data-view=voice]').setAttribute('aria-pressed',String(listen));
@@ -258,11 +264,17 @@ function showMessage(){
  $v('.spoken').textContent=text;$v('.spoken').scrollTop=0;
  const turns=th.guideBusy?.[lang]?Math.max(queue.length,party(work).length):Math.max(queue.length,1);
  $v('.turn-count').textContent=msg?(index+1)+' / '+turns:'';
+ $v('[data-view=earlier]').hidden=queue.length<2;
+ $v('[data-view=earlier]').disabled=index===0;
  $v('[data-view=more]').hidden=queue.length<2;
+ const replay=index===queue.length-1;
+ const nextButton=$v('[data-view=more]');
+ nextButton.title=nextButton.ariaLabel=replay?t('重播讨论','Replay discussion'):t('下一句','Next comment');
+ nextButton.innerHTML=replay?'↻':g('next');
  $v('.reply-engine').textContent=!msg?'':msg.provider==='openai'?'OpenAI':msg.provider==='local'?t('本机 AI','Local AI'):t('预写','Written');
  $v('.voices').querySelectorAll('.standing').forEach(el=>el.classList.toggle('talking',el.dataset.actor===speaker));
  syncPlay();positionTail();
- const key=speaker+text;
+ const key=index+speaker+text;
  if(lastMessage!==key){
   waiting=false;lastMessage=key;
   if(!motion.matches)bubble.animate([{opacity:0,transform:'translateY(15px) scale(.91)'},{opacity:1,transform:'translateY(-2px) scale(1.015)',offset:.78},{opacity:1,transform:'none'}],{duration:390,easing:'ease-out'});
@@ -392,17 +404,38 @@ async function adjacent(dir){
  finally{swapping=false}
 }
 function peek(){
+ clearTimeout(timer);readAloud.cancel();
+ drawer.addEventListener('close',scheduleRead,{once:true});
  const art=ART[work],s=art.spots[point[work]];
- const source=/^https?:\/\//i.test(art.link||'')?
-   `<a class="work-link" href="${esc(art.link)}" target="_blank" rel="noreferrer">${text(art.museum)||t('馆藏来源','Collection source')} ${icon('link')}</a>`:'';
- const note=t('你看到的全图和局部来自同一张原图。','The view and details use the same source image.')+' '+vision.statusText(work,getThread(work));
- panel(t('作品与讲解','About this work'),`<h3>${text(art.title)}</h3><p>${desc(art)}</p>
- ${art.description?`<p>${text(art.description)}</p>`:''}
- ${source}
- <p>${text(s.observation)}</p>
- <p>${note} ${t('艺术家发言为虚构演绎。朗读使用设备声音。','Artist comments are imagined. Narration uses a device voice.')}</p>
+ const info=museumNotes[work],maker=art.creator||work;
+ const author=biographies[maker]||GUESTS[maker];
+ const label=work==='dada_fountain'?t('费城艺术博物馆','Philadelphia Museum of Art'):text(art.museum);
+ const links={leonardo:'https://www.louvre.fr/en/explore/the-palace/from-the-mona-lisa-to-the-wedding-feast-at-cana',monet:'https://publications.artic.edu/renoir/reader/monet/section/135621'};
+ const stops=art.spots.map((item,n)=>{
+  const question=info?.[n+2]?.slice(-2)||item.question;
+  return `<button class="museum-stop" aria-pressed="${n===step}" data-look-at="${n}">
+   <img alt="" src="${esc(workSrc(work))}" style="object-position:${item.x}% ${item.y}%;transform-origin:${item.x}% ${item.y}%">
+   <span><b>${n===3?t('你选的点','Your spot'):text(item.label)}</b>${text(question)}</span><span>↗</span></button>`;
+ }).join('');
+ panel(t('作品导赏','Art guide'),`<section class="museum-guide">
+ <h3>${text(art.title)}</h3><small>${desc(art)}${art.medium?' · '+esc(art.medium):''}</small>
+ ${info?`<h4>${work==='pm_carlton'?t('设计档案摘要','Design archive summary'):t('馆方资料摘要','Museum notes · paraphrased')}</h4><p>${esc(info[lang])}</p>`:''}
+ ${/^https:\/\//.test(art.link||'')?`<a class="work-link" href="${esc(art.link)}" target="_blank" rel="noreferrer">${info?label:t('作品来源','Source')+' · '+label} ↗</a>`:''}
+ ${links[work]?`<a class="work-link" href="${links[work]}" target="_blank" rel="noreferrer">${t('馆方专文','Museum essay')} ↗</a>`:''}
+ ${author?.evidence?`<details><summary>${t('认识作者','Meet the artist')} · ${text(PEOPLE[maker].name)}</summary><p>${text(author.evidence)}</p><a class="work-link" href="${esc(author.url)}" target="_blank" rel="noreferrer">${esc(author.source)} ↗</a></details>`:''}
+ <h4>${t('画外 · 点选鉴赏点','Museo Vivo · Explore details')}</h4>
+ ${!info&&art.description?`<p>${text(art.description)}</p>`:''}
+ <small>${t('点选后放大细节，听同行者讨论。','Choose a detail to zoom in and hear your companions.')}</small>
+ ${stops}
  <button class="text-btn" data-expand="${esc(work)}">${t('查看原图','View original')}${icon('zoom')}</button>
- <div class="cast">${party(work).map(id=>`<button class="cast-member" data-profile="${id}">${face(id)}${l(PEOPLE[id].name)}</button>`).join('')}</div>`);
+ <h4>${t('同行者 · 虚构对谈','Companions · Imagined dialogue')}</h4>
+ <div class="cast">${party(work).map(id=>`<button class="cast-member" data-profile="${id}">${face(id)}${l(PEOPLE[id].name)}</button>`).join('')}</div>
+ <p>${vision.statusText(work,getThread(work))}</p></section>`);
+ drawer.scrollTop=0;
+ drawer.querySelectorAll('[data-look-at]').forEach(b=>b.onclick=()=>{
+  drawer.close();const n=Number(b.dataset.lookAt);
+  select(n);index=0;paused=false;lastMessage='';chat(work);
+ });
 }
 function action(k){
  if(!on)return;
@@ -444,7 +477,8 @@ function action(k){
   case 'forward':next();break;
   case 'voice':listen=!listen;paused=false;syncPlay();scheduleRead();break;
   case 'pause':paused=!paused;syncPlay();scheduleRead();break;
-  case 'more':if(queue.length){index=(index+1)%queue.length;lastMessage='';showMessage()}break;
+  case 'earlier':if(index>0){paused=true;index--;lastMessage='';showMessage()}break;
+  case 'more':if(queue.length){if(index===queue.length-1)paused=false;index=(index+1)%queue.length;lastMessage='';showMessage()}break;
  }
 }
 document.addEventListener('click',e=>{

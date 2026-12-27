@@ -216,3 +216,46 @@ html.in-gallery #header .brand{visibility:hidden}
 .showing .v-guide .reply-meta .explain{white-space:nowrap;padding:3px 0}
 .showing .v-guide .reply-meta .critique{border-bottom:1px solid currentColor}
 .visit-room .reply-meta [hidden]{display:none}
+
+#artists .company-controls{display:flex;gap:10px;align-items:center;margin:14px auto 0}
+.company-controls button{font:inherit;color:inherit;min-height:36px}
+.company-controls button:not(#company-mode){font-size:20px;border:1px solid #79604d66;border-radius:50%;width:36px}
+.company-controls button:disabled{opacity:.32}
+#company-mode{margin-left:auto;font-size:14px;border-bottom:1px solid currentColor}
+#artists #company-row.single{display:flex;flex-wrap:nowrap;overflow:auto hidden;width:100%;max-width:100%;margin:0 auto 8px;gap:clamp(12px,1.9vw,32px);padding:30px 0 18px;scrollbar-width:thin;scrollbar-color:#9c593c #46301d1a;overscroll-behavior-x:contain;cursor:grab;user-select:none}
+#company-row.single .guest{flex:0 0 clamp(109px,13vw,174px)}
+#company-row.single .guest .arch{width:100%;margin:auto}
+#company-row.single .guest[hidden],.company-controls [hidden],.bubble-top button[hidden]{display:none}
+#company-row.single:active{cursor:grabbing}
+#company-row.single .guest .portrait strong{font-size:clamp(16px,1.45vw,23px)}
+.visit-room.showing .foot-left .glass.museum-open{width:auto;white-space:nowrap;padding:0 14px;font-size:14px}
+@media(max-width:650px){
+ .visit-room.showing .foot-left .glass.museum-open{padding:0 10px;font-size:12px}
+ .visit-room.showing .foot-left .ask-them span{display:none}
+ .visit-room.showing .foot-left .ask-them{width:38px;padding:0}
+ .visit-room .who{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+ .visit-room .turn-count{flex-shrink:0}
+ .visit-room .bubble-top button{flex-shrink:0}
+}
+.visit-room .bubble-top button:disabled{opacity:.35}
+.visit-room .standing.considering:before{content:'•••';position:absolute;top:0;right:0;border-radius:18px;background:#fff9e9;color:#74391f;padding:3px 8px;letter-spacing:.08em;animation:thinking .56s both;z-index:4}
+@keyframes thinking{from{transform:translateY(10px);opacity:0}40%,80%{opacity:1}to{transform:translateY(-10px);opacity:0}}
+#drawer .museum-guide h3{font-size:clamp(24px,5vw,35px);line-height:1.22;margin-bottom:10px;overflow-wrap:anywhere}
+#drawer .museum-guide p{line-height:1.78;margin:10px 0 14px;font-size:16px}
+#drawer .museum-guide small{display:block;line-height:1.65;color:#635744;margin-bottom:12px}
+#drawer .museum-guide h4{font-size:17px;letter-spacing:.02em;margin-top:23px}
+.museum-guide details{margin:18px 0;border-block:1px solid #50453044;padding:12px 0}
+.museum-guide summary{cursor:pointer;font-weight:600}
+.museum-guide .work-link{margin-right:10px;font-size:14px}
+.museum-stop{display:grid;width:100%;grid-template-columns:56px 1fr 20px;gap:14px;align-items:center;text-align:left;border-top:1px solid #50453044;padding:14px 0;line-height:1.55;font-size:14px}
+.museum-stop img{width:56px;height:60px;object-fit:cover;clip-path:inset(0)}
+.museum-stop b{display:block;font-size:16px}
+.museum-stop:is(:hover,[aria-pressed=true]){color:#96391e}
+.museum-guide .text-btn{margin-top:16px}
+
+
+#artists #company-row[hidden],#artists #readings:not([hidden])+.company-controls{display:none}
+#artists #company-row.single{scroll-snap-type:x proximity}
+#artists #company-row.single:active{scroll-snap-type:none}
+#company-row.single .guest{scroll-snap-align:start}
+@media(max-width:650px){#company-row.single .guest{flex-basis:calc((100% - 24px)/3)}}

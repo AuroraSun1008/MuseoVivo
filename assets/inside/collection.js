@@ -357,8 +357,9 @@ function attach(m,img){
  const id=m.id;
  if(ART[id])return;
  const source=m.source==='personal'?'My collection':m.museum;
- const spots=samplePainting(img);
- ART[id]={custom:true,image:m.image,link:/^https:\/\//.test(m.url)?m.url:'',
+ const stops=museumNotes[id]?.slice(2);
+ const spots=stops?stops.map(([x,y,zh,en,q,r])=>({...spotAt(img,x,y),label:[zh,en],question:[q,r]})):samplePainting(img);
+ ART[id]={custom:true,creator:m.creator,image:m.image,link:/^https:\/\//.test(m.url)?m.url:'',
   title:[m.titleZh||m.title,m.title],full:[m.artistZh||m.artist||'作者未填',m.artist||'Artist unknown'],
   medium:m.medium||'',date:[m.dateZh||(m.date?zhDate(m.date):''),m.date||''],museum:[m.museumZh||labels[m.source]||source,source],
   description:[m.descriptionZh||m.description||'',m.description||''],ratio:img.naturalWidth/img.naturalHeight,focus:'50% 50%',spots};

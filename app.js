@@ -171,7 +171,12 @@ function people(){
   ${Object.entries(disciplines).map(([key,labels])=>`<button data-discipline="${key}" aria-pressed="${key===discipline}">${l(labels)} <sup>${roster.filter(id=>inDiscipline(id,key)).length}</sup></button>`).join('')}
  </div>
  <div id="readings" hidden></div>
- <div class="portraits">${roster.map(id=>{
+ <div class="company-controls">
+  <button id="company-prev" aria-label="${t('上一组艺术家','Previous artists')}">←</button>
+  <button id="company-next" aria-label="${t('下一组艺术家','Next artists')}">→</button>
+  <button id="company-mode" aria-controls="company-row"></button>
+ </div>
+ <div class="portraits" id="company-row">${roster.map(id=>{
    const a=PEOPLE[id];
    return `<div class="guest" ${inDiscipline(id)?'':'hidden'}><button class="portrait" data-person="${id}" aria-pressed="${chosen.includes(id)}">
     <span class="arch">${face(id)}<span class="greeting">${a.greeting}</span><span class="tick">${icon('check')}</span></span>
@@ -183,6 +188,7 @@ function people(){
  </div><p class="fine">${t('点艺术家名字下的链接查看史料。角色对话均为虚构。','Follow the links beneath each name for artist notes. All conversations are imagined.')}</p>
  </div>`;
  modernReadings.mount();
+ mountCompany();
  updateSelection();
 }
 function updateSelection(){
@@ -291,7 +297,7 @@ function initialLines(id){
  if(th.opening&&th.lines.length)return th.opening;
  if(th.guides?.[lang])return th.guides[lang];
  const s=ART[id].spots[point[id]];
- return party(id).map((speaker,i)=>{
+ const turns=party(id).map((speaker,i)=>{
   const study=window.galleryStudies[speaker];
   const original=s.voices[speaker];
   if(ART[id].custom||point[id]===3||!study)return {speaker,text:l(original||study||GUESTS[speaker].reading)};
@@ -301,6 +307,7 @@ function initialLines(id){
   const anchor=i===0?l(s.observation):t('再看'+s.label[0]+'。','Look again at this detail.');
   return {speaker,text:anchor+t('',' ')+l(study)};
  });
+ return exchange(id,s,turns);
 }
 function lineHtml(line,idx){
  const user=line.speaker==='user';
@@ -784,6 +791,7 @@ document.addEventListener('click',e=>{
    $$('[data-discipline]').forEach(el=>el.setAttribute('aria-pressed',el===b?'true':'false'));
    $$('.guest [data-person]').forEach(el=>el.closest('.guest').hidden=!inDiscipline(el.dataset.person));
    modernReadings.mount();
+   $('#company-row').resetGroup();
    measure();
  }
  if(d.change){

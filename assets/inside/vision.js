@@ -53,12 +53,12 @@ const vision=(()=>{
    if(!permitted(id))throw Error('private');
    const drawing=id!=='salon',a=ART[id],spot=drawing?a.spots[point[id]]:null;
    const body={speakers,lang:language?'en':'zh',kind:!drawing?'salon':personal(id)?'personal':'art',work:id,
-     permission:personal(id)&&grants.has(id),intro:!question,question,history:history.slice(-14).map(({speaker,text})=>({speaker,text}))};
+     permission:personal(id)&&grants.has(id),intro:!question,exchange:!question&&drawing&&speakers.length>1,question,history:history.slice(-14).map(({speaker,text})=>({speaker,text}))};
    if(drawing){
      body.free_point=point[id]===3;
      if(body.free_point&&spot.sampleHex)body.sample_srgb=spot.sampleHex;
      body.label={title:a.title[language],artist:a.full[language],museum:a.museum[language],date:a.date[language],
-        medium:a.medium||'',note:a.description?.[language]||'',detail:spot.label[language]};
+        medium:a.medium||'',note:museumNotes[id]?.[language]||a.description?.[language]||'',detail:spot.label[language]};
      Object.assign(body,await images(id,spot));
    }
    if(publicGuide){
@@ -68,7 +68,8 @@ const vision=(()=>{
      signal:AbortSignal.timeout(35000),body:JSON.stringify(body)});
    const data=await response.json();
    if(!response.ok||data.provider!=='openai'||!Array.isArray(data.lines))throw Error(data.problem||'network');
-   if(data.lines.length!==speakers.length||data.lines.some((r,i)=>r.speaker!==speakers[i]||typeof r.text!=='string'||!r.text))throw Error('incomplete');
+   const order=body.exchange&&data.lines.length===speakers.length+1?[...speakers,speakers[0]]:speakers;
+   if(data.lines.length!==order.length||data.lines.some((r,i)=>r.speaker!==order[i]||typeof r.text!=='string'||!r.text))throw Error('incomplete');
    return data.lines.map(line=>({...line,provider:'openai',caption:data.caption||''}));
  }
  function disclosure(id){
