@@ -211,3 +211,8 @@ html.in-gallery #header .brand{visibility:hidden}
 .allow-vision{display:block;color:#6f341c;text-decoration:underline;text-underline-offset:3px;font-size:13px;padding-block:6px}
 .visit-room .study .details button{flex-shrink:0}
 
+
+@media(min-height:650px){.visit-room .bubble .spoken{max-height:min(11em,22svh)}}
+.showing .v-guide .reply-meta .explain{white-space:nowrap;padding:3px 0}
+.showing .v-guide .reply-meta .critique{border-bottom:1px solid currentColor}
+.visit-room .reply-meta [hidden]{display:none}

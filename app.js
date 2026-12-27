@@ -291,14 +291,16 @@ function initialLines(id){
  if(th.opening&&th.lines.length)return th.opening;
  if(th.guides?.[lang])return th.guides[lang];
  const s=ART[id].spots[point[id]];
- if(!ART[id].custom&&party(id).some(key=>PEOPLE[key].discipline&&!s.voices[key])){
-  const img=$('#work-'+id+' [data-flat-art]');
-  if(img?.naturalWidth){
-   const hints=window.spotAt(img,s.x,s.y);
-   for(const key of roster)if(!s.voices[key]&&PEOPLE[key].discipline&&hints.voices[key])s.voices[key]=hints.voices[key];
-  }
- }
- return party(id).map(speaker=>({speaker,text:l(s.voices[speaker]||GUESTS[speaker].reading)}));
+ return party(id).map((speaker,i)=>{
+  const study=window.galleryStudies[speaker];
+  const original=s.voices[speaker];
+  if(ART[id].custom||point[id]===3||!study)return {speaker,text:l(original||study||GUESTS[speaker].reading)};
+  const close=closeStudies[id]?.[point[id]];
+  if(close&&speaker===id)return {speaker,text:l(close)};
+  if(speaker==='duchamp'&&id==='vermeer'&&!point[id])return {speaker,text:l(original)};
+  const anchor=i===0?l(s.observation):t('再看'+s.label[0]+'。','Look again at this detail.');
+  return {speaker,text:anchor+t('',' ')+l(study)};
+ });
 }
 function lineHtml(line,idx){
  const user=line.speaker==='user';

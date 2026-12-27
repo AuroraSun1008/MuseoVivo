@@ -60,7 +60,7 @@ function room(id){
        ${btn('more',t('下一句','Next comment'),g('next'))}
       </div>
       <p aria-live="polite" class="spoken"></p>
-      <div class="reply-meta"><button data-view="explain" class="explain">${staticGallery?t('查看解读','Read notes'):t('这句话怎么理解？','What do you mean?')} ${g('arrow')}</button>${sentenceButton()}<span class="reply-engine"></span></div>
+      <div class="reply-meta"><button data-view="explain" class="explain">${staticGallery?t('查看解读','Read notes'):t('讲简单点','Simpler')}</button><button class="explain deeper" data-view="deeper" hidden>${t("深入看","Go deeper")}</button>${sentenceButton()}<span class="reply-engine"></span><button class="explain critique" data-view="critique" hidden>${t("AI 带看","AI guide")}</button></div>
       <div class="tail"></div>
      </div>
     </div>
@@ -233,7 +233,7 @@ function scheduleRead(){
    if(error){listen=false;syncPlay();toast(t('本机缺少可用朗读声音。','A reading voice is unavailable on this device.'));scheduleRead()}
    else timer=setTimeout(advance,680);
   });
- }else timer=setTimeout(advance,Math.min(16800,Math.max(5400,message.text.length*(lang?55:177))));
+ }else timer=setTimeout(advance,Math.min(36000,Math.max(6500,message.text.length*(lang?82:215))));
 }
 function syncPlay(){
  $v('[data-view=voice]').setAttribute('aria-pressed',String(listen));
@@ -246,6 +246,10 @@ function showMessage(){
  if(mode==='detail'&&step===3)$v('.view-name').textContent=l(spotInfo(work).detail);
  let speaker=msg?.speaker||th.guideBusy?.[lang]||th.busy||party(work)[0];
  $v('.explain').hidden=!msg;
+ $v('.deeper').hidden=!msg||staticGallery;
+ const offer=!!(msg&&publicGuide&&vision.permitted(work)&&!th.lines.length&&!th.guides?.[lang]);
+ $v('.critique').hidden=!offer;
+ $v('.reply-engine').hidden=offer;
  $v('.save-line').hidden=!msg;
  if(msg)window.quoteJournal?.mark($v('.save-line'),work,msg);
  const text=msg?.text||t('正在看这处细节…','Taking a closer look…');
@@ -415,11 +419,13 @@ function action(k){
    drawer.addEventListener('close',scheduleRead,{once:true});
    break;
   }
+  case 'critique':beginGuide(work,true);break;
+  case 'deeper':
   case 'explain':{
    if(staticGallery){showPanel(true);break}
    const msg=queue[index];if(!msg)break;
    const name=l(PEOPLE[msg.speaker].name),q=msg.text.slice(0,204);
-   const draft=t(name+'，你刚才说「'+q+'」。能不能用更简单的话，就着我选的这个细节解释一下？',name+', when you said “'+q+'”, what did you mean? Could you point to one detail and put it in simpler words?');
+   const draft=k==='deeper'?t(name+'，请沿着刚才的观察再深入一步。能从作品里找另一处细节支持或挑战你的判断吗？也请解释这种处理对整件作品的意义。',name+', take that reading further. What other detail supports or challenges it, and why does that choice matter to the work as a whole?'):t(name+'，你刚才说「'+q+'」。能不能用更简单的话，就着我选的这个细节解释一下？',name+', when you said “'+q+'”, what did you mean? Could you point to one detail and put it in simpler words?');
    getThread(work).to=msg.speaker;
    $v('[data-audience]').value=msg.speaker;
    const field=$v('input');
