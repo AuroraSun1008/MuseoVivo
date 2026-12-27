@@ -805,3 +805,13 @@ body{overflow-anchor:none}
  @keyframes float-left{to{margin-top:calc(-12px*(1 - var(--meet)));margin-left:calc(9px*(1 - var(--meet)))}}
  @keyframes float-right{to{margin-top:calc(12px*(1 - var(--meet)));margin-right:calc(9px*(1 - var(--meet)))}}
 }
+
+.stage:lang(zh) #subheading{line-height:1.46;letter-spacing:.01em;max-width:none;text-wrap:balance}
+@media(max-width:760px) and (orientation:portrait){
+ .stage:lang(zh) #subheading{font-size:clamp(21px,6.15vw,29px);margin:12px 0 22px;white-space:pre-line}
+ .stage:lang(zh) .reveal-title{top:59%}
+ .stage:lang(zh) #intro{line-height:1.5}
+ .wing:lang(zh) .hero-letter p{line-height:1.4}
+ .wing:lang(zh) .note-list summary{line-height:1.55}
+ .wing:lang(zh) .art-label,.wing:lang(zh) .art-credit{line-height:1.45}
+}

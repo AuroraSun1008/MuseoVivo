@@ -139,7 +139,7 @@ function indexPage(){
  $('#playMotion').textContent=motion.matches?t('▶ 开启全站动效','▶ Enable motion'):t('▶ 播放开场','▶ Play intro');
  $('#playMotion').classList.toggle('offer',motion.matches);
  $('#threshold').textContent=l(chapters[0]);
- $('#subheading').textContent=t('同一件作品，二十八种看法。','Twenty-eight ways to see the same work.');
+ $('#subheading').textContent=t('同一件作品，\n二十八种看法。','Twenty-eight ways to see the same work.');
  $('#selectHere').innerHTML=t('选择同行者','Choose your company')+icon('down');
  $('#keyButton span').textContent=t('随机相遇','Surprise me');
  $('#palette').ariaLabel=t('切换油画与素描','Switch between paint and sketch');

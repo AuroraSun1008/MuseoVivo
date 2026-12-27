@@ -60,8 +60,8 @@
    --pot-y:calc(35.5% + 15% * var(--jar-centre) + var(--jar-offset) * 1svh);
  }
  #ceramics .kiln .kiln-stage{
-   width:min(calc(75vw + 18vw * var(--jar-centre)),calc(39svh + 31svh * var(--jar-centre)));
-   transform:translate3d(-50%,-50%,0) scale(calc(1 + .32 * var(--jar-close)));
+   width:min(calc(72vw + 16vw * var(--jar-centre)),calc(39svh + 31svh * var(--jar-centre)));
+   transform:translate3d(-50%,-50%,0) scale(calc(1 + .115 * var(--jar-close)));
  }
  #ceramics .kiln .hero-letter{left:var(--edge);top:59%;width:91%;transform:translateY(calc(var(--rise)*.5))}
  #ceramics .kiln .hero-letter i{display:none}

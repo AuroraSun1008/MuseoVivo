@@ -226,7 +226,7 @@
 @media(max-width:760px),(max-height:455px){
  .make-mark{left:var(--edge);bottom:3.7svh;font-size:12px;max-width:40%;text-align:left}
  :is(.w1,.w2) .sky-credit{max-width:52%;bottom:4.6svh}
- .leaf-stock{position:absolute;inset:-1px 0 0;pointer-events:none;background:var(--stock)}
+ .leaf-stock{display:none} /* The mobile leaf already paints its own paper. */
 }
 @media(prefers-reduced-motion:reduce){
  .pixel-guest,.make-mark{display:none}

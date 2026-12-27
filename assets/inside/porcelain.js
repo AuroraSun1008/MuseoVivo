@@ -216,7 +216,7 @@ window.porcelainMotion=(()=>{
     }`;
 
   function glaze(canvas,photo){
-    const gl=canvas.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:false,depth:false,powerPreference:'low-power'});
+    const gl=canvas.getContext('webgl',{alpha:true,preserveDrawingBuffer:true,antialias:false,premultipliedAlpha:false,depth:false,powerPreference:'low-power'});
     if(!gl)return;
     const program=gl.createProgram();
     function add(type,src){
@@ -267,7 +267,9 @@ window.porcelainMotion=(()=>{
     const button=document.createElement('button');
     const hint=document.createElement('button');
     const layer=document.createElement('canvas');
-    layer.width=W;layer.height=H;
+    // The texture stays at full resolution. Keep a smaller persistent framebuffer on phones.
+    const ratio=innerWidth<=760?.7:1;
+    layer.width=W*ratio;layer.height=H*ratio;
     stage.className='kiln-stage';
     button.className='kiln-jar';
     hint.className='kiln-hint';
@@ -299,7 +301,9 @@ window.porcelainMotion=(()=>{
         failed=!renderer;
       }
       const still=reduce.matches||!renderer;
-      photo.hidden=!still;layer.hidden=still;
+      // The clipped museum photograph remains behind the animation through
+      // tab changes, context loss and iOS compositor surface recycling.
+      photo.hidden=false;layer.hidden=still;
       button.disabled=still;
       sky.classList.toggle('kiln-still',still);
     }
@@ -309,7 +313,7 @@ window.porcelainMotion=(()=>{
       if(!initialized){prepare();initialized=true}
       const dt=last?Math.min(.065,(now-last)/1000):0;
       last=now;
-      if(!renderer||reduce.matches)at=0;
+      if(reduce.matches)at=0;
       else if(force)at=goal;
       else at+=Math.sign(goal-at)*Math.min(Math.abs(goal-at)*(1-Math.exp(-dt*12)),dt*2.15);
       if(Math.abs(goal-at)<.001)at=goal;
@@ -329,7 +333,9 @@ window.porcelainMotion=(()=>{
       const sheen=ramp(at,1.08,1.2)*(1-ramp(at,1.3,1.42));
       const beam=-1.2+2.4*ramp(at,1.08,1.42);
       light*=Math.exp(-dt*3.75);
-      renderer.draw(progress,light>sheen?aim:beam,Math.max(light,sheen*.75),pools);
+      const flash=Math.max(light,sheen*.75);
+      layer.hidden=progress>1.02&&flash<.005&&!busy;
+      if(!layer.hidden)renderer.draw(progress,light>sheen?aim:beam,flash,pools);
       hint.hidden=at<-.18||at>1.19;
       if(busy||light>.004||Math.abs(at-goal)>.0001)request();
       else last=0;
@@ -366,7 +372,7 @@ window.porcelainMotion=(()=>{
     button.addEventListener('pointerdown',respondToPoint,options);
     button.addEventListener('pointermove',respondToPoint,options);
     layer.addEventListener('webglcontextlost',e=>{
-      e.preventDefault();renderer=null;failed=true;initialized=false;request();
+      e.preventDefault();layer.hidden=true;renderer=null;failed=true;initialized=false;request();
     },options);
     layer.addEventListener('webglcontextrestored',()=>{
       initialized=false;failed=false;force=true;request();
