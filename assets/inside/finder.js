@@ -20,7 +20,7 @@
     dada:['达达与现成品','Dada & readymades'],postmodernism:['后现代主义','Postmodernism'], china:['中国画','Chinese painting'], japan:['日本版画','Japanese prints'],
     ceramics:['中国陶瓷','Ceramics'], sculpture:['世界雕塑','World sculpture'], figures:['中国造像','Chinese figures'], treasures:['中国器物','Objects']
   };
-  const live = new Set(staticGallery?[]:['all','aic','met']);
+  const live = new Set(staticHost?[]:['all','aic','met']);
   const svg = d => '<svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="'+d+'"/></svg>';
   const symbols = {
     search:svg('M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6'),
@@ -96,7 +96,7 @@
           <div class="find-source">
             <select aria-label="${t('选择馆藏','Choose collection')}">
               ${choices(['all','tour','personal'])}
-              <optgroup label="${staticGallery?t('馆藏选集','Collections'):t('可在线搜索','Online collections')}">${choices(['aic','met'])}</optgroup>
+              <optgroup label="${staticHost?t('馆藏选集','Collections'):t('可在线搜索','Online collections')}">${choices(['aic','met'])}</optgroup>
               <optgroup label=" ${t('更多来源','Other sources')}">${choices(['cma','louvre','mauritshuis','moma','nga','vgm','commons'])}</optgroup>
               <optgroup label="${t('按艺术家浏览','Browse by artist')}">${roster.map(k=>'<option value="'+k+'">'+esc(l(PEOPLE[k].full))+'</option>').join('')}</optgroup>
             </select>

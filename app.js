@@ -1,7 +1,8 @@
 'use strict';
 const $ = (s,root=document) => root.querySelector(s);
 const $$ = (s,root=document) => [...root.querySelectorAll(s)];
-const staticGallery=document.documentElement.dataset.hosting==='static'||location.hostname.endsWith('.github.io');
+const staticHost=document.documentElement.dataset.hosting==='static'||location.hostname.endsWith('.github.io');
+const staticGallery=staticHost&&!publicGuide;
 const originals = Object.keys(ART);
 const artists = originals.slice();
 const workSrc = id => ART[id]?.image || 'assets/art/'+id+'.jpg';
@@ -280,6 +281,11 @@ function displayChat(id,scrollEnd=false){
  const th=getThread(id),box=$(`[data-chat="${id}"]`),log=$('.transcript',box);
  const lines=initialLines(id).concat(th.lines);
  const waiting=th.guideBusy?.[lang];
+ if(publicGuide){
+  const option=$('.cloud-option',box);
+  option.innerHTML=vision.disclosure(id);
+  option.hidden=vision.permitted(id)&&!!(th.lines.length||waiting||th.guides?.[lang]);
+ }
  if(id!=='salon')$('.question',box.closest('.study')).textContent=detailPrompt(id);
  $('.notice',box).textContent=vision.statusText(id,th);
  const empty=`<div class="empty">${icon('star')}<p>${t('同行者都已入座。','Everyone is here.')}</p>${t('从桌上挑一件东西，开启谈话。','Choose something on the table to start a conversation.')}</div>`;
@@ -306,7 +312,7 @@ function refreshChats(){
  mode();
 }
 async function status(){
- if(staticGallery||!/^https?:$/.test(location.protocol))return;
+ if(staticHost||!/^https?:$/.test(location.protocol))return;
  try{live=(await (await fetch('/api/status',{cache:'no-store'})).json()).ready===true}catch{live=false}
  await vision.ready;mode();startNear();
 }
@@ -436,7 +442,7 @@ function download(){
 function about(){
  panel(l(['关于展览','About']),`<h3>Museo Vivo</h3><p>${t('两个人站在同一件作品前，会先看到相同的东西吗？选几位同行者，点一点画里的光、树和影子，再把自己的问题带到桌边。','What will two artists notice first when standing in front of the same work? Invite a few companions, explore the details and bring your questions to the table.')}</p>
  <p>${t('角色形象为原创插画。对白依据创作方法虚构，可能有误，请以馆藏记录为准。','Each artist is illustrated for this exhibition. Their imagined remarks draw on their practice and may contain errors. Check the museum record for facts.')}</p>
- <p>${staticGallery?t('此展示版提供预写导览。上传的图片、手记与收藏保存在当前浏览器。','This edition offers written guides. Uploads, notes and saved lines stay in this browser.'):t('启用 OpenAI 后，打开馆藏作品、点选细节和追问时会把缩小的全图、局部、作品信息和相关对话发送给 OpenAI。会客厅仅发送文字。个人上传的作品需逐件同意。若服务不可用，展览会使用本机模型或预写导览。','When OpenAI is enabled, opening a collection work, selecting a detail or asking a question sends the reduced image, a crop, its label and related messages to OpenAI. Table talk sends text only. Your uploads require permission for each work. A local model or written guide is available as a fallback.')}</p>
+ <p>${staticGallery?t('此展示版提供预写导览。上传的图片、手记与收藏保存在当前浏览器。','This edition offers written guides. Uploads, notes and saved lines stay in this browser.'):t('启用 OpenAI 后，请求解读或追问时会把缩小的全图、局部、作品信息和相关对话发送给 OpenAI。会客厅仅发送文字。个人上传的作品需逐件同意。若服务不可用，展览会使用本机模型或预写导览。','When OpenAI is enabled, requesting an interpretation or asking a question sends the reduced image, a crop, its label and related messages to OpenAI. Table talk sends text only. Your uploads require permission for each work. A local model or written guide is available as a fallback.')}</p>
  <button class="text-btn" data-find>${t('浏览全部馆藏','Browse the collection')}${arrow}</button>
  <h4>${t('原始六件展品','The original six')}</h4>${originals.map(id=>`<a class="work-link" href="${ART[id].link}" target="_blank" rel="noreferrer">${l(ART[id].title)}<small>${l(ART[id].museum)}</small>${icon('link')}</a>`).join('')}
  <p class="fine">${t('独立互动实验。展品使用公版图像，序厅和会客厅场景由 AI 生成。','An independent gallery experiment with public domain art and AI-generated scenery.')}</p>`);
@@ -611,7 +617,8 @@ function showProfile(id,fromRoster){
 function startNear(){
  if((live||vision.configured)&&inside.active)beginGuide(inside.id);
 }
-async function beginGuide(id){
+async function beginGuide(id,manual=false){
+ if(publicGuide&&!manual)return;
  await vision.ready;
  if(!ART[id]||!inside.active||inside.id!==id)return;
  const th=getThread(id),lng=lang,key=keyOf(id),speakers=party(id).slice(),s=ART[id].spots[point[id]];

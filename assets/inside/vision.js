@@ -1,7 +1,8 @@
+const publicGuide=location.hostname==='aurorasun1008.github.io'?'https://museo-vivo-guide.aurorasun1008.workers.dev':'';
 // Only send the selected work. Never capture UI, other works or the visitor's screen.
 const vision=(()=>{
  'use strict';
- let configured=false;
+ let configured=!!publicGuide;
  const grants=new Set();
  const ready=(document.documentElement.dataset.hosting==='static'||location.hostname.endsWith('.github.io'))?Promise.resolve():fetch('/api/guide-status',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(data=>{
    configured=data.configured===true;
@@ -9,6 +10,8 @@ const vision=(()=>{
  const personal=id=>id.startsWith('local_');
  const permitted=id=>configured&&(!personal(id)||grants.has(id));
  function statusText(id,th){
+   if(publicGuide&&th.error)return th.error;
+   if(publicGuide&&!th.busy&&!th.guideBusy?.[lang]&&!th.lines.length&&!th.guides?.[lang]&&permitted(id))return t('预写导览 · 提问时发送给 OpenAI','Written guide · Questions go to OpenAI');
    if(staticGallery)return t('预写导览 · 展示版','Written guide · Preview');
    if(th.guideBusy?.[lang]||th.busy)return permitted(id)&&!th.error?t('OpenAI · 正在解读','OpenAI · Looking closely'):t('本机模型生成中','Local model responding');
    const latest=th.lines.at(-1)?.provider||th.guides?.[lang]?.[0]?.provider;
@@ -41,7 +44,7 @@ const vision=(()=>{
      whole:jpeg(img,0,0,W,H,780),crop:jpeg(img,left,top,size,size,622)};
  }
  function notice(reason){
-   const label={quota:['API 额度不足','API quota unavailable'],credentials:['API 授权不可用','OpenAI authorization failed'],
+   const label={quota:['暂达提问或预算上限','Question or budget limit reached'],credentials:['API 授权不可用','OpenAI authorization failed'],
     busy:['OpenAI 暂时繁忙','OpenAI is busy'],network:['OpenAI 连接中断','OpenAI connection interrupted'],
     rejected:['OpenAI 未接受这次请求','OpenAI declined this request']}[reason]||['OpenAI 暂不可用','OpenAI unavailable'];
    return l(label)+t('。本轮改用本机解读。','. Using the local guide for this turn.');
@@ -58,7 +61,10 @@ const vision=(()=>{
         medium:a.medium||'',note:a.description?.[language]||'',detail:spot.label[language]};
      Object.assign(body,await images(id,spot));
    }
-   const response=await fetch('/api/guide',{method:'POST',headers:{'Content-Type':'application/json'},
+   if(publicGuide){
+     try{body.visitor=localStorage.museoVisitor ||= crypto.randomUUID()}catch{body.visitor='private'}
+   }
+   const response=await fetch(publicGuide+'/api/guide',{method:'POST',headers:{'Content-Type':'application/json'},
      signal:AbortSignal.timeout(35000),body:JSON.stringify(body)});
    const data=await response.json();
    if(!response.ok||data.provider!=='openai'||!Array.isArray(data.lines))throw Error(data.problem||'network');
@@ -66,10 +72,13 @@ const vision=(()=>{
    return data.lines.map(line=>({...line,provider:'openai',caption:data.caption||''}));
  }
  function disclosure(id){
+  if(publicGuide&&id!=='salon'&&permitted(id))return `<button type="button" data-read-detail="${id}" class="allow-vision">${t('请同行者解读这里 · AI','Interpret this detail · AI')}</button>`;
   if(!personal(id)||!configured||grants.has(id))return '';
   return `<button type="button" data-allow-vision="${id}" class="allow-vision">${t('允许 OpenAI 看这件作品','Let OpenAI see this work')}</button>`;
  }
  document.addEventListener('click',e=>{
+   const detail=e.target.closest('[data-read-detail]')?.dataset.readDetail;
+   if(detail){beginGuide(detail,true);return}
    const id=e.target.closest('[data-allow-vision]')?.dataset.allowVision;
    if(!id||!personal(id)||!inside.active||inside.id!==id)return;
    const th=getThread(id);
@@ -77,7 +86,7 @@ const vision=(()=>{
    if(!confirm(t('本次页面停留期间，允许把这件作品的缩略图、选中局部、作品信息和相关对话发给 OpenAI 进行解读？刷新后需重新允许。','Send a reduced image of this work, the selected detail, its label and related messages to OpenAI for analysis? Permission expires when this page reloads.')))return;
    grants.add(id);
    document.querySelectorAll('[data-allow-vision="'+id+'"]').forEach(btn=>btn.hidden=true);
-   if(!th.lines.length){delete th.guides?.[lang];beginGuide(id)}
+   if(!th.lines.length){delete th.guides?.[lang];beginGuide(id,true)}
    else toast(t('这件作品已获允许，下次提问时会附上局部。','Your next question will include this image and its detail.'));
    displayChat(id,true);
  });
