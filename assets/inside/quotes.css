@@ -1,0 +1,81 @@
+/* The small bookmark belongs to one reply. The large one keeps the thread. */
+.line:not(.user)>div{flex:1;min-width:0}
+.line-by{display:flex;align-items:baseline;justify-content:space-between;gap:5px}
+.save-line,.studio-ui button.save-line{
+ display:inline-flex;position:relative;align-items:center;justify-content:flex-start;gap:4px;
+ width:auto;white-space:nowrap;flex:none;color:#74391f;font:570 12px/1.4 var(--ui)
+}
+.save-line::after{content:"";position:absolute;inset:-8px -3px}
+.save-line .ic{width:14px;height:14px}
+.save-line.has-quote .ic{fill:currentColor}
+.save-line:hover span,.q-leaf button:hover,.q-jump:hover{text-decoration:underline;text-underline-offset:4px}
+.line-by .save-line{align-self:center;margin-bottom:3px}
+.visit-room .reply-meta{flex-wrap:wrap;row-gap:0}
+.visit-room .reply-meta .save-line{margin-top:6px}
+.visit-room .reply-meta .reply-engine{margin-left:auto}
+@media(max-width:380px){
+ .visit-room .reply-meta{gap:0 4px}
+ .visit-room .reply-meta :is(.explain,.save-line){font-size:11px}
+ .visit-room .reply-meta .explain .ic{display:none}
+}
+
+/* Use the same paper drawer as the rest of the journal. */
+#drawer.q-book{
+ --q-line:1px solid #5441243b;
+ --q-green:#254c3e;
+ overflow-wrap:anywhere;overscroll-behavior:contain;
+ padding-top:calc(24px + env(safe-area-inset-top));
+ padding-bottom:calc(36px + env(safe-area-inset-bottom));
+}
+#drawer.q-book .dialog-title{padding-bottom:18px;margin-bottom:19px}
+#drawer.q-book .dialog-title h2{outline:none;line-height:1.1}
+.q-tabs{display:flex;align-items:center;gap:22px;border-bottom:var(--q-line)}
+.q-tabs button{
+ display:flex;align-items:center;gap:6px;min-height:44px;margin-bottom:-1px;
+ border-bottom:2px solid transparent;line-height:1.2;font-weight:580;color:#6c5947;font-size:15px
+}
+.q-tabs button[aria-pressed=true]{color:var(--red);border-color:currentColor}
+.q-tabs small,.q-total{font-variant-numeric:tabular-nums;font-size:12px;font-weight:500}
+.q-by{display:flex;align-items:center;gap:13px;line-height:1.32}
+.q-by .face{width:52px}
+.q-by strong{display:block;font-size:16px;color:var(--red);font-weight:640}
+.q-by small{display:block;font-size:13px;margin-top:2px}
+.q-by .q-origin{font-size:12px;color:#665b48}
+#drawer .q-caption{font-size:13px;line-height:1.55;color:#625643;margin:16px 0 6px}
+.q-opt{font-size:13px;display:flex;align-items:center;gap:8px;min-height:42px;cursor:pointer}
+.q-opt input{accent-color:var(--q-green);width:17px;height:17px;margin:0}
+.q-choices{margin:15px 0 0}
+.q-choices button{
+ display:flex;align-items:center;justify-content:space-between;width:100%;gap:16px;text-align:left;
+ border-top:var(--q-line);padding:18px 3px;min-height:68px;font:520 25px/1.2 var(--display)
+}
+.q-choices button:last-child{border-bottom:var(--q-line)}
+.q-choices .q-ribbon{align-self:flex-start;margin-top:4px;color:var(--red)}
+.q-choices .ic{width:19px;height:19px}
+.q-choices button[aria-pressed=true],.q-choices button[aria-pressed=true] .q-ribbon{color:var(--q-green)}
+.q-choices button[aria-pressed=true]{background:linear-gradient(90deg,#45715112,transparent)}
+.q-status,.q-feedback{color:var(--q-green);font-size:13px}
+.q-status:not(:empty){margin-top:15px}
+.q-feedback textarea{display:block;width:100%;height:100px;padding:6px;margin:8px 0;font-size:16px}
+.q-jump{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;min-height:48px;margin-top:9px}
+.q-pages{margin-top:12px}
+.q-leaf{border-top:var(--q-line);padding:24px 0 14px}
+.q-leaf blockquote{
+ margin:19px 0 10px;color:var(--q-green);font:540 28px/1.18 var(--display);letter-spacing:-.01em;white-space:pre-wrap
+}
+:lang(zh-CN) :is(.q-leaf blockquote,.q-choices button){font:500 20px/1.6 var(--display)}
+.q-context summary{width:max-content;cursor:pointer;font-size:13px;line-height:2.6;color:#665b48}
+#drawer .q-context p{font-size:15px;margin:5px 0 12px;line-height:1.6;white-space:pre-wrap}
+.q-context mark{background:#d3af6a63;color:inherit}
+.q-actions,.q-confirm{display:flex;align-items:center;gap:18px;color:var(--red);font-size:13px;font-weight:570}
+.q-leaf button{min-height:42px}
+.q-actions button:last-child,.q-confirm button:first-child{margin-left:auto}
+.q-actions button:last-child{color:#6b5949}
+.q-confirm{gap:12px}
+.q-confirm button{flex:none}
+@media(hover:hover){.q-choices button:hover{color:var(--red);background-color:#cdac6a20}}
+@media(max-width:380px){
+ .q-tabs{gap:12px;justify-content:space-between}
+ .q-tabs button{font-size:14px;gap:4px}
+ .q-choices button,.q-leaf blockquote{font-size:23px}
+}

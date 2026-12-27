@@ -1,0 +1,152 @@
+/* Independent room for each study before the paper spread enters. */
+@media(prefers-reduced-motion:no-preference){
+ #china .leaf{margin-top:170svh}
+ #sculpture .leaf{margin-top:146svh}
+ #figures .leaf{margin-top:175svh}
+ #ceramics .leaf{margin-top:176svh}
+ #treasures .leaf{margin-top:192svh}
+}
+:is(#figures,#treasures) .floating-object{display:none}
+:is(#figures,#treasures) .scene-field{background:#1d1714}
+:is(#figures,#treasures) .hero-letter{width:46%}
+:is(#figures,#treasures) .hero-letter h2{font-size:min(8vw,15.8svh)}
+:is(#figures,#treasures) .hero-letter p{font-size:min(3.1vw,6svh)}
+:is(#figures,#treasures):lang(zh-CN) .hero-letter h2{font-size:min(6.5vw,13.8svh)}
+:is(#figures,#treasures):lang(zh-CN) .hero-letter p{font-size:min(2.15vw,4.7svh)}
+#figures .scene-field .sky-art{
+ inset:0 0 auto auto;width:71%;object-fit:cover;object-position:46% 48%!important;
+ mask-image:linear-gradient(90deg,transparent,black 14%);
+ transform-origin:56% 49%!important;transform:scale(calc(1.01 + var(--push,0) * .23 + (1 - var(--arrival,1)) * .18))
+}
+#figures .sky-ink{background:linear-gradient(90deg,#1d1714e0 8%,#1d17149e 37%,transparent 70%),linear-gradient(0deg,#14070792,transparent 27%,transparent 78%,#170d0980)}
+#figures .horse-stage,#treasures .rub-stage{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+#figures .held.spent .hero-letter{display:none}
+#figures .horse-stage{opacity:0;mask-image:radial-gradient(circle at var(--hx,65%) 52%,black max(0px,calc(var(--iris,0px) - 4vmin)),transparent var(--iris,0px))}
+#figures .horse-stage.lit{opacity:1;transition:opacity .24s}
+.horse-stage canvas{display:block;width:100%;height:100%}
+.material-ui{
+ position:absolute;bottom:4svh;left:calc(var(--folio) + 1.6vw);right:var(--edge);
+ z-index:3;display:flex;align-items:center;gap:22px;color:var(--white);
+ font-size:clamp(14px,1.14vw,18px);letter-spacing:-.02em;text-shadow:0 1px 8px #160c07a8
+}
+.material-ui .caption{flex:1;display:grid;gap:4px}
+.material-ui .caption em{font:italic 500 clamp(24px,2.55vw,44px)/1 var(--display);letter-spacing:-.032em}
+.material-ui .caption em:lang(zh-CN){font:500 clamp(21px,2.2vw,41px)/1.2 var(--display);letter-spacing:.08em}
+.material-ui small{font-size:clamp(13px,.97vw,16px)}
+.material-ui button,.material-ui a{display:flex;align-items:center;gap:8px;min-height:44px;position:relative;z-index:1;text-shadow:inherit}
+.material-ui button:hover,.material-ui a:hover{text-decoration:underline;text-underline-offset:.24em}
+.material-ui svg{width:20px;height:20px}
+.material-ui[inert],.horse-frames[inert],.rubbing-surface[inert]{visibility:hidden}
+.horse-frames{position:absolute;touch-action:pan-y pinch-zoom;inset:12% 0 16% var(--folio);z-index:1;cursor:ew-resize;user-select:none}
+.horse-frames:active{cursor:grabbing}
+.horse-control .caption{grid-template-columns:max-content 1fr;column-gap:1.2em}
+.horse-control .focus-hint{opacity:.84;border-inline-start:1px solid #fff7;padding-inline-start:1.2em}
+.horse-control .caption em{grid-column:1/-1}
+@media(max-width:1100px),(pointer:coarse){
+ .horse-control .focus-hint{display:none}
+}
+.horse-dial{display:flex;align-items:center;gap:15px}
+.horse-dial input{appearance:none;background:repeating-linear-gradient(90deg,#ffe19b99 0 1px,transparent 1px 4%) 0 center/100% 11px no-repeat;width:min(19vw,290px);height:44px;cursor:ew-resize}
+.horse-dial input::-webkit-slider-thumb{appearance:none;width:4px;height:27px;background:#ffeba6}
+.horse-dial input::-moz-range-thumb{width:4px;height:27px;background:#ffeba6;border:none}
+.horse-dial output{font-feature-settings:"tnum";width:2ch}
+@media(max-width:760px),(max-height:455px){
+ :is(#figures,#treasures) .hero-letter{width:94%;top:58%}
+ :is(#figures,#treasures) .hero-letter h2{font-size:min(13vw,16svh)}
+ :is(#figures,#treasures) .hero-letter p{font-size:min(6vw,6svh)}
+ :is(#figures,#treasures):lang(zh-CN) .hero-letter h2{font-size:min(12vw,14svh)}
+ :is(#figures,#treasures):lang(zh-CN) .hero-letter p{font-size:min(5vw,5svh)}
+ #figures .scene-field .sky-art{width:100%;mask:none;object-position:35% 50%!important}
+ #figures .sky-ink{background:linear-gradient(0deg,#180c0ba8,#27120c83 42%,transparent 75%,#130a089f)}
+ .material-ui{bottom:5.2svh;left:var(--edge);gap:10px 14px;flex-wrap:wrap;font-size:13px}
+ .material-ui .caption{flex-basis:100%;gap:6px}
+ .horse-dial{flex:1;gap:8px}
+ .horse-dial input{flex:1;width:28vw}
+ .horse-frames{bottom:24%}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .material-ui{bottom:2svh}
+ .material-ui .caption{flex-basis:auto}
+ .material-ui .caption small{display:none}
+ .horse-dial{flex:0}
+ .horse-dial input{width:21vw}
+}
+
+/* A workshop table in oxidized green. Ink collects only on the loose leaf. */
+#treasures .held{--etch:0;--rub:0}
+#treasures .brass-ready :is(.sky-art,.sky-ink){visibility:hidden}
+#treasures .brass-ready .rub-stage{
+ background:radial-gradient(ellipse at 68% 78%,#6e7154,#2b4a42 35%,#112e29 64%,#081411)
+}
+#treasures .rub-stage .birds{
+ position:absolute;top:50%;left:17%;width:192vw;opacity:.37;
+ mix-blend-mode:multiply;transform:translate(-47%, -58%) rotate(calc(-11deg + 15deg * var(--etch)));
+}
+#treasures .rub-stage:before{
+ position:absolute;content:"";inset:auto -15% 1% auto;
+ height:13%;width:84%;background:radial-gradient(ellipse,#121c15ad,transparent 65%);transform:translateX(calc(-5% + 11% * var(--etch)))
+}
+#treasures .rub-stage:after{
+ position:absolute;content:"";inset:0;
+ background:linear-gradient(#03171091,transparent 15%,transparent 78%,#031610ca),linear-gradient(90deg,#05161380,transparent 64%)
+}
+#treasures .fangyou{
+ position:absolute;z-index:0;top:49%;left:calc(73% + 5% * var(--etch));
+ transform:translate(-50%,-50%) scale(calc(1.18 - var(--etch) * .28 + (1 - var(--arrival,1)) * .27));
+ height:min(103svh,93vw);width:auto;
+ filter:drop-shadow(0 2.1svh 1.6svh #0c0b05a6);
+}
+.print-desk{display:contents}
+.rubbing-surface{
+ position:absolute;top:47%;left:calc(var(--folio) + 23vw);height:min(71svh,48vw);aspect-ratio:1050/1392;
+ transform:translate(-50%,-50%);touch-action:pinch-zoom;user-select:none;-webkit-touch-callout:none;z-index:2;
+ opacity:var(--rub);filter:drop-shadow(-4px 10px 12px #0e090947)
+}
+.rubbing-surface[inert]{visibility:visible;pointer-events:none}
+.rubbing-surface canvas{
+ width:100%;height:100%;display:block;
+ transform:perspective(1200px) translate3d(calc(23vw * (1 - var(--etch))),calc(38svh * (1 - var(--etch))),0) rotateY(calc(76deg * (1 - var(--etch)))) rotate(calc(19deg * (1 - var(--etch))));
+ clip-path:polygon(.3% .1%,25% .3%,28% .1%,67% .26%,100% .14%,99.84% 33%,100% 71%,99.76% 99.75%,84% 100%,38% 99.84%,.17% 100%,0 77%,.34% 32%);
+}
+.print-tools{opacity:var(--rub);gap:2.8vw}
+.print-tools [data-save]{border-bottom:1px solid #fff5dc80}
+.ink-pad{
+ position:absolute;display:none;width:21%;aspect-ratio:1;border-radius:100%;
+ transform:translate(-50%,-50%);box-shadow:2px 6px 10px #15191261,inset 3px 3px 7px #fae5a65c;
+ background:repeating-conic-gradient(#0002 0 2deg,transparent 2deg 5deg),radial-gradient(circle at 43% 42%,#6d7568,#272f27 42%,#151518 66%);
+ pointer-events:none;
+}
+.ink-pad:before{content:"";inset:27%;position:absolute;transform:translateY(-18%);border-radius:50%;background:radial-gradient(circle at 37% 24%,#d39a63,#732918 45%,#2f120a 89%);border:2px solid #af8452;box-shadow:0 6px 5px #000a}
+@media(hover:hover) and (pointer:fine){
+ .rubbing-surface:hover{cursor:none}
+ .rubbing-surface:hover .ink-pad{display:block}
+ .rubbing-surface.pressing .ink-pad{transform:translate(-50%,-50%) scale(.86)}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ #treasures .fangyou{left:calc(56% + 48% * var(--etch));height:min(88svh,151vw);opacity:calc(1 - .54 * var(--etch))}
+ #treasures .rub-stage .birds{width:294vw}
+ .print-tools{gap:6px 5vw}
+ .rubbing-surface{left:calc(50% + var(--folio) / 2);height:min(61svh,101vw)}
+}
+@media(max-height:455px) and (orientation:landscape){
+ #treasures .fangyou{left:76%;height:87svh;opacity:1}
+ .rubbing-surface{left:36%;height:64svh}
+}
+@media(prefers-reduced-motion:reduce){
+ .material-ui,.horse-frames,.horse-stage,.rubbing-surface{display:none}
+ #treasures .fangyou{transform:translate(-50%,-50%) scale(.89)}
+ /* Keep the cover and credit at their normal reading positions. Put the
+    unanimated print on its own table immediately below the cover. */
+ #treasures .held.brass-ready{margin-bottom:100svh}
+ #treasures .print-desk{display:none}
+ #treasures .brass-ready .print-desk{
+  position:absolute;display:block;inset:100% 0 auto;height:100svh;
+  background:radial-gradient(ellipse at 56% 53%,#44615a,#112e29 58%,#081411)
+ }
+ #treasures .rubbing-surface{display:block;left:calc(50% + var(--folio) / 2);top:43%;height:min(62svh,101vw)}
+ #treasures .rubbing-surface canvas{transform:none}
+ #treasures .print-tools{display:flex;bottom:9svh}
+}
+@media(prefers-reduced-motion:reduce) and (max-width:760px){
+ #treasures .rubbing-surface{top:44%;height:min(51svh,101vw)}
+}

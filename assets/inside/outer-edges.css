@@ -1,0 +1,144 @@
+/* The folded entrance is anchored only to the top of the artist directory.
+   Changes to the roster, its height or its lower edge are independent. */
+#artists.torn {
+  --edge-height:clamp(74px,min(11vw,18svh),230px);
+}
+#artists.torn::before,#artists.torn.mv-turning::before,
+#artists.torn::after,#artists.torn.mv-turning::after,
+#recap::after,.mv-invitation::before{
+  content:"";
+  display:block;
+  position:absolute;
+  pointer-events:none;
+  inset:auto 0 calc(100% - 2px);
+  height:var(--edge-height);
+  opacity:1;
+  background:var(--paper);
+  filter:none;
+  transform-origin:50% 100%;
+  mask:var(--edge-sheet,url(../scene/paper-edge.svg)) center bottom/100% 100% no-repeat;
+}
+#artists.torn::before,#artists.torn.mv-turning::before{
+  z-index:0;
+  background:linear-gradient(#fffefa 8%,var(--paper) 69%);
+  transform:scaleY(var(--mv-bend,1));
+}
+#artists.torn::after,#artists.torn.mv-turning::after{
+  z-index:-1;
+  mask-image:var(--edge-lining,url(../scene/paper-edge.svg));
+  background:var(--edge-grain,none) center/157px,linear-gradient(96deg,#dcb677,#f7dfb9 40%,#bc8b56 77%,#ebcd94);
+  background-blend-mode:overlay,normal;
+  transform:scaleY(calc(1.07 + .24 * var(--mv-curl,0)));
+}
+
+/* The journal's last loose leaf overlaps the sunset. Its lower backing has a
+   different silhouette and recedes faster just before the envelope appears. */
+#recap,.mv-invitation{--edge-height:clamp(76px,min(11.2vw,18.7svh),235px)}
+#recap::after,.mv-invitation::before{
+  inset:auto 0 2px;
+  transform:scale(-1,calc(-1 * var(--edge-depth,1)));
+}
+.mv-invitation::before{
+  bottom:calc(100% + 2px);
+  z-index:1;
+  mask-image:var(--edge-lining,url(../scene/paper-edge.svg));
+  transform:scale(-1,calc(-1.18 * var(--edge-depth,1)));
+  background:var(--edge-grain,none) center/157px,linear-gradient(104deg,#d5b781,#a77a52 56%,#ead6aa 80%,#b68554);
+  background-blend-mode:overlay,normal;
+}
+
+/* A single velvet train crosses the join. The weave comes from the right
+   curtain of the site's own salon backdrop. No artwork is retouched. */
+.mv-invitation::after{
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  bottom:-1px;
+  left:0;
+  right:0;
+  height:clamp(96px,24svh,360px);
+  background:linear-gradient(transparent,#170d0a 98%);
+}
+#salon.has-outer-edge{
+  isolation:isolate;
+  --edge-sweep:clamp(160px,min(27vw,43svh),495px);
+}
+#salon.has-outer-edge::before{
+  content:"";
+  pointer-events:none;
+  position:absolute;
+  left:0;
+  top:calc(-.71 * var(--edge-sweep));
+  height:var(--edge-sweep);
+  width:91%;
+  z-index:1;
+  background:linear-gradient(#180c0c 3%,transparent 66%,#18070652),
+    url(../scene/salon.webp) right top/630% 420% no-repeat,
+    var(--edge-velvet) center/100% 100%;
+  background-blend-mode:normal,soft-light,normal;
+  mask:var(--edge-hem) center/100% 100% no-repeat,linear-gradient(transparent 3%,black 32%);
+  mask-composite:intersect;
+  transform-origin:0 71%;
+  transform:scale3d(calc(.82 + .18 * var(--edge-draw,1)),var(--edge-draw,1),1);
+}
+#salon.has-outer-edge .salon-title{z-index:0}
+#salon.has-outer-edge .seat{
+  z-index:2;
+  isolation:isolate;
+  background:none;
+}
+#salon.has-outer-edge .seat::before,
+#salon.has-outer-edge .seat::after{
+  display:block;
+  content:"";
+  pointer-events:none;
+  position:absolute;
+  inset:-11% 0 -1px -8.2%;
+  z-index:-1;
+  transform:none;
+  height:auto;
+  background:linear-gradient(108deg,#fffdf6 1%,var(--paper) 60%);
+  mask:var(--edge-corner) center/100% 100% no-repeat;
+}
+#salon.has-outer-edge .seat::after{
+  inset:-12.5% 0 -2px -9.1%;
+  z-index:-2;
+  background:linear-gradient(110deg,#c6a26d,#9d6b44 30%,#ecd4a3);
+}
+#salon.has-outer-edge .tableau{
+  background:radial-gradient(ellipse 80% 64% at 52% 52%,#573120,transparent 86%),#170d0a;
+}
+#salon.has-outer-edge .salon-title{
+  background:linear-gradient(#170d0a,#170d0a70 60%,transparent);
+}
+@media(max-width:850px){
+  #artists.torn{--edge-height:clamp(62px,14.7vw,116px)}
+  #recap,.mv-invitation{--edge-height:clamp(68px,16vw,108px)}
+  #salon.has-outer-edge{--edge-sweep:clamp(167px,32vw,215px)}
+  #salon.has-outer-edge::before{width:128%}
+  #salon.has-outer-edge .seat{
+    background:linear-gradient(108deg,#fffdf6 1%,var(--paper) 60%);
+  }
+  #salon.has-outer-edge .seat::before,
+  #salon.has-outer-edge .seat::after{
+    inset:auto 0 calc(100% - 2px);
+    height:clamp(14px,2.8vw,24px);
+    background:linear-gradient(108deg,#fffdf6 1%,var(--paper) 60%);
+    mask-image:var(--edge-sheet);
+  }
+  #salon.has-outer-edge .seat::after{
+    background:#c6a474;
+    mask-image:var(--edge-lining);
+    height:clamp(16px,3vw,28px);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  /* Preserve the lobby footer controls when the long introduction is off. */
+  #artists.torn{--edge-height:clamp(12px,2.1svh,20px)}
+  #recap,.mv-invitation{--edge-height:min(13vw,10svh)}
+  .mv-invitation::after{height:8svh}
+}
+@media(prefers-reduced-motion:reduce) and (min-width:851px){
+  /* With no scroll animation the envelope stays on the right. */
+  #salon.has-outer-edge::before{width:54%}
+}

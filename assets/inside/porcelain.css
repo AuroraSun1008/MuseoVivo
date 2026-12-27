@@ -1,0 +1,87 @@
+/* A cobalt-lit tabletop. The photograph, title and museum link remain in the cover. */
+#ceramics .kiln{
+ --jar-centre:0;--jar-close:0;--jar-offset:0;
+ --pot-x:calc(76% - 18% * var(--jar-centre));
+ --pot-y:calc(51% + var(--jar-offset) * 1svh);
+}
+#ceramics .kiln .scene-field{
+ background:
+   radial-gradient(ellipse 52% 17% at var(--pot-x) 92%,#76949b80,transparent 90%),
+   radial-gradient(ellipse 56% 78% at var(--pot-x) 54%,#75969e 0%,#466b7d 29%,#20415d 60%,#0c263e 83%,#071e32 100%);
+}
+#ceramics .kiln .scene-field:before{
+ content:'';position:absolute;inset:0;pointer-events:none;opacity:.09;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.76' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='.88'/%3E%3C/svg%3E");
+}
+#ceramics .kiln :is(.sky-art,.sky-ink,.floating-object,.incoming){visibility:hidden;pointer-events:none}
+#ceramics .kiln .kiln-stage{
+ position:absolute;left:var(--pot-x);top:var(--pot-y);
+ width:min(calc(42vw + 30vw * var(--jar-centre)),calc(61svh + 15svh * var(--jar-centre)));
+ aspect-ratio:1500/1640;
+ transform:translate3d(-50%,-50%,0) scale(calc(1 + .073 * var(--jar-close)));
+ isolation:isolate;
+}
+#ceramics .kiln-stage:before,#ceramics .kiln-stage:after{
+ content:'';position:absolute;pointer-events:none;left:5%;top:91%;width:101%;height:14%;z-index:-1;
+ background:radial-gradient(ellipse closest-side,#020c1ce8 4%,#07142b80 43%,transparent 98%);
+ transform:rotate(-3deg);
+}
+#ceramics .kiln-stage:after{
+ top:95.65%;left:25%;width:51%;height:6%;transform:none;
+ background:radial-gradient(ellipse closest-side,#020616 15%,#040d1ad6 50%,transparent 99%);
+}
+#ceramics .kiln-jar{
+ display:block;position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;
+ pointer-events:auto;opacity:1;touch-action:pan-y pinch-zoom;
+}
+#ceramics .kiln-jar:disabled{cursor:default;pointer-events:none}
+#ceramics .kiln-jar canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#ceramics .kiln-jar:focus-visible{outline:1px solid #f7e4b9;outline-offset:10px;border-radius:47%}
+#ceramics .kiln-hint{
+ display:flex;position:absolute;left:calc(var(--folio) + 1.6vw);bottom:var(--edge);
+ align-items:center;gap:10px;min-height:42px;pointer-events:auto;
+ font:500 14px/1.2 var(--ui);color:var(--white);text-shadow:0 2px 4px #082336;
+}
+#ceramics .kiln-hint svg{width:28px;height:28px;color:#f4dca7;transition:transform .68s var(--ease)}
+#ceramics .kiln-hint:is(:hover,:focus-visible) svg{transform:rotate(90deg) scale(1.08)}
+#ceramics .kiln-still .kiln-hint{display:none}
+#ceramics .kiln .hero-letter{width:35vw;top:46%;pointer-events:none;will-change:transform,opacity}
+#ceramics .kiln.spent .hero-letter{display:none}
+#ceramics .kiln .hero-letter button{pointer-events:auto}
+#ceramics .kiln .hero-letter h2{font-size:min(7.45vw,14svh);margin:.15em 0 .25em -.04em;line-height:.91}
+#ceramics .kiln .hero-letter h2 button{max-width:4.3em}
+#ceramics .kiln .hero-letter p{font-size:min(2.75vw,5.5svh);max-width:98%}
+#ceramics:lang(zh-CN) .kiln .hero-letter h2{line-height:1.16}
+#ceramics:lang(zh-CN) .kiln .hero-letter p{font-size:min(2.1vw,4svh)}
+#ceramics .kiln .sky-credit{visibility:visible;pointer-events:auto;max-width:32%;text-shadow:0 1px 7px #071928}
+@media(max-width:760px) and (min-height:456px){
+ #ceramics .kiln{
+   --pot-x:50%;
+   --pot-y:calc(35.5% + 15% * var(--jar-centre) + var(--jar-offset) * 1svh);
+ }
+ #ceramics .kiln .kiln-stage{
+   width:min(calc(75vw + 18vw * var(--jar-centre)),calc(39svh + 31svh * var(--jar-centre)));
+   transform:translate3d(-50%,-50%,0) scale(calc(1 + .32 * var(--jar-close)));
+ }
+ #ceramics .kiln .hero-letter{left:var(--edge);top:59%;width:91%;transform:translateY(calc(var(--rise)*.5))}
+ #ceramics .kiln .hero-letter i{display:none}
+ #ceramics .kiln .hero-letter h2{font-size:min(10.45vw,6.5svh);line-height:1.02;margin:.1em 0 .28em}
+ #ceramics .kiln .hero-letter h2 button{max-width:none}
+ #ceramics .kiln .hero-letter p{font-size:min(7.2vw,4.4svh)}
+ #ceramics:lang(zh-CN) .kiln .hero-letter p{font-size:min(5vw,3.4svh)}
+ #ceramics .kiln .follow-eye{margin-top:1.9svh;font-size:12px}
+ #ceramics .kiln .follow-eye span{display:none}
+ #ceramics .kiln .sky-credit{max-width:53%;font-size:10px;bottom:4.4svh}
+ #ceramics .kiln-hint{left:var(--edge);bottom:4svh;gap:6px;font-size:12px}
+ #ceramics .kiln-hint svg{width:23px;height:23px}
+}
+@media(max-height:455px){
+ #ceramics .kiln .hero-letter{left:14vw;width:39vw;top:46%}
+ #ceramics .kiln .hero-letter h2{font-size:min(7vw,12svh)}
+ #ceramics .kiln .sky-credit{font-size:10px;bottom:12px}
+ #ceramics .kiln-hint{left:14vw;bottom:6px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ #ceramics .kiln .kiln-hint{display:none}
+ #ceramics .kiln .kiln-stage{top:calc(var(--pot-y) + var(--lip) * .5)}
+}

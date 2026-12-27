@@ -1,0 +1,125 @@
+/* The bronze lives only on the cover. The drawer and the flat viewer keep
+   their regular image and neutral lighting. */
+#sculpture .held {
+  --approach:0;
+  --power:1;
+  --lamp:-.7;
+  --subject-x:calc(75% - var(--approach)*14%);
+  --subject-top:calc(8.5svh - var(--approach)*1.8svh);
+  --subject-height:calc(86svh + var(--approach)*112svh);
+  touch-action:pan-y pinch-zoom;
+}
+#sculpture .held .floating-object{display:none}
+#sculpture .held .cut-marble{display:none}
+#sculpture .atelier-ready :is(.sky-art,.sky-ink){opacity:0}
+#sculpture .atelier-stage{
+  position:absolute;inset:0;overflow:hidden;isolation:isolate;opacity:0;
+  background:
+    radial-gradient(ellipse 54% 28% at var(--subject-x) 100%,#463b3080,transparent 95%),
+    radial-gradient(ellipse 60% 95% at var(--subject-x) 36%,#36352f 0%,#1d1b19 48%,#110f0e 84%,#090909);
+}
+#sculpture .atelier-ready .atelier-stage{opacity:1}
+#sculpture .atelier-stage::before,#sculpture .atelier-stage::after{
+  content:"";position:absolute;inset:0;
+}
+#sculpture .atelier-stage::before{
+  background:radial-gradient(ellipse 36% 75% at calc(var(--subject-x) - 13%) 30%,#bd844e8c,#bd844e27 51%,transparent 91%);
+  opacity:calc((.5 - var(--lamp)*.46)*var(--power));
+}
+#sculpture .atelier-stage::after{
+  background:radial-gradient(ellipse 36% 75% at calc(var(--subject-x) + 15%) 33%,#5d94ad9e,#32495d47 52%,transparent 95%);
+  opacity:calc((.5 + var(--lamp)*.46)*var(--power));
+}
+#sculpture .atelier-ground{
+  position:absolute;bottom:0;left:0;right:0;height:28svh;
+  background:radial-gradient(ellipse 42% 28% at var(--subject-x) 79%,#a9a0905e,transparent 97%);
+  opacity:calc(1 - var(--approach)*12);
+}
+#sculpture .atelier-ground::after{
+  position:absolute;content:"";left:var(--subject-x);top:75%;
+  width:calc(var(--subject-height)*.65);height:18%;transform:translate(calc(-50% - var(--lamp)*6%),-50%);
+  background:radial-gradient(ellipse at center,#040301fa 0%,#050403ce 35%,transparent 72%);
+}
+#sculpture .atelier-stage canvas{
+  position:absolute;display:block;z-index:1;
+  top:var(--subject-top);left:var(--subject-x);height:var(--subject-height);
+  width:auto;max-width:none;transform:translateX(-50%);
+}
+#sculpture .atelier-ready{cursor:ew-resize}
+#sculpture .hero-letter{width:48%;top:44%;pointer-events:none}
+#sculpture .hero-letter button,#sculpture .sky-credit{pointer-events:auto;cursor:pointer}
+#sculpture .hero-letter h2{font-size:min(9.65vw,16svh)}
+#sculpture .hero-letter p{font-size:min(3.45vw,6.75svh);max-width:80%}
+#sculpture:lang(zh-CN) .hero-letter p{font-size:min(2.45vw,4.6svh);line-height:1.28}
+#sculpture .sky-credit{
+  bottom:max(4.2svh,24px);right:var(--edge);max-width:29%;
+  visibility:visible;text-shadow:0 1px 8px #100c09,0 2px 18px #100c09;
+}
+#sculpture .atelier-arc{
+  position:absolute;left:calc(var(--folio) + 1.6vw);bottom:max(4svh,20px);width:clamp(226px,21vw,350px);
+  display:block;text-align:center;color:#fff2dc;
+  font:500 clamp(13px,1vw,16px)/1.2 var(--ui);letter-spacing:.012em;cursor:ew-resize;
+  text-shadow:0 1px 8px #0d1016;
+}
+#sculpture .atelier-arc[hidden]{display:none}
+#sculpture .atelier-arc svg{display:block;width:100%;height:auto;overflow:visible}
+#sculpture .atelier-arc::before{
+  position:absolute;content:"";inset:-65% -28%;z-index:-1;pointer-events:none;
+  opacity:var(--approach);background:radial-gradient(ellipse,#0b0907cf,transparent 72%);
+}
+#sculpture .atelier-arc{isolation:isolate}
+#sculpture .atelier-arc .lamp-bead{color:color-mix(in srgb,#ffd492 calc(50% - var(--lamp)*50%),#b4e3ff)}
+#sculpture .atelier-arc .lamp-bead circle+circle{filter:drop-shadow(0 0 3px currentColor)}
+#sculpture .atelier-range{
+  position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:none;
+}
+#sculpture .atelier-arc:has(input:focus-visible){outline:1px solid #ffe5b3;outline-offset:8px}
+@media(max-width:760px) and (min-aspect-ratio:1/1),(max-height:455px){
+  #sculpture .atelier-arc,#sculpture .hero-letter{left:var(--edge)}
+  #sculpture .held{--subject-x:calc(70% - var(--approach)*20%)}
+}
+@media(max-aspect-ratio:1/1){
+  #sculpture .held{
+    --subject-x:calc(64% - var(--approach)*14%);
+    --subject-height:calc(min(135vw,64svh) + var(--approach)*min(119vw,83svh));
+    --subject-top:calc(10svh - var(--approach)*.8svh);
+  }
+  #sculpture .atelier-ground{display:none}
+  #sculpture .atelier-ready .sky-ink{
+    background:linear-gradient(0deg,#0a0b0cf7 8%,#0a0b0cd6 30%,#0a0b0c3a 48%,transparent 64%);
+    opacity:calc(1 - var(--approach)*.75);
+  }
+  #sculpture .hero-letter{
+    left:var(--edge);width:92%;top:auto;bottom:23svh;
+    transform:translateY(calc(var(--rise)*.65));
+  }
+  #sculpture .hero-letter h2{font-size:min(16.4vw,11svh)}
+  #sculpture .hero-letter p{font-size:min(6.75vw,4.3svh);max-width:97%;margin-top:1.7svh}
+  #sculpture:lang(zh-CN) .hero-letter p{font-size:min(5.4vw,3.4svh)}
+  #sculpture .follow-eye{margin-top:1.25svh}
+  #sculpture .atelier-arc{bottom:10svh;width:min(65vw,280px);left:50%;transform:translateX(-50%)}
+  #sculpture .sky-credit{bottom:max(2.5svh,env(safe-area-inset-bottom));max-width:74%;font-size:12px}
+}
+@media(min-width:761px) and (max-aspect-ratio:1/1){
+  #sculpture .hero-letter{left:calc(var(--folio) + 2vw);width:75%}
+  #sculpture .hero-letter h2{font-size:min(13vw,9svh)}
+}
+@media(min-width:761px) and (min-height:456px) and (min-aspect-ratio:1/1) and (max-aspect-ratio:3/2){
+  #sculpture .held{--subject-x:calc(77% - var(--approach)*12%)}
+  #sculpture .hero-letter h2{font-size:min(8.5vw,15svh)}
+  #sculpture .hero-letter p{font-size:min(3.25vw,6svh)}
+}
+@media(prefers-reduced-motion:reduce){
+  #sculpture .atelier-stage canvas{top:calc(var(--lip) + var(--subject-top))}
+  #sculpture .sky-credit{bottom:7.5svh}
+}
+@media(prefers-reduced-motion:reduce) and (max-aspect-ratio:1/1){
+  #sculpture .atelier-arc{bottom:13.2svh}
+}
+@media(max-height:510px) and (min-aspect-ratio:1/1){
+  #sculpture .hero-letter{top:45%}
+  #sculpture .hero-letter i{display:none}
+  #sculpture .follow-eye{margin-top:1svh}
+  #sculpture .atelier-arc{bottom:12px;width:200px;font-size:12px}
+  #sculpture .sky-credit{bottom:12px;font-size:11px}
+}

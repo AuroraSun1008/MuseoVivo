@@ -1,0 +1,188 @@
+/* Collection catalogue */
+#finder {
+  --pine:#142f2d;
+  --vellum:#f5f1e7;
+  --brass:#e2bd81;
+  --rule:#cfc9b8;
+  --margin:clamp(22px,3.5vw,68px);
+  position:fixed;
+  inset:0;
+  margin:auto;
+  padding:0;
+  border:0;
+  width:min(94vw,1550px);
+  height:92vh;
+  height:92dvh;
+  max-width:none;
+  max-height:none;
+  background:var(--vellum);
+  color:var(--pine);
+  overflow:hidden;
+  box-shadow:0 20px 90px #040f105e;
+  text-align:left;
+  isolation:isolate;
+}
+#finder[open]{display:flex;flex-direction:column;animation:find-in .38s var(--ease) both}
+#finder::backdrop{background:#081916b8;backdrop-filter:blur(9px)}
+@keyframes find-in{from{opacity:0;transform:translateY(22px)}}
+#finder .find-head{
+  flex:none;
+  background:radial-gradient(ellipse at 30% 125%,#285146,transparent 67%),var(--pine);
+  color:var(--vellum);
+  padding:clamp(18px,3dvh,38px) var(--margin) clamp(18px,3dvh,34px);
+  border-bottom:2px solid var(--brass);
+}
+#finder #finder-title,#finder :is(.find-bar,.find-add,.find-close,form,.find-filter,.find-museum,.find-more,.find-museum a){display:flex;align-items:center}
+#finder .find-bar{gap:20px;margin-bottom:clamp(16px,2.5dvh,28px)}
+#finder #finder-title{margin:0 auto 0 0;gap:.2em;font:500 clamp(40px,3.8vw,62px)/1 var(--display);letter-spacing:-.042em}
+#finder-title svg{width:.85em;height:.85em;color:var(--brass);margin-right:.17em}
+#finder-title em{font-weight:400}
+#finder :is(.find-close,.find-add,.find-more){border:1px solid #f8f1dd65;min-height:42px;justify-content:center;gap:8px;transition:background .2s,color .2s}
+#finder .find-add{font-size:14px;font-weight:500;border-radius:24px;padding:0 18px}
+#finder .find-add svg{width:17px}
+#finder .find-close{border-radius:50%;width:42px}
+#finder :is(.find-add,.find-close):hover{background:var(--vellum);color:var(--pine)}
+#finder .find-head :focus-visible{outline-color:var(--brass);outline-offset:3px}
+#finder form{margin:0;gap:0;border:1px solid #fff8dc70;background:#0c1e1c4d}
+#finder form:focus-within{border-color:var(--brass)}
+#finder form :is(input,select){color:inherit;background:transparent;border:0;border-radius:0;padding:0 20px;height:50px;font:450 16px/1.3 var(--ui);min-width:0}
+#finder form input{flex:1;outline:none;appearance:none;color-scheme:dark}
+#finder input::placeholder{color:#e6e5daae;opacity:1}
+#finder input::-webkit-search-cancel-button{cursor:pointer}
+#finder .find-source{position:relative;width:clamp(220px,24vw,345px);max-width:40%;flex:none}
+#finder .find-source:after{position:absolute;right:0;top:24%;bottom:24%;width:1px;background:#f5edcf66;content:''}
+#finder .find-source select{appearance:none;width:100%;cursor:pointer;padding-right:52px;font-size:15px;text-overflow:ellipsis}
+#finder .find-source svg{position:absolute;top:50%;right:18px;transform:translateY(-50%);width:19px;pointer-events:none;color:var(--brass)}
+#finder option,#finder optgroup{background:var(--vellum);color:var(--pine)}
+#finder [type=submit]{display:grid;align-self:stretch;place-items:center;width:62px;background:var(--brass);color:var(--pine);transition:background .2s}
+#finder [type=submit] svg{width:24px;height:24px}
+#finder [type=submit]:hover{background:#ffdfa5}
+#finder .open-failed{margin:12px 0 0;color:#ffdda7;font:500 14px/1.4 var(--ui)}
+#finder :is(.open-failed,.find-note,.find-tail):empty{display:none}
+#finder .find-body{
+  padding:0 var(--margin) max(48px,env(safe-area-inset-bottom));
+  overflow:auto;
+  overscroll-behavior:contain;
+  scrollbar-color:#afab9b transparent;
+  scrollbar-width:thin;
+  flex:1;
+  min-height:0;
+}
+#finder .find-body::-webkit-scrollbar{display:block;width:6px}
+#finder .find-body::-webkit-scrollbar-thumb{background:#afab9b}
+#finder .find-filter{border-bottom:1px solid var(--rule);min-height:56px;gap:24px;justify-content:space-between}
+#finder .find-sections{display:flex;align-items:center;max-width:100%;overflow:auto;gap:clamp(16px,2.3vw,40px);scrollbar-width:none}
+#finder .find-gallery{display:none;position:relative}
+#finder .find-gallery select{font:500 14px var(--ui);color:inherit;appearance:none;border:none;background:transparent;padding:0 26px;min-height:46px;cursor:pointer}
+#finder .find-gallery svg{position:absolute;left:1px;pointer-events:none;width:16px;height:16px}
+#finder .find-gallery svg:last-child{left:auto;right:3px}
+#finder .find-sections button{flex:none;position:relative;font:500 14px/1.4 var(--ui);color:#60655a;min-height:60px;outline-offset:-2px}
+#finder .find-sections button:after{content:'';position:absolute;bottom:0;left:0;width:100%;height:2px;background:currentColor;transform:scaleX(0);transition:transform .28s var(--ease)}
+#finder .find-sections button:is(:hover,[aria-pressed=true]){color:var(--red)}
+#finder .find-sections button[aria-pressed=true]:after{transform:scaleX(1)}
+#finder .find-count{flex:none;margin-left:auto;font-size:13px;color:#595c53;font-variant-numeric:tabular-nums}
+#finder .find-note{margin:18px 0 0;color:#80472b;font-size:14px;line-height:1.5}
+#finder .find-note button{margin-left:7px;text-decoration:underline;text-underline-offset:3px}
+#finder .find-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(34px,5vh,64px) clamp(22px,2.65vw,52px);margin-top:clamp(26px,4vh,56px)}
+#finder article{text-align:left;min-width:0;overflow-wrap:anywhere}
+#finder [data-inspect]{display:block;width:100%;text-align:inherit}
+#finder .find-picture{
+  display:flex;
+  width:100%;
+  height:clamp(200px,20vw,344px);
+  align-items:center;
+  justify-content:center;
+  font:italic 20px var(--display);
+  color:#70685c;
+  margin:0 0 18px;
+}
+#finder .find-picture img{
+  width:auto;
+  height:auto;
+  max-width:100%;
+  max-height:100%;
+  box-shadow:0 6px 12px -6px #160e0a66,0 1px 2px #160e0a29;
+  transition:transform .42s var(--ease),box-shadow .42s;
+}
+#finder article strong{display:block;letter-spacing:-.025em;font:600 clamp(22px,1.8vw,31px)/1.1 var(--display);transition:color .2s}
+#finder article :is(strong,.find-by){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+#finder .find-by{margin-top:7px;color:#4c514b;font-size:14px;line-height:1.4}
+#finder .find-museum{font:450 12px/1.35 var(--ui);color:#796141;justify-content:space-between}
+#finder .find-museum a{text-decoration:none;gap:4px;min-height:30px}
+#finder .find-museum a:hover{text-decoration:underline}
+#finder .find-museum a svg{width:14px;height:14px}
+#finder .find-museum button{padding:8px;color:var(--red)}
+#finder .find-museum button svg{width:17px;height:17px}
+#finder .find-more{height:48px;border:1px solid #a79e84;border-radius:26px;margin:36px auto 0;font:500 14px var(--ui);gap:16px;padding:0 22px}
+#finder .find-more:hover{color:var(--vellum);background:var(--pine)}
+#finder .find-tail{text-align:center;color:#575d51;font-size:16px;line-height:1.6;margin:44px auto}
+#finder .finding:before{content:'';display:inline-block;vertical-align:middle;width:14px;height:14px;border:1.5px solid #b6ac96;border-top-color:var(--red);border-radius:50%;margin-right:10px;animation:find-spin .85s linear infinite}
+@keyframes find-spin{to{transform:rotate(1turn)}}
+#finder:lang(zh) #finder-title{font-size:clamp(28px,3vw,44px);letter-spacing:.04em}
+#finder:lang(zh) article strong{letter-spacing:0;font-size:clamp(18px,1.45vw,25px);line-height:1.35}
+@media(hover:hover){
+  #finder [data-inspect]:hover img{transform:translateY(-3px) scale(1.028);box-shadow:0 13px 23px -8px #160e0a5e,0 1px 2px #160e0a29}
+  #finder [data-inspect]:hover strong{color:var(--red)}
+}
+@media(max-width:1030px){
+  #finder .find-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #finder .find-picture{height:25vw}
+  #finder .find-sections{gap:23px}
+  #finder .find-filter{gap:12px}
+}
+@media(max-width:915px){
+  #finder .find-sections{display:none}
+  #finder .find-gallery{display:flex;align-items:center}
+}
+@media(max-width:760px){
+  #finder{width:100vw;height:100vh;height:100dvh;--margin:clamp(16px,4.5vw,28px)}
+  #finder .find-head{padding-top:max(16px,env(safe-area-inset-top));padding-bottom:14px}
+  #finder .find-bar{gap:12px;margin-bottom:14px}
+  #finder #finder-title{font-size:clamp(30px,6vw,38px)}
+  #finder .find-add{border:none;padding:0;font-size:13px;gap:4px}
+  #finder .find-close{width:36px;min-height:36px}
+  #finder .find-source{width:35%}
+  #finder form select,#finder form input{height:46px;padding:0 12px}
+  #finder .find-source select{padding-left:10px;padding-right:28px;font-size:13px}
+  #finder .find-source svg{width:16px;right:9px}
+  #finder [type=submit]{width:46px}
+  #finder input::placeholder{font-size:14px}
+  #finder .find-filter{min-height:42px}
+  #finder .find-sections button{min-height:48px;font-size:13px}
+  #finder .find-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px;margin-top:22px}
+  #finder .find-picture{height:44vw;margin-bottom:12px}
+  #finder article strong{font-size:21px}
+  #finder .find-by{font-size:13px}
+  #finder .find-museum{font-size:11px}
+  #finder .find-count{font-size:12px}
+}
+@media(max-width:480px){
+  #finder-title svg{display:none}
+  #finder .find-bar{gap:10px}
+  #finder .find-source{width:40%}
+}
+@media(max-width:360px){
+  #finder #finder-title{font-size:26px}
+  #finder .find-add svg{display:none}
+  #finder .find-grid{gap:20px 14px}
+}
+@media(max-height:515px){
+  #finder .find-head{padding-top:8px;padding-bottom:8px}
+  #finder .find-bar{margin-bottom:6px}
+  #finder #finder-title{font-size:28px}
+  #finder .find-close,#finder .find-add,#finder .find-sections button{min-height:36px}
+  #finder form select,#finder form input{height:38px}
+  #finder .find-filter{min-height:38px}
+}
+@media(prefers-reduced-motion:reduce){#finder[open],#finder *,#finder *:after,#finder *:before{animation:none!important;transition:none!important}}
+
+#finder .find-tabs{display:flex;gap:24px;align-items:center;margin:16px 0 8px}
+#finder .find-tabs button{font:500 14px/1.4 var(--ui);padding-block:8px;color:#65645d;border-bottom:2px solid transparent}
+#finder .find-tabs button[aria-pressed=true]{color:var(--pine);border-color:#986637}
+#finder .find-tabs button:disabled{opacity:.56;cursor:default}
+#finder .find-links a{display:grid;grid-template-columns:minmax(0,1fr) 26px;align-items:center;gap:6px 12px;text-decoration:none;color:inherit;padding:18px 0;border-bottom:1px solid var(--rule)}
+#finder .find-links a:hover{color:#90412a}
+#finder .find-links strong{font:600 clamp(20px,1.7vw,26px)/1.2 var(--display);overflow-wrap:anywhere}
+#finder .find-links span{grid-column:1;font-size:13px;color:#635944}
+#finder .find-links svg{grid-column:2;grid-row:1/3;width:20px}
+

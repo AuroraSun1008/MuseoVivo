@@ -1,0 +1,139 @@
+/* The inscription and the visitor's seal sit on the silk outside the album
+   leaf. The reader continues to use the original scan. */
+#china .ix-ready .scene-field{
+ background:radial-gradient(ellipse at 61% 44%,#796f50,#3e5345 36%,#142f2d 69%,#091d1f);
+}
+#china .ix-ready .sky-art{opacity:.33;mix-blend-mode:luminosity}
+#china .ix-ready .sky-ink{
+ background:linear-gradient(90deg,#0a1e22b0,transparent 65%),linear-gradient(0deg,#041516d9,transparent 27%,transparent 68%,#031513a3);
+}
+#china .ix-ready .sky-ink::before,.ix-stock::before,.ix-dowel::after{
+ content:"";position:absolute;inset:0;pointer-events:none;background:var(--ix-grain) 0 0/155px;mix-blend-mode:overlay;
+}
+#china .ix-ready .sky-ink::before{opacity:.17}
+#china .ix-ready .scene-field::after{
+ content:"";position:absolute;z-index:3;inset:0 0 auto;height:12svh;
+ background:linear-gradient(#08191bc7,transparent);
+}
+#china .ix-ready .hero-letter{width:40%;top:45%}
+#china .ix-ready .hero-letter h2{font-size:min(8.55vw,15.3svh);line-height:.89;margin:.1em 0 .21em}
+#china .ix-ready .hero-letter p{font-size:min(3.1vw,5.4svh);max-width:99%}
+#china .ix-ready .hero-letter h2:lang(zh-CN){font-size:min(7.75vw,15svh);line-height:1.2}
+#china .ix-ready .hero-letter p:lang(zh-CN){font-size:min(2.04vw,4.2svh);line-height:1.5}
+#china .ix-ready .follow-eye{max-width:98%;text-align:left}
+#china .ix-ready .follow-eye span{max-width:62%}
+#china .ix-ready .floating-object{display:none}
+#china .ix-ready .sky-credit{visibility:visible;bottom:3.3svh;max-width:39%;z-index:1}
+#china .ix-leaving .sky-credit{visibility:hidden}
+.ix-ready{--ix-fold:62%;--ix-turn:0px}
+.ix-roll{
+ position:absolute;z-index:2;left:var(--ix-x,55%);top:var(--ix-y,50%);
+ width:min(71vw,109svh);aspect-ratio:1.60;container-type:inline-size;
+ transform:translate(-50%,-50%) rotate(var(--ix-angle,-6deg)) skewX(var(--ix-skew,1deg)) scale(var(--ix-mag,1));
+ pointer-events:none;
+}
+.ix-shadow{
+ position:absolute;inset:1.6% 1.3% 0 var(--ix-fold);box-shadow:0 4.6cqw 5.8cqw #040a08a8,0 1.4cqw 1.9cqw #0a0c0899,0 3px 9px #040606;
+}
+.ix-stock{
+ position:absolute;inset:0;clip-path:inset(0 0 0 var(--ix-fold));
+ background:linear-gradient(99deg,#6a593c,#a6905b 12%,#b69e6a 27%,#ccba89 58%,#d8c691 78%,#af9158);
+ box-shadow:inset 0 .15cqw .12cqw #fff4bf,inset 0 -.29cqw .15cqw #53411a;
+}
+.ix-stock::before{
+ background:var(--ix-weave) 50% 50%/4cqw auto,var(--ix-grain) 0 0/135px;
+ mix-blend-mode:normal;opacity:.55;
+}
+.ix-stock::after{
+ content:"";position:absolute;inset:1.25% 1.5%;pointer-events:none;
+ border-block:.1cqw solid #5033109e;box-shadow:inset 0 .11cqw .07cqw #fff4ba9c,inset 0 -.13cqw .09cqw #fff4ba9c;
+}
+.ix-mat{
+ position:absolute;inset:3.9% 13.5%;
+ background:#c7b996;
+ box-shadow:0 0 0 .09cqw #282518,0 0 0 .45cqw #443721,0 0 0 .54cqw #f4cf83,0 0 0 .66cqw #574725,0 0 0 1.24cqw #525741,0 0 0 1.34cqw #e6cf86,0 0 0 1.45cqw #6b4e1f;
+}
+.ix-plate{
+ position:absolute;inset:5.34% 14.5%;background:#d9ccb0;
+ box-shadow:0 .09cqw .2cqw #fff7e598,0 -.09cqw .25cqw #37261378;
+}
+.ix-plate img,.ix-plate canvas,.ix-plate::after{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ix-plate::after{
+ content:"";box-shadow:inset 0 0 1.55cqw #4c321a1f;
+ background:linear-gradient(118deg,#7c490c10 17%,#ffffb810 46%,transparent 67%,#4f300704);
+}
+.ix-plate b{position:absolute;inset:0 auto auto 0}
+.ix-plate b:nth-of-type(2){left:100%}
+.ix-plate b:nth-of-type(3){top:100%}
+.ix-title,.ix-pad{
+ position:absolute;background:#dfcfa9 var(--ix-grain) center/185px;background-blend-mode:soft-light;
+ color:#2e271b;border:.15cqw solid #584529;box-shadow:0 0 0 .32cqw #ede1c2,0 0 0 .45cqw #736039,0 .3cqw .37cqw #3a280a67;
+}
+.ix-title{right:5.1%;top:10%;padding:2.5% .68% 3.5%;font:600 3.12cqw/1.1 'Kaiti SC',STKaiti,KaiTi,'Songti SC',serif;writing-mode:vertical-rl;letter-spacing:.13em;white-space:nowrap}
+.ix-pad{left:4.8%;bottom:8%;width:5.4%;height:17%}
+.ix-pad::before{content:"";position:absolute;inset:7% 10%;border:.10cqw solid #8a644460}
+.ix-pad svg{position:absolute;left:6%;width:88%;top:18%;height:67%;transform:rotate(-4deg);opacity:0;mix-blend-mode:multiply}
+.has-seal .ix-pad svg{opacity:1}
+.ix-dowel{
+ position:absolute;top:-.45%;bottom:-.45%;width:4.84%;left:var(--ix-fold);transform:translateX(-50%);
+ border-radius:49% / 1.85%;background:
+ linear-gradient(90deg,#29180fd9,#37211226 24%,#fff2c365 45%,transparent 64%,#2b130788 92%,#1e1109b8),
+ var(--ix-weave) var(--ix-turn) 0/3.9cqw,#ab8554;
+ box-shadow:.55cqw .93cqw .73cqw #180b0459,1.5cqw .94cqw 2.25cqw #140b05a8,-.6cqw 1.4cqw 1.2cqw #07090475;
+}
+.ix-dowel::before{
+ content:"";position:absolute;inset:.35% 0;border-block:.24cqw double #523c1f;box-shadow:inset 0 .25cqw .22cqw #f7d889,inset 0 -.26cqw .16cqw #cf9e51;
+}
+.ix-dowel.ix-right{
+ left:99.6%;width:3.65%;
+ background:linear-gradient(90deg,#1d1009,#4f2316 10%,#864528 32%,#c8864a 43%,#5a2f1e 65%,#2e140c 95%);
+ box-shadow:-.44cqw .8cqw 1.5cqw #22110699,.95cqw 1cqw 1.15cqw #0007;
+}
+.ix-knob{
+ display:block;position:absolute;bottom:99.54%;left:5%;width:90%;height:7.85%;border-radius:50% 50% 12% 12% / 7% 7% 5% 5%;
+ background:linear-gradient(90deg,#140e09,#483d2d 20%,#7f775f 31%,#323526 42%,#201d15 72%,#080605 91%,#4b4432);
+ box-shadow:inset 0 -.18cqw #1f160d,inset 0 .2cqw .08cqw #d4ba80,0 .3cqw .46cqw #0a0705ad;
+}
+.ix-knob:last-child{bottom:auto;top:99.54%;transform:scaleY(-1)}
+.ix-knob::before,.ix-knob::after{
+ content:"";position:absolute;left:-5%;width:110%;height:14%;bottom:10%;
+ background:linear-gradient(90deg,#5d3a19,#a57538 10%,#f9dc84 27%,#b7884b 40%,#633919 69%,#cfab68 84%,#583512);
+ border-radius:25% / 45%;box-shadow:0 .11cqw .08cqw #0b0804,inset 0 .1cqw #f4d181bd;
+}
+.ix-knob::after{bottom:73%;height:11%;left:-2%;width:104%;box-shadow:0 .1cqw #140a06,0 .45cqw #9c7537,0 .55cqw #080602}
+.ix-seal,.ix-touch{
+ position:absolute;z-index:1;bottom:3svh;left:calc(var(--folio) + 1.6vw);min-height:44px;
+ display:flex;gap:12px;align-items:center;color:#fff9e8;text-shadow:0 1px 6px #08130e;
+ font:540 clamp(14px,1.06vw,20px)/1.25 var(--ui);text-align:left;
+}
+.ix-seal svg{width:clamp(30px,2.6vw,49px);transform:rotate(-5deg);transition:transform .32s var(--ease);filter:drop-shadow(1px 2px 1px #1c100a5c)}
+.ix-touch svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.45;flex:none}
+.ix-seal:hover svg,.ix-seal:focus-visible svg{transform:rotate(5deg) translateY(-4px)}
+.ix-seal:hover span,.ix-touch:hover span{text-decoration:underline;text-underline-offset:.25em}
+.ix-seal[hidden],.ix-touch[hidden]{display:none}
+@media(max-width:760px){
+ #china .ix-ready .hero-letter{width:91%;top:31%}
+ #china .ix-ready .hero-letter h2{font-size:min(11.4vw,8.8svh)}
+ #china .ix-ready .hero-letter p{font-size:min(6.9vw,4svh)}
+ #china .ix-ready .hero-letter h2:lang(zh-CN){font-size:13vw}
+ #china .ix-ready .hero-letter p:lang(zh-CN){font-size:5vw}
+ #china .ix-ready .follow-eye{margin-top:2.1svh;font-size:12px}
+ #china .ix-ready .follow-eye span{display:none}
+ .ix-roll{width:min(87vw,105svh)}
+ .ix-seal,.ix-touch{left:var(--edge);max-width:36%;font-size:12px;gap:9px}
+ #china .ix-ready .sky-credit{max-width:52%;font-size:11px;bottom:3.45svh}
+}
+@media(max-height:515px) and (orientation:landscape){
+ .ix-roll{width:min(62vw,84svh)}
+ #china .ix-ready .hero-letter{width:51%;left:var(--edge);top:43%}
+ #china .ix-ready .hero-letter h2{font-size:11svh}
+ #china .ix-ready .hero-letter p{font-size:5.7svh}
+ .ix-seal,.ix-touch{left:var(--edge);font-size:12px;bottom:1svh}
+ #china .ix-ready .sky-credit{max-width:53%;font-size:10px;bottom:2svh}
+}
+@media(prefers-reduced-motion:reduce){
+ #china .ix-ready .sky-credit,.ix-seal{bottom:6svh}
+ .ix-roll{margin-top:calc(.5 * var(--lip))}
+ .ix-plate canvas{display:none}
+}
+.ix-plate canvas[hidden]{display:none}

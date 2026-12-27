@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#142e32">
+<title>Museo Vivo · A gallery in conversation</title>
+<meta name="description" content="Explore paintings, prints, sculpture and ceramics with 28 illustrated artist companions. Ask a question, share a thought and keep a journal.">
+<link rel="icon" href="assets/scene/emblem.svg">
+<link rel="preload" href="assets/scene/valley.webp" as="image">
+<link rel="preload" href="assets/fonts/cormorantgaramond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/font.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="assets/inside/cast.css">
+<link rel="stylesheet" href="assets/inside/invitation.css">
+<link rel="stylesheet" href="assets/inside/epilogue.css">
+<link rel="stylesheet" href="assets/inside/visit.css">
+<link rel="stylesheet" href="assets/inside/collection.css">
+<link rel="stylesheet" href="assets/inside/finder.css">
+<link rel="stylesheet" href="assets/inside/import.css">
+<script defer src="assets/inside/details.js"></script>
+<script defer src="assets/inside/cast.js"></script>
+<script defer src="assets/inside/narrator.js"></script>
+<script defer src="assets/inside/visit.js"></script>
+<script defer src="data.js"></script>
+<script defer src="assets/inside/guests.js"></script>
+<script defer src="assets/inside/table-readings.js"></script>
+<script defer src="assets/inside/voices.js"></script>
+<script defer src="assets/inside/vision.js"></script>
+<script defer src="app.js"></script>
+<script defer src="assets/inside/collage.js"></script>
+<script defer src="assets/inside/invitation.js"></script>
+<script defer src="assets/inside/epilogue.js"></script>
+<script defer src="assets/key/key.js"></script>
+<script defer src="assets/inside/import.js"></script>
+<script defer src="assets/inside/finder.js"></script>
+<link rel="stylesheet" href="assets/inside/hue-wheel.css">
+<script defer src="assets/inside/hue-wheel.js"></script>
+<link rel="stylesheet" href="assets/inside/colors.css">
+<script defer src="assets/inside/colors.js"></script>
+<script defer src="assets/inside/volume-vase.js"></script>
+<script defer src="assets/inside/volume.js"></script>
+<script defer src="assets/inside/pond.js"></script>
+<script defer src="assets/inside/starlight.js"></script>
+<script defer src="assets/inside/skiff.js"></script>
+<script defer src="assets/inside/visitors.js"></script>
+<script defer src="assets/inside/horse.js"></script>
+<script defer src="assets/inside/atelier-light.js"></script>
+<script defer src="assets/inside/porcelain.js"></script>
+<script defer src="assets/inside/ink-scroll.js"></script>
+<script defer src="assets/inside/bronze.js"></script>
+<script defer src="assets/inside/ideas.js"></script>
+<script defer src="assets/inside/scale-study.js"></script>
+<script defer src="assets/inside/scenes.js"></script>
+<script defer src="assets/inside/collection.js"></script>
+<script defer src="assets/inside/quotes.js"></script>
+<link rel="stylesheet" href="assets/inside/practices.css">
+<link rel="stylesheet" href="assets/inside/scenes.css">
+<link rel="stylesheet" href="assets/inside/volume.css">
+<link rel="stylesheet" href="assets/inside/outer-edges.css">
+<link rel="stylesheet" href="assets/inside/materials.css">
+<link rel="stylesheet" href="assets/inside/ink-scroll.css">
+<link rel="stylesheet" href="assets/inside/porcelain.css">
+<link rel="stylesheet" href="assets/inside/atelier-light.css">
+<script defer src="assets/inside/outer-edges.js"></script>
+<link rel="stylesheet" href="assets/inside/quotes.css">
+<link rel="stylesheet" href="assets/inside/ideas.css">
+<link rel="stylesheet" href="assets/inside/scale-study.css">
+<link rel="stylesheet" href="assets/inside/voices.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <defs>
+  <filter id="graphite" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+   <feColorMatrix type="saturate" values="0" result="gray"/>
+   <feGaussianBlur in="gray" stdDeviation="2.35" result="soft"/>
+   <feComponentTransfer in="soft" result="negative">
+    <feFuncR type="linear" slope="-.96" intercept=".96"/>
+    <feFuncG type="linear" slope="-.96" intercept=".96"/>
+    <feFuncB type="linear" slope="-.96" intercept=".96"/>
+   </feComponentTransfer>
+   <feBlend mode="color-dodge" in="negative" in2="gray" result="lines"/>
+   <feComposite operator="in" in="lines" in2="SourceAlpha"/>
+  </filter>
+  <symbol id="icon-mark" viewBox="0 0 42 42"><g fill="none" stroke="currentColor" stroke-width="1.35"><path d="M3 38h36M5 35h32M7 32V17a14 14 0 0 1 28 0v15M11 32V17a10 10 0 0 1 20 0v15M4 17h10m14 0h10M4 32h10m14 0h10"/><path d="M21 11.5c0 6.4 1 9.5 7.3 10-6.3.5-7.3 3.3-7.3 10-.2-6.8-1.1-9.5-7.3-10 6.2-.5 7.1-3.6 7.3-10Z" fill="currentColor" stroke-width=".3"/></g></symbol>
+  <symbol id="icon-arrow" viewBox="0 0 28 20"><path d="M1 10h25M18 2l8 8-8 8"/></symbol>
+  <symbol id="icon-down" viewBox="0 0 24 24"><path d="M12 1v21m-7-7 7 7 7-7"/></symbol>
+  <symbol id="icon-up" viewBox="0 0 24 24"><path d="M12 21V3M4.5 11 12 3l7.5 8"/></symbol>
+  <symbol id="icon-cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M1 8h22M1 16h22"/></symbol>
+  <symbol id="icon-book" viewBox="0 0 24 24"><path d="M12 6Q8 3 1.5 4v15q6-1 10.5 2 4.5-3 10.5-2V4Q16 3 12 6v15"/></symbol>
+  <symbol id="icon-save" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-4-7 4Z"/></symbol>
+  <symbol id="icon-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="icon-zoom" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+  <symbol id="icon-link" viewBox="0 0 24 24"><path d="m5 19 14-14M6 5h13v13"/></symbol>
+  <symbol id="icon-star" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M16 0c1 13 3 15 16 16-13 1-15 3-16 16C15 19 13 17 0 16 13 15 15 13 16 0Z"/></symbol>
+ </defs>
+</svg>
+<header id="header">
+ <button class="brand" data-go="lobby" aria-label="Museo Vivo"><svg aria-hidden="true"><use href="#icon-mark"/></svg><span>Museo Vivo</span></button>
+ <nav id="nav" aria-label="Tour"></nav>
+ <div class="tools">
+  <button id="discover" data-find><svg class="ic" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.2"/><path d="m15.5 15.5 6 6"/></svg><span>Find art</span></button>
+  <button id="bring" data-bring><svg class="ic" viewBox="0 0 24 24"><path d="M12 16V2m-5 5 5-5 5 5M3 14v7h18v-7"/></svg><span>Upload</span></button>
+  <button id="sound" aria-pressed="false" aria-label="Play ambience"><span class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+  <button id="language" aria-label="切换到中文">中</button>
+  <button id="book" class="round" aria-label="Journal"><svg class="ic"><use href="#icon-book"/></svg></button>
+  <button id="menu" aria-label="Menu"><svg class="ic"><use href="#icon-menu"/></svg></button>
+ </div>
+</header>
+<aside id="spine"></aside>
+<main>
+ <section id="lobby" aria-label="Museo Vivo">
+  <div class="stage">
+   <img src="assets/scene/valley.webp" alt="" class="landscape" fetchpriority="high">
+   <div class="vignette"></div>
+   <div class="draft" aria-hidden="true"></div>
+   <div class="figure left"><img src="assets/scene/laurel.webp" alt="" fetchpriority="high"><button id="laurel" class="object-link"></button></div>
+   <div class="figure right"><img src="assets/scene/painter.webp" alt="" fetchpriority="high"><button id="palette" class="object-link"></button></div>
+   <div class="door"><img src="assets/scene/stargazer.webp" alt=""></div>
+   <canvas id="dust" aria-hidden="true"></canvas>
+   <div class="hero-copy">
+    <h1><span>Art <em>in</em></span> <span>Dialogue</span></h1>
+    <p id="intro"></p>
+    <div class="chapter-list"></div>
+   </div>
+   <div class="reveal-title"><h2 id="threshold"></h2><p id="subheading"></p>
+    <button id="selectHere" data-go="artists"></button>
+   </div>
+   <button id="keyButton"><canvas id="keyCanvas"></canvas><span></span></button>
+   <div class="hero-bottom">
+    <button id="about"><span class="info">i</span><span id="about-label">About</span></button>
+    <button class="scroll" data-go="artists"><svg class="ic"><use href="#icon-down"/></svg><span id="scroll-label"></span></button>
+    <button class="visit"><span id="visit-label"></span><svg class="ic"><use href="#icon-link"/></svg></button>
+   </div>
+  </div>
+ </section>
+ <section id="artists" class="paper torn"></section>
+ <section id="collection"></section>
+ <div id="exhibit"></div>
+ <section id="recap" class="paper"></section>
+ <section id="salon"></section>
+</main>
+<aside id="folioIndex"></aside>
+<dialog id="drawer"></dialog>
+<dialog id="viewer"></dialog>
+<div role="status" id="toast" aria-live="polite"></div>
+<audio id="ambience" preload="none" loop></audio>
+<noscript>需要启用 JavaScript 才能参加导览。Please enable JavaScript to enter the gallery.</noscript>
+</body>
+</html>

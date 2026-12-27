@@ -1,0 +1,180 @@
+/* A stage, two scales. The uncut photograph opens in the usual viewer. */
+#postmodernism .ps-ready{
+ --ps-ink:#15182e;--ps-yellow:#ffdc48;--ps-room:calc(1 - var(--ps-city));--ps-shift:0;
+ --ps-floor:17svh;--ps-low:12svh;--ps-left:calc(var(--folio) + 2vw);
+}
+#postmodernism .ps-ready .scene-field{background:#ffb69f}
+#postmodernism .ps-ready .sky-ink{background:linear-gradient(#100d29af,transparent max(70px,13svh));z-index:3}
+#postmodernism .ps-ready :is(.floating-object,.incoming){display:none}
+.ps-space,.ps-curtain,.ps-wedge,.ps-ground,.ps-asphalt,.ps-object,.ps-model>svg{position:absolute;inset:0;pointer-events:none}
+.ps-space{background:#ffb69f}
+.ps-curtain{background:#93ceee;opacity:var(--ps-city)}
+.ps-ground{
+ top:calc(100% - var(--ps-floor) - 3svh);background:#8cd5bc;
+ border-top:3px solid var(--ps-ink);overflow:hidden;
+}
+.ps-ground:after{
+ content:'';position:absolute;inset:-55% -45%;
+ background:repeating-linear-gradient(90deg,transparent 0 calc(7.6vw - 2px),var(--ps-ink) calc(7.6vw - 2px) 7.6vw),
+ repeating-linear-gradient(0deg,transparent 0 calc(6svh - 2px),var(--ps-ink) calc(6svh - 2px) 6svh);
+ transform:perspective(28svh) rotateX(58deg);
+ opacity:var(--ps-room);
+}
+.ps-asphalt{
+ top:calc(100% - var(--ps-low));background:var(--ps-ink);
+ border-top:3px solid var(--ps-ink);
+}
+.ps-asphalt:before{
+ content:'';position:absolute;bottom:100%;height:calc(var(--ps-floor) - var(--ps-low));
+ left:0;right:0;opacity:var(--ps-city);
+ background:repeating-linear-gradient(90deg,#fbe7be 0 3.2vw,transparent 3.2vw 6vw) 0 60%/auto 3px no-repeat,#575579;
+}
+.ps-wedge{
+ background:#282875;
+ clip-path:polygon(0 0,54% 0,47% 100%,0 100%);
+ transform:translateX(calc((var(--folio) - 47%) * var(--ps-shift)));
+ bottom:var(--ps-low);
+}
+.ps-wedge:before,.ps-wedge:after{
+ content:'';position:absolute;top:0;left:53%;width:7%;height:14%;border-bottom-left-radius:100%;
+ background:repeating-linear-gradient(118deg,#ff9280 0 7px,transparent 7px 17px);
+ transform:translate(-93%,0) rotate(-1deg);
+}
+.ps-wedge:after{
+ top:auto;bottom:-5%;left:43%;height:21%;width:11%;background:radial-gradient(var(--ps-ink) 2.4px,transparent 2.6px) 0 0/13px 13px;
+ border-radius:50% 50% 0 0;transform:rotate(-5deg);
+}
+.ps-blimp{display:none}
+.ps-model{
+ position:absolute;left:calc(75% - var(--ps-shift)*16%);
+ bottom:var(--ps-floor);aspect-ratio:880/900;
+ width:min(calc(41vw + var(--ps-shift)*8vw),calc(64svh + var(--ps-shift)*3.5svh));
+ transform:translateX(-50%);
+ clip-path:inset(-120% -550% calc(var(--ps-low) - var(--ps-floor) + 2px) -550%);
+}
+.ps-model>svg{width:100%;height:100%;overflow:visible}
+.ps-model .ps-shapes{transform:translate(calc(var(--ps-city)*13%),calc(var(--ps-city)*-11%)) scale(calc(1 - var(--ps-city)*.18))}
+.ps-model .ps-shapes>*:not(:first-child){opacity:var(--ps-room)}
+.ps-model .ps-buildings{opacity:var(--ps-city);transform:translateY(calc(27% * var(--ps-room)));clip-path:inset(-100% -550% calc(27% * var(--ps-room)) -550%)}
+.ps-model .ps-home,.ps-model .ps-books{opacity:clamp(0,calc(1 - var(--ps-city)*1.9),1)}
+.ps-model .ps-home{transform:translateY(calc(13% * var(--ps-city)))}
+.ps-model .ps-books{transform:translateY(calc(-8% * var(--ps-city)))}
+.ps-model .ps-glass,.ps-model .ps-street,.ps-model .ps-taxi{opacity:clamp(0,calc(var(--ps-city)*1.6 - .6),1)}
+.ps-model .ps-taxi{transform:translateX(calc(100% * var(--ps-drive)))}
+.ps-object{filter:drop-shadow(.51vw .58vw 0 #17132d8c)}
+#postmodernism .ps-object .sky-art{
+ display:block;clip-path:url(#ps-contour);transform:none;object-fit:fill;opacity:1;
+}
+#postmodernism .ps-ready .hero-letter{
+ left:var(--ps-left);width:31vw;top:45%;color:#fff8e5;z-index:3;
+ text-shadow:none;transform:translateY(calc(-48% + var(--rise)*.5));
+}
+#postmodernism .ps-ready .hero-letter i{color:var(--ps-yellow)}
+#postmodernism .ps-ready .hero-letter i:after{
+ content:'';display:inline-block;vertical-align:middle;width:3.6em;height:.44em;margin-left:.72em;
+ background:repeating-linear-gradient(117deg,var(--ps-yellow) 0 3px,transparent 3px 8px);
+}
+#postmodernism .ps-ready h2{font-size:min(7.65vw,13svh);line-height:.87;margin:.15em 0 .27em -.045em}
+#postmodernism .ps-ready h2 button{display:block;max-width:3.7em;overflow-wrap:normal}
+#postmodernism .ps-ready .hero-letter p{font-size:min(2.82vw,5svh);max-width:98%;line-height:1.12}
+#postmodernism .ps-ready .hero-letter:lang(zh-CN) h2{font-size:min(8.32vw,14svh);line-height:1.03}
+#postmodernism .ps-ready .hero-letter:lang(zh-CN) p{font-size:min(2.43vw,4.4svh);line-height:1.35}
+#postmodernism .ps-ready .follow-eye{margin-top:2.3svh;max-width:95%;text-shadow:none}
+#postmodernism .ps-ready .sky-credit{
+ color:#fff8e5;visibility:visible;opacity:1;bottom:calc(var(--ps-low)*.5);transform:translateY(50%);
+ text-shadow:none;z-index:4;max-width:40%;
+}
+#postmodernism .ps-chooser{
+ display:flex;align-items:center;position:absolute;z-index:4;left:var(--ps-left);
+ bottom:calc(var(--ps-low)*.5);transform:translateY(50%);border:1.5px solid #fff7e2;
+}
+#postmodernism .ps-chooser button{
+ display:flex;align-items:center;justify-content:center;gap:.6em;color:#fff8e5;
+ min-height:44px;min-width:clamp(96px,8.25vw,158px);font:560 clamp(14px,1.08vw,21px)/1 var(--ui);
+}
+#postmodernism .ps-chooser button:hover{background:#473a9f}
+#postmodernism .ps-chooser button[aria-pressed=true]{color:var(--ps-ink);background:var(--ps-yellow)}
+#postmodernism .ps-chooser button:focus-visible{outline:3px solid #75edd5;outline-offset:4px}
+#postmodernism .ps-ready.ps-away :is(.sky-credit,.ps-chooser){visibility:hidden}
+@media(min-width:761px) and (max-width:1050px){
+ #postmodernism .ps-ready{--ps-left:calc(var(--folio) + .8vw)}
+ #postmodernism .ps-ready h2{font-size:min(7.2vw,13svh)}
+ #postmodernism .ps-ready .hero-letter{width:28vw}
+ #postmodernism .ps-ready .follow-eye span{display:none}
+}
+@media(max-width:760px) and (orientation:portrait), (max-aspect-ratio:1/1) and (min-width:761px){
+ #postmodernism .ps-ready{
+  --ps-left:var(--edge);--ps-low:max(10.7svh,68px);--ps-floor:calc(var(--ps-low) + 3.8svh);
+ }
+ #postmodernism .ps-ready .hero-letter{
+  top:max(calc(var(--head) + 49px),13svh);width:94%;transform:translateY(calc(var(--rise)*.043));left:var(--edge);
+ }
+ #postmodernism .ps-ready .hero-letter i{display:none}
+ #postmodernism .ps-ready h2{font-size:min(12.45vw,7.5svh);margin:0 0 1.45svh -.035em;line-height:1}
+ #postmodernism .ps-ready h2 button{max-width:100%;white-space:nowrap}
+ #postmodernism .ps-ready .hero-letter:lang(zh-CN) h2{font-size:min(12.6vw,8svh)}
+ #postmodernism .ps-ready .hero-letter:lang(zh-CN) p,#postmodernism .ps-ready .hero-letter p{font-size:min(6.1vw,3.3svh);margin:0}
+ #postmodernism .ps-ready .follow-eye{font-size:13px;margin-top:.6svh;gap:7px}
+ #postmodernism .ps-ready .follow-eye span{font-size:1.2em}
+ #postmodernism .ps-wedge{
+  bottom:0;clip-path:polygon(0 0,100% 0,100% max(31%,188px),0 max(37%,225px));transform:translateY(calc(-43% * var(--ps-shift)));
+ }
+ #postmodernism .ps-wedge:after{display:none}
+ #postmodernism .ps-wedge:before{left:98%;top:20%;height:14%;width:17%;border-radius:50%;transform:translateX(-100%);opacity:.73}
+ #postmodernism .ps-model{
+  width:min(calc(84vw + var(--ps-shift)*14vw),calc(44svh + var(--ps-shift)*14svh));
+  left:50%;bottom:var(--ps-floor);
+ }
+ #postmodernism .ps-chooser button{min-width:clamp(68px,21vw,125px);min-height:42px;font-size:13px;gap:.38em}
+ #postmodernism .ps-chooser svg{width:17px}
+ #postmodernism .ps-ready .sky-credit{font-size:clamp(10px,2.8vw,15px);max-width:46%;bottom:calc(var(--ps-low)*.5)}
+}
+@media(orientation:landscape) and (max-height:455px){
+ #postmodernism .ps-ready{--ps-low:15svh;--ps-floor:19svh;--ps-left:var(--edge)}
+ #postmodernism .ps-ready .hero-letter{top:55%;width:43%}
+ #postmodernism .ps-ready h2{font-size:min(8vw,12svh)}
+ #postmodernism .ps-ready .hero-letter p{font-size:5.2svh;margin-top:0}
+ #postmodernism .ps-ready .hero-letter i{display:none}
+ #postmodernism .ps-ready .sky-credit{font-size:10px}
+ #postmodernism .ps-chooser button{min-height:34px;min-width:87px}
+}
+@media(max-aspect-ratio:4/7){
+ .ps-blimp{display:block;position:absolute;top:15%;left:0;width:100%;overflow:visible;
+  opacity:calc(var(--ps-shift)*var(--ps-city));
+  transform:translateX(calc((var(--ps-drive) - .04) * 55%))}
+ #postmodernism .ps-ready{--ps-floor:calc(var(--ps-low) + 7svh)}
+ #postmodernism .ps-taxi{transform:translate(calc(100% * var(--ps-drive)),3.5%) scale(1.1)}
+}
+@media(min-width:761px) and (max-aspect-ratio:1/1){
+ #postmodernism .ps-space{left:var(--folio);overflow:hidden}
+ #postmodernism .ps-ready{--ps-left:calc(var(--folio) + 2.5vw)}
+ #postmodernism .ps-ready .scene-field{background:#252557}
+ #postmodernism .ps-ready .hero-letter{left:var(--ps-left);width:calc(96vw - var(--folio));top:10svh}
+ #postmodernism .ps-ready h2{font-size:min(10vw,7svh)}
+ #postmodernism .ps-ready .hero-letter p{font-size:min(4vw,3.6svh)}
+ #postmodernism .ps-ready .follow-eye span{display:inline}
+ #postmodernism .ps-chooser button{min-width:116px}
+ #postmodernism .ps-ready .sky-credit{font-size:15px}
+ #postmodernism .ps-model{width:min(82%,calc(45svh + var(--ps-shift)*12svh))}
+}
+@media(prefers-reduced-motion:reduce){
+ #postmodernism .ps-ready .ps-space{top:var(--lip)}
+ #postmodernism .ps-ready .sky-ink{top:var(--lip)}
+ #postmodernism .ps-ready .scene-field{background:#282875}
+ #postmodernism .leaf:before{display:none}
+}
+@media(max-width:760px) and (orientation:portrait) and (max-height:680px){
+ #postmodernism .ps-ready .hero-letter{top:calc(var(--head) + 40px)}
+ #postmodernism .ps-ready .hero-letter h2{font-size:min(12vw,6.9svh);margin-bottom:.9svh}
+ #postmodernism .ps-ready .hero-letter p{font-size:min(5.6vw,3.25svh)}
+ #postmodernism .ps-ready .follow-eye{margin:0}
+ #postmodernism .ps-ready .follow-eye span{display:none}
+ #postmodernism .ps-wedge:before{top:calc(var(--head) + 98px);width:12%;height:11%}
+ #postmodernism .ps-model{width:min(80vw,calc(39svh + var(--ps-shift)*18svh))}
+}
+@media(min-aspect-ratio:4/7){
+ #postmodernism .ps-taxi{transform:translate(calc(100% * var(--ps-drive)),1.65svh)}
+}
+@media(max-width:760px) and (orientation:portrait),(max-aspect-ratio:1/1) and (min-width:761px){
+ #postmodernism .ps-wedge{transform:translateY(calc(-43% * var(--ps-shift) * var(--ps-shift)))}
+}

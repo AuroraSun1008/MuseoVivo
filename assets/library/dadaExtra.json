@@ -1,0 +1,40 @@
+[
+  {
+    "id": "cma_138684",
+    "section": "dada",
+    "title": "Little Dance",
+    "titleZh": "小舞曲",
+    "artist": "Kurt Schwitters",
+    "artistZh": "库尔特·施维特斯",
+    "date": "1920",
+    "museum": "The Cleveland Museum of Art",
+    "source": "cma",
+    "url": "https://www.clevelandart.org/art/1963.1",
+    "image": "assets/library/cma_138684.jpg",
+    "thumb": "assets/library/cma_138684-sm.jpg",
+    "medium": "Collage",
+    "description": "Find the strip marked “21” near the middle. Follow the torn edges down to the right. How many times does the printed text change direction?",
+    "descriptionZh": "找找中间印着「21」的窄纸条。沿着撕开的纸边往右下看，印刷文字换了几次方向？",
+    "width": 1715,
+    "height": 2300
+  },
+  {
+    "id": "nga_154076",
+    "section": "dada",
+    "title": "Kleine Dada Soirée (Small Dada Evening)",
+    "titleZh": "小型达达晚会",
+    "artist": "Theo van Doesburg and Kurt Schwitters",
+    "artistZh": "西奥·范·杜斯堡、库尔特·施维特斯",
+    "date": "1922",
+    "museum": "National Gallery of Art, Washington",
+    "source": "nga",
+    "url": "https://www.nga.gov/artworks/154076-kleine-dada-soiree-small-dada-evening",
+    "image": "assets/library/nga_154076.jpg",
+    "thumb": "assets/library/nga_154076-sm.jpg",
+    "medium": "Lithographic poster and program, printed in red and black on wove paper",
+    "description": "Read just the red letters first. Then follow one of the black pointing hands. Where would you turn the page sideways to keep reading?",
+    "descriptionZh": "先只读红色的大字，再顺着一只黑色小手指的方向看。读到哪里，你会想把纸横过来？",
+    "width": 2285,
+    "height": 2300
+  }
+]
