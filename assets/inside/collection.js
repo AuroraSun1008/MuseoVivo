@@ -358,8 +358,8 @@ function attach(m,img){
  if(ART[id])return;
  const source=m.source==='personal'?'My collection':m.museum;
  const stops=museumNotes[id]?.slice(2);
- const spots=stops?stops.map(([x,y,zh,en,q,r])=>({...spotAt(img,x,y),label:[zh,en],question:[q,r]})):samplePainting(img);
- ART[id]={custom:true,creator:m.creator,image:m.image,link:/^https:\/\//.test(m.url)?m.url:'',
+ const spots=stops?stops.map(([x,y,zh,en,q,r])=>({...spotAt(img,x,y),label:[zh,en],question:[q,r]})):readingRoom.prepare(m,img);
+ ART[id]={custom:true,section:m.section,creator:readingRoom.maker(m),image:m.image,link:/^https:\/\//.test(m.url)?m.url:'',
   title:[m.titleZh||m.title,m.title],full:[m.artistZh||m.artist||'作者未填',m.artist||'Artist unknown'],
   medium:m.medium||'',date:[m.dateZh||(m.date?zhDate(m.date):''),m.date||''],museum:[m.museumZh||labels[m.source]||source,source],
   description:[m.descriptionZh||m.description||'',m.description||''],ratio:img.naturalWidth/img.naturalHeight,focus:'50% 50%',spots};
@@ -368,7 +368,7 @@ function attach(m,img){
  $('#exhibit').insertAdjacentHTML('beforeend',room(id));
  displayChat(id);mode();
 }
-async function inspect(m,route=tour,sample=null){
+async function inspect(m,route=tour,sample=null,guide=false){
  if(!m||!(/^(?:[a-z]+|(?:aic|met|cma)_\d+|local_[a-z0-9]+)$/.test(m.id)||
    (get(m.id)===m&&/^(?:pm|dada|nga|arc)_[a-z0-9]+$/.test(m.id))))return;
  const token=++request, modal=$('#finder[open]'), wasInside=inside.active;
@@ -394,6 +394,7 @@ async function inspect(m,route=tour,sample=null){
   if(drawer.open)drawer.close();
   sequence=route.slice();
   inside.enter(m.id);
+  if(guide)requestAnimationFrame(()=>{if(inside.active&&inside.id===m.id)inside.guide()});
  }catch(err){
   const msg=t('暂时无法打开这件作品，请重试或查看馆方页面。','Image unavailable. Retry or visit the museum record.');
   if(error)error.textContent=msg;else toast(msg);

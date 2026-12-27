@@ -78,7 +78,7 @@
   const pageSize=36;
   function sourceRow(r){
     const by=[r.credits.map(id=>l(PEOPLE[id].full)).join(' / '),r.date,textOf(r,'museum')].filter(Boolean);
-    return `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer"><strong>${esc(textOf(r,'title'))}</strong><span>${esc(by.join(' · '))}</span>${symbols.external}</a>`;
+    return `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer"><strong>${esc(textOf(r,'title'))}</strong><span>${esc(by.join(' · '))}</span>${symbols.external}</a>${readingRoom.record(r)}`;
   }
   let session;
   function header() {
@@ -148,6 +148,7 @@
         <strong>${title}</strong><span class="find-by">${by}</span>
       </button>
       <div class="find-museum">${link}</div>
+      <button class="find-guide" type="button" data-read-art="${index}">${t('作品导赏','Art guide')} ↗</button>
     </article>`;
   }
 
@@ -320,6 +321,7 @@
     if(action.room) refresh(s,action.room);
     if('retry' in action) search(s,s.failed?s.page+1:s.page);
     if('deleteArt' in action) remove(s,s.items[action.deleteArt]);
+    if('readArt' in action)window.workshelf.inspect(s.items[action.readArt],s.route,null,true);
     if('inspect' in action) {
       get('.open-failed').textContent='';
       window.workshelf.inspect(s.items[action.inspect],s.route);

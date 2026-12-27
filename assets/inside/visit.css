@@ -259,3 +259,13 @@ html.in-gallery #header .brand{visibility:hidden}
 #artists #company-row.single:active{scroll-snap-type:none}
 #company-row.single .guest{scroll-snap-align:start}
 @media(max-width:650px){#company-row.single .guest{flex-basis:calc((100% - 24px)/3)}}
+
+#finder .find-grid article .find-guide{display:block;width:fit-content;color:#833d24;font-size:13px;line-height:1.5;padding:8px 0;text-align:left;font-weight:600}
+#finder .record-study{font-size:15px;line-height:1.7;padding:10px 0 20px;border-bottom:1px solid var(--rule)}
+#finder .record-study summary{cursor:pointer;color:#803c20;font-weight:600}
+#finder .record-study :is(p,ol,details){margin:10px 0}
+#finder .record-study ol{padding-left:22px;list-style:decimal}
+#finder .record-study li{margin:6px 0}
+#finder .record-study a{display:inline-flex;font-size:14px;padding:0}
+.museum-stop .stop-preview{display:block;overflow:hidden;width:56px;height:60px}
+.museum-stop .stop-preview img{transform:scale(2.65)}

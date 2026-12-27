@@ -274,7 +274,7 @@ window.galleryStudies={
         `Move from the ${hue} near the ${place} toward the ${finer?'stronger':'softer'} contrasts ${way}. I step back to see which area merges first. Marks we could count up close begin to carry the weight of a single tone.`];
     }
     question=['从这处细节到整件作品，目光是怎样移动的？','How does this detail lead the eye through the work?'];
-    return {x:+(a.x*100).toFixed(2),y:+(a.y*100).toFixed(2),label,question,observation,voices};
+    return {x:+(a.x*100).toFixed(2),y:+(a.y*100).toFixed(2),label,question,observation,voices,reading:{place:[pos,place],here:[c,hue],there:[d,other],side:[side,way],delta:dl,edge:change,clear:!open&&!across}};
   }
   window.samplePainting=img=>{
     const data=analyse(img),selected=select(data);

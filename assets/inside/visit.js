@@ -408,23 +408,24 @@ function peek(){
  drawer.addEventListener('close',scheduleRead,{once:true});
  const art=ART[work],s=art.spots[point[work]];
  const info=museumNotes[work],maker=art.creator||work;
- const author=biographies[maker]||GUESTS[maker];
+
  const label=work==='dada_fountain'?t('费城艺术博物馆','Philadelphia Museum of Art'):text(art.museum);
  const links={leonardo:'https://www.louvre.fr/en/explore/the-palace/from-the-mona-lisa-to-the-wedding-feast-at-cana',monet:'https://publications.artic.edu/renoir/reader/monet/section/135621'};
  const stops=art.spots.map((item,n)=>{
   const question=info?.[n+2]?.slice(-2)||item.question;
   return `<button class="museum-stop" aria-pressed="${n===step}" data-look-at="${n}">
-   <img alt="" src="${esc(workSrc(work))}" style="object-position:${item.x}% ${item.y}%;transform-origin:${item.x}% ${item.y}%">
-   <span><b>${n===3?t('你选的点','Your spot'):text(item.label)}</b>${text(question)}</span><span>↗</span></button>`;
+   <span class="stop-preview"><img alt="" src="${esc(workSrc(work))}" style="object-position:${item.x}% ${item.y}%;transform-origin:${item.x}% ${item.y}%"></span>
+   <span><b>${n===3?t('你选的点','Your spot'):text(item.label)}</b>${!info&&n<3?text(item.observation)+t('',' '):''}${text(question)}</span><span>↗</span></button>`;
  }).join('');
  panel(t('作品导赏','Art guide'),`<section class="museum-guide">
  <h3>${text(art.title)}</h3><small>${desc(art)}${art.medium?' · '+esc(art.medium):''}</small>
  ${info?`<h4>${work==='pm_carlton'?t('设计档案摘要','Design archive summary'):t('馆方资料摘要','Museum notes · paraphrased')}</h4><p>${esc(info[lang])}</p>`:''}
  ${/^https:\/\//.test(art.link||'')?`<a class="work-link" href="${esc(art.link)}" target="_blank" rel="noreferrer">${info?label:t('作品来源','Source')+' · '+label} ↗</a>`:''}
  ${links[work]?`<a class="work-link" href="${links[work]}" target="_blank" rel="noreferrer">${t('馆方专文','Museum essay')} ↗</a>`:''}
- ${author?.evidence?`<details><summary>${t('认识作者','Meet the artist')} · ${text(PEOPLE[maker].name)}</summary><p>${text(author.evidence)}</p><a class="work-link" href="${esc(author.url)}" target="_blank" rel="noreferrer">${esc(author.source)} ↗</a></details>`:''}
+ ${readingRoom.background(maker)}
+ ${info?'':readingRoom.intro(art)}
  <h4>${t('画外 · 点选鉴赏点','Museo Vivo · Explore details')}</h4>
- ${!info&&art.description?`<p>${text(art.description)}</p>`:''}
+ ${!info&&art.description?.[lang]?`<p>${text(art.description)}</p>`:''}
  <small>${t('点选后放大细节，听同行者讨论。','Choose a detail to zoom in and hear your companions.')}</small>
  ${stops}
  <button class="text-btn" data-expand="${esc(work)}">${t('查看原图','View original')}${icon('zoom')}</button>
@@ -582,6 +583,6 @@ window.addEventListener('resize',()=>{
  if(W===oldW&&H===oldH)return;
  stop();put(mode==='whole'?fit():focusOn(step));
 });
-return {room,enter,leave,reconnect,cast,chat,detail:select,spotInfo,get active(){return on},get id(){return work}};
+return {room,enter,guide:peek,leave,reconnect,cast,chat,detail:select,spotInfo,get active(){return on},get id(){return work}};
 })();
 
