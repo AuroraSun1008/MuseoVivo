@@ -75,7 +75,7 @@
   language();
   new MutationObserver(language).observe(root,{attributes:true,attributeFilter:['lang']});
 
-  const pin=scene.querySelector('.mv-invite-pin'), motion=matchMedia('(prefers-reduced-motion:reduce)');
+  const pin=scene.querySelector('.mv-invite-pin'), motion=window.galleryMotion;
   const ease=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
   const variable=(name,value)=>pin.style.setProperty('--mv-'+name,value.toFixed(4));
   let pending=false;

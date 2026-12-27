@@ -3,7 +3,7 @@
 // The display shader shades a stationary cutout, never the viewer's image.
 window.atelierLight=(()=>{
  'use strict';
- const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const motion=window.galleryMotion;
  const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(x,b));
  const smooth=x=>{const p=clamp(x);return p*p*(3-2*p)};
  const make=(name,cls)=>{const el=document.createElement(name);el.className=cls;return el};

@@ -123,7 +123,7 @@ function crossing(){
   </g>`).join('')}
  </svg>`;
 }
-const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const motion=window.galleryMotion;
 let cleanup;
 function mount(el,records,chapters){
  cleanup?.();
@@ -215,22 +215,39 @@ function mount(el,records,chapters){
     {transform:`rotate(${tilt}deg)`,opacity:1}],610,i*38);
   });
  }
- function deal(n,direction=0){
+ function deal(n,direction=0,rolling=false,slot=2){
    const count=Math.min(6,rows.length);
-   const start=Math.min(Math.floor(n/6)*6,rows.length-count);
+   const start=rolling&&rows.length>count?(n-slot+rows.length)%rows.length:
+     spread>=0&&rail.querySelector('[data-match="'+n+'"]')?spread:Math.min(Math.floor(n/6)*6,rows.length-count);
    if(start===spread)return;
    spread=start;
-  rail.innerHTML=rows.slice(start,start+count).map(({record:m,sample,exact},i)=>{
+  const old=new Map(Array.from(rail.children,b=>[+b.dataset.match,b]));
+   const next=Array.from({length:count},(_,i)=>{
+   const pos=(start+i)%rows.length;
+   const {record:m,sample,exact}=rows[pos];
+   if(rolling&&old.has(pos))return old.get(pos);
    const hint=title(m)+' · '+sample.hex+(exact?'':t(' · 近似色',' · Nearby color'));
-   return `<button type="button" aria-pressed="false" data-match="${start+i}" style="--sample:${sample.hex}" aria-label="${esc(hint)}" title="${esc(hint)}" ${exact?'':'class="near"'}><img decoding="async" loading="lazy" src="${esc(m.thumb||m.image)}" alt=""></button>`;
-  }).join('');
+   const template=document.createElement('template');
+   template.innerHTML=`<button type="button" aria-pressed="false" data-match="${pos}"  style="--sample:${sample.hex}" aria-label="${esc(hint)}" title="${esc(hint)}" ${exact?'':'class="near"'}><img decoding="async" loading="lazy" src="${esc(m.thumb||m.image)}" alt=""></button>`;
+   return template.content.firstElementChild;
+  });
+   for(const b of old.values())if(!next.includes(b)){entrance.get(b)?.cancel();entrance.delete(b);b.remove()}
+   next.forEach((b,i)=>{if(rail.children[i]!==b)rail.insertBefore(b,rail.children[i]||null)});
 
    const deck=rail.getBoundingClientRect(),source=chips.getBoundingClientRect();
    for(const [i,b] of Array.from(rail.children).entries()){
     const k=i-(count-1)/2;
+    if(rolling){
+     entrance.get(b)?.cancel();entrance.delete(b);
+     if(!motion.matches&&!old.has(+b.dataset.match)){
+       b.style.setProperty('--k',k+direction);
+       b.style.setProperty('--rise',(k+direction)**2);
+       void b.offsetWidth;
+     }
+    }
     b.style.setProperty('--k',k);
     b.style.setProperty('--rise',k*k);
-    if(motion.matches||!stage.classList.contains('color-visible'))continue;
+    if(rolling||motion.matches||!stage.classList.contains('color-visible'))continue;
     const dx=direction?deck.width*.25*direction:source.left+source.width/2-deck.left-deck.width/2;
     const dy=direction?10:source.bottom-deck.top-deck.height*.5;
     run(b,[
@@ -255,16 +272,17 @@ function mount(el,records,chapters){
  }
  image.onload=showSample;
  image.onerror=()=>toast(t('未能载入原图。请换一件作品。','Image unavailable. Try another work.'));
- function show(n){
+ function show(n,rolling=false){
   loupe.hidden=true;
   const direction=spread===-1?0:Math.sign(n-current);
-  current=(n+rows.length)%rows.length;
-  deal(current,direction);
+  const slot=(current-spread+rows.length)%rows.length;
+  current=((n%rows.length)+rows.length)%rows.length;
+  deal(current,direction,rolling,slot);
   const {record:m,sample,exact}=rows[current];
   state.work=m.id;
   const label=title(m),by=artist(m);
   rail.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false');
-  rail.children[current-spread].setAttribute('aria-pressed','true');
+  rail.children[(current-spread+rows.length)%rows.length].setAttribute('aria-pressed','true');
   code.style.setProperty('--sample',sample.hex);
   code.innerHTML=`<i></i>${sample.hex}`;
   code.title=t('复制取色值','Copy sample value');
@@ -284,7 +302,8 @@ function mount(el,records,chapters){
   image.alt=label;
   if(image.getAttribute('src')!==m.image){
     pin.hidden=true;coords=null;image.src=m.image;
-    if(!motion.matches&&stage.classList.contains('color-visible'))run(frame,[
+    if(rolling){entrance.get(frame)?.cancel();entrance.delete(frame)}
+    else if(!motion.matches&&stage.classList.contains('color-visible'))run(frame,[
       {opacity:.04,transform:'translateY(12%) rotate(-4deg) scale(.82)'},
       {opacity:1,transform:'translateY(0) rotate(0) scale(1)'}],510,45);
   }else showSample();
@@ -331,21 +350,60 @@ function mount(el,records,chapters){
   const b=e.target.closest('[data-shade]');
   if(b)choose(state.family,+b.dataset.shade===state.shade?-1:+b.dataset.shade);
  };
- let startX=null,swipeUntil=0;
- rail.onpointerdown=e=>{if(e.isPrimary)startX=e.clientX};
- rail.onpointercancel=()=>{startX=null};
- rail.onpointerup=e=>{
-  if(startX!==null&&Math.abs(e.clientX-startX)>35){
-   swipeUntil=performance.now()+450;
-   show(current+(e.clientX<startX?1:-1));
-  }
-  startX=null;
+ // Follow the finger in card widths. Vertical gestures stay with the page.
+ let drag=null,swipeUntil=0,wheelDelta=0,wheelAt=-Infinity;
+ function advance(steps){
+  if(!steps||rows.length<2)return;
+  show(current+steps,true);
+ }
+ rail.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0||rows.length<2)return;
+  swipeUntil=0;
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,steps:0,unit:Math.max(36,rail.clientWidth*.156),active:false};
  };
+ rail.onpointermove=e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  const dx=drag.x-e.clientX,dy=drag.y-e.clientY;
+  if(!drag.active){
+   if(Math.max(Math.abs(dx),Math.abs(dy))<6)return;
+   if(Math.abs(dx)<Math.abs(dy)){drag=null;return}
+   drag.active=true;
+   rail.setPointerCapture(e.pointerId);
+   rail.classList.add('dragging');
+  }
+  const travel=dx/drag.unit,steps=Math.round(travel);
+  advance(steps-drag.steps);
+  drag.steps=steps;
+  if(!motion.matches)rail.style.translate=(steps-travel)*drag.unit+'px 0';
+ };
+ function finish(e){
+  if(!drag||drag.id!==e.pointerId)return;
+  if(drag.active){
+   swipeUntil=performance.now()+380;
+   rail.classList.remove('dragging');rail.style.translate='';
+  }
+  drag=null;
+ }
+ rail.onpointerup=rail.onpointercancel=finish;
+ rail.onlostpointercapture=e=>{if(e.target===rail)finish(e)};
+ rail.addEventListener('wheel',e=>{
+  if(e.ctrlKey||e.metaKey||rows.length<2||drag)return;
+  const delta=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
+  if(!delta)return;
+  e.preventDefault();
+  const now=performance.now();
+  if(now-wheelAt>160||wheelDelta*delta<0)wheelDelta=0;
+  wheelAt=now;
+  wheelDelta+=delta*(e.deltaMode===1?24:e.deltaMode===2?400:1);
+  const steps=Math.trunc(wheelDelta/64);
+  wheelDelta-=steps*64;
+  advance(Math.max(-6,Math.min(6,steps)));
+ },{passive:false});
  rail.onclick=e=>{
   if(performance.now()<swipeUntil&&e.detail)return;
   const b=e.target.closest('[data-match]');if(b)show(+b.dataset.match);
  };
- for(const b of stage.querySelectorAll('[data-shift]'))b.onclick=()=>show(current+Number(b.dataset.shift));
+ for(const b of stage.querySelectorAll('[data-shift]'))b.onclick=()=>advance(Number(b.dataset.shift));
  code.onclick=async()=>{
   try{
    await navigator.clipboard.writeText(rows[current].sample.hex);
@@ -371,8 +429,8 @@ function mount(el,records,chapters){
  function hideLoupe(){
   cancelAnimationFrame(preview);loupe.hidden=true;
  }
- get('pick').onpointermove=e=>{
-  if(e.pointerType!=='mouse'||!coords||e.buttons||motion.matches)return;
+ get('pick').onpointerdown=get('pick').onpointermove=e=>{
+  if(!coords||(e.pointerType==='mouse'&&e.buttons)||motion.matches)return;
   cancelAnimationFrame(preview);
   preview=requestAnimationFrame(()=>{
    if(!image.complete||!image.naturalWidth||!image.isConnected)return;
@@ -388,7 +446,7 @@ function mount(el,records,chapters){
    loupe.querySelector('span').textContent=hex;
   });
  };
- get('pick').onpointerleave=hideLoupe;
+ get('pick').onpointercancel=get('pick').onpointerleave=hideLoupe;
  get('pick').onclick=e=>{
   if(!image.complete||!image.naturalWidth)return;
   hideLoupe();

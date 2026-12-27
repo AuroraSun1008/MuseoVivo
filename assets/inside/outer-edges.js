@@ -84,7 +84,7 @@
   salon.classList.add('has-outer-edge');
 
   // Only move the sheet edges while their seams are actually in view.
-  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const motion=window.galleryMotion;
   const clamp=n=>Math.min(1,Math.max(0,n));
   let frame=0;
   function draw(){

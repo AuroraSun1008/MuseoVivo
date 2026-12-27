@@ -3,7 +3,7 @@
 window.starMotion=(()=>{
   'use strict';
   const W=1920,H=1520,step=4,cols=W/step,rows=H/step;
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const reduce=window.galleryMotion;
   const ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
   let map,instance;
 
@@ -256,13 +256,15 @@ window.starMotion=(()=>{
       e.preventDefault();ready=false;canvas.style.opacity='0';
     },opts);
     canvas.addEventListener('webglcontextrestored',()=>{engine=null;loaded()},opts);
-    sky.addEventListener('pointermove',e=>{
-      if(!engine||!canDraw()||e.pointerType==='touch')return;
+    function respondToPoint(e){
+      if(!engine||!canDraw())return;
       const r=canvas.getBoundingClientRect(),scale=Math.max(r.width/W,r.height/H);
       x=(e.clientX-r.left-(r.width-W*scale)*px)/(W*scale);
       y=(e.clientY-r.top-(r.height-H*scale)*py)/(H*scale);
-      strength=Math.min(1,strength+.16);
-    },opts);
+      strength=Math.min(1,strength+(e.pointerType==='touch'?.8:.16));
+    }
+    sky.addEventListener('pointerdown',respondToPoint,opts);
+    sky.addEventListener('pointermove',respondToPoint,opts);
     document.addEventListener('visibilitychange',resume,opts);
     reduce.addEventListener('change',resume,opts);
     const active=new MutationObserver(resume);

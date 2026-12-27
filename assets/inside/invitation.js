@@ -3,7 +3,7 @@
   const artists = document.getElementById('artists');
   const stage = document.querySelector('#lobby .stage');
   if (!artists || !stage || document.querySelector('.mv-flight')) return;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduce = window.galleryMotion;
   const repeat = (n, f) => Array.from({length:n}, (_,i) => f(i)).join('');
   const node = document.createElement('div');
   node.className = 'mv-flight';

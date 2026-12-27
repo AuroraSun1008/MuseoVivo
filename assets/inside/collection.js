@@ -333,8 +333,8 @@ function toggleIndex(yes){
  $('.folio-switch',index)?.setAttribute('aria-expanded',String(yes));
 }
 let tracking=0;
-book.addEventListener('pointermove',e=>{
- if(motion.matches||e.pointerType==='touch'||tracking)return;
+function respondToPoint(e){
+ if(motion.matches||tracking)return;
  tracking=requestAnimationFrame(()=>{
   tracking=0;
   const field=e.target.closest('.word-field');
@@ -346,7 +346,9 @@ book.addEventListener('pointermove',e=>{
   const hero=e.target.closest('.held');
   if(hero)hero.style.setProperty('--tilt',`rotateY(${(e.clientX/innerWidth-.5)*35}deg) rotateX(${(.5-e.clientY/innerHeight)*25}deg)`);
  });
-},{passive:true});
+}
+    book.addEventListener('pointerdown',respondToPoint,{passive:true});
+    book.addEventListener('pointermove',respondToPoint,{passive:true});
 book.addEventListener('pointerout',e=>{
  const left=e.target.closest('.word-field');
  if(left&&!left.contains(e.relatedTarget))$$('button',left).forEach(b=>b.style.removeProperty('--pull'));

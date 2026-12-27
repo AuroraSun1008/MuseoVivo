@@ -3,7 +3,7 @@
 window.porcelainMotion=(()=>{
   'use strict';
   const X=396,Y=336,W=1500,H=1640,S=4,N=W/S,M=H/S;
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const reduce=window.galleryMotion;
   const ease=v=>v<=0?0:v>=1?1:v*v*(3-2*v);
   const ramp=(v,a,b)=>ease((v-a)/(b-a));
   let current,atlas;
@@ -357,12 +357,14 @@ window.porcelainMotion=(()=>{
       const r=button.getBoundingClientRect();
       drop((event.clientX-r.left)/r.width,(event.clientY-r.top)/r.height);
     },options);
-    button.addEventListener('pointermove',event=>{
-      if(event.pointerType==='touch'||!renderer||reduce.matches)return;
+    function respondToPoint(event){
+      if(!renderer||reduce.matches)return;
       const r=button.getBoundingClientRect();
       aim=(event.clientX-r.left)/r.width*2-1;
       light=Math.max(.31,light);request();
-    },options);
+    }
+    button.addEventListener('pointerdown',respondToPoint,options);
+    button.addEventListener('pointermove',respondToPoint,options);
     layer.addEventListener('webglcontextlost',e=>{
       e.preventDefault();renderer=null;failed=true;initialized=false;request();
     },options);

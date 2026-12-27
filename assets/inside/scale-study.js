@@ -3,7 +3,7 @@
 window.scaleStudy=(()=>{
  'use strict';
  let stage, frame=0;
- const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const reduced=window.galleryMotion;
  const limit=v=>Math.max(0,Math.min(1,v));
  const ease=v=>v*v*(3-2*v);
  const ink='#15182e',pink='#ff806f',gold='#ffdc48',mint='#53cfad',milk='#fff7e2';

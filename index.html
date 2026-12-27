@@ -10,7 +10,7 @@
 <link rel="preload" href="assets/scene/valley.webp" as="image">
 <link rel="preload" href="assets/fonts/cormorantgaramond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/font.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=motion3">
 <link rel="stylesheet" href="assets/inside/cast.css">
 <link rel="stylesheet" href="assets/inside/invitation.css">
 <link rel="stylesheet" href="assets/inside/epilogue.css">
@@ -27,32 +27,32 @@
 <script defer src="assets/inside/table-readings.js"></script>
 <script defer src="assets/inside/voices.js"></script>
 <script defer src="assets/inside/vision.js"></script>
-<script defer src="app.js"></script>
+<script defer src="app.js?v=motion3"></script>
 <script defer src="assets/inside/collage.js"></script>
-<script defer src="assets/inside/invitation.js"></script>
-<script defer src="assets/inside/epilogue.js"></script>
-<script defer src="assets/key/key.js"></script>
+<script defer src="assets/inside/invitation.js?v=motion3"></script>
+<script defer src="assets/inside/epilogue.js?v=motion3"></script>
+<script defer src="assets/key/key.js?v=motion3"></script>
 <script defer src="assets/inside/import.js"></script>
 <script defer src="assets/inside/finder.js"></script>
 <link rel="stylesheet" href="assets/inside/hue-wheel.css">
 <script defer src="assets/inside/hue-wheel.js"></script>
-<link rel="stylesheet" href="assets/inside/colors.css">
-<script defer src="assets/inside/colors.js"></script>
+<link rel="stylesheet" href="assets/inside/colors.css?v=motion3">
+<script defer src="assets/inside/colors.js?v=motion3"></script>
 <script defer src="assets/inside/volume-vase.js"></script>
 <script defer src="assets/inside/volume.js"></script>
-<script defer src="assets/inside/pond.js"></script>
-<script defer src="assets/inside/starlight.js"></script>
-<script defer src="assets/inside/skiff.js"></script>
+<script defer src="assets/inside/pond.js?v=motion3"></script>
+<script defer src="assets/inside/starlight.js?v=motion3"></script>
+<script defer src="assets/inside/skiff.js?v=motion3"></script>
 <script defer src="assets/inside/visitors.js"></script>
 <script defer src="assets/inside/horse.js"></script>
-<script defer src="assets/inside/atelier-light.js"></script>
-<script defer src="assets/inside/porcelain.js"></script>
-<script defer src="assets/inside/ink-scroll.js"></script>
+<script defer src="assets/inside/atelier-light.js?v=motion3"></script>
+<script defer src="assets/inside/porcelain.js?v=motion3"></script>
+<script defer src="assets/inside/ink-scroll.js?v=motion3"></script>
 <script defer src="assets/inside/bronze.js"></script>
 <script defer src="assets/inside/ideas.js"></script>
-<script defer src="assets/inside/scale-study.js"></script>
-<script defer src="assets/inside/scenes.js"></script>
-<script defer src="assets/inside/collection.js"></script>
+<script defer src="assets/inside/scale-study.js?v=motion3"></script>
+<script defer src="assets/inside/scenes.js?v=motion3"></script>
+<script defer src="assets/inside/collection.js?v=motion3"></script>
 <script defer src="assets/inside/quotes.js"></script>
 <link rel="stylesheet" href="assets/inside/practices.css">
 <link rel="stylesheet" href="assets/inside/scenes.css">
@@ -62,7 +62,7 @@
 <link rel="stylesheet" href="assets/inside/ink-scroll.css">
 <link rel="stylesheet" href="assets/inside/porcelain.css">
 <link rel="stylesheet" href="assets/inside/atelier-light.css">
-<script defer src="assets/inside/outer-edges.js"></script>
+<script defer src="assets/inside/outer-edges.js?v=motion3"></script>
 <link rel="stylesheet" href="assets/inside/quotes.css">
 <link rel="stylesheet" href="assets/inside/ideas.css">
 <link rel="stylesheet" href="assets/inside/scale-study.css">
@@ -128,6 +128,7 @@
     <button id="selectHere" data-go="artists"></button>
    </div>
    <button id="keyButton"><canvas id="keyCanvas"></canvas><span></span></button>
+   <button id="playMotion" type="button"></button>
    <div class="hero-bottom">
     <button id="about"><span class="info">i</span><span id="about-label">About</span></button>
     <button class="scroll" data-go="artists"><svg class="ic"><use href="#icon-down"/></svg><span id="scroll-label"></span></button>

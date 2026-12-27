@@ -790,3 +790,18 @@ body{overflow-anchor:none}
  .hero-copy #intro{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){#artists.torn:before{display:none}}
+
+#playMotion{display:none;position:absolute;z-index:2;bottom:calc(62px + env(safe-area-inset-bottom));left:50%;translate:-50% 0;min-height:42px;padding:0 19px;border:1px solid #fff9e89c;border-radius:30px;color:var(--white);background:#101a18a6;font-size:14px;white-space:nowrap}
+#playMotion.offer{display:block}
+@media(max-width:850px) and (min-height:510px){
+ #playMotion{display:block}
+ .hero-bottom{bottom:calc(8px + env(safe-area-inset-bottom))}
+ .stage .figure{translate:calc(var(--mx)*7px*(1 - var(--meet))) calc(var(--my)*9px*(1 - var(--meet)))}
+}
+@media(max-height:509px){#playMotion.offer{left:16%;bottom:12%}}
+@media(prefers-reduced-motion:no-preference) and (max-width:850px){
+ .stage .left{animation:float-left 4.5s ease-in-out infinite alternate}
+ .stage .right{animation:float-right 4.5s ease-in-out infinite alternate}
+ @keyframes float-left{to{margin-top:calc(-12px*(1 - var(--meet)));margin-left:calc(9px*(1 - var(--meet)))}}
+ @keyframes float-right{to{margin-top:calc(12px*(1 - var(--meet)));margin-right:calc(9px*(1 - var(--meet)))}}
+}

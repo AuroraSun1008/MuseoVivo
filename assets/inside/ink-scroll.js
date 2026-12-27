@@ -1,7 +1,7 @@
 // The visitor's mark belongs to the mount, never to the album leaf.
 window.inkScroll=(()=>{
  'use strict';
- const quiet=matchMedia('(prefers-reduced-motion: reduce)');
+ const quiet=window.galleryMotion;
  const limit=x=>Math.max(0,Math.min(1,x));
  const ease=x=>(x=limit(x),x*x*(3-2*x));
  const bitmap=(w,h,content)=>'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'">'+content+'</svg>')+'")';

@@ -65,11 +65,13 @@ window.galleryScenes=(()=>{
   const edge=box('turn-cels');
   edge.append(celA,celB);edge.setAttribute('aria-hidden','true');
   face.append(img,edge);field.prepend(face);
-  if(!motion.matches){
+  function loadTurn(){
+   if(motion.matches)return;
    sheet??=new Image();
    if(!sheet.src)sheet.src='assets/inside/scenes/glance.webp';
    sheet.decode().then(()=>{if(face.isConnected)face.classList.add('ready')}).catch(()=>{});
   }
+  if(motion.matches)motion.addEventListener('change',loadTurn,{once:true});else loadTurn();
   const link=document.createElement('button');
   link.type='button';link.className='turn-link';
   link.innerHTML='<span class="glimpse">'+icon('down')+'<span></span></span><span class="turn-track" aria-hidden="true"><i></i></span>';

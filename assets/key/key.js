@@ -190,7 +190,7 @@ document.querySelectorAll('#keyCanvas').forEach(canvas => {
       ctx.fill();ctx.restore();
     }
   }
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced=window.galleryMotion;
   let visible=true,over=false,focused=false,light=0,clock=0,spin=0,last=0,frame=0;
   function wake(){
     if(visible&&!document.hidden&&!frame)frame=requestAnimationFrame(tick);

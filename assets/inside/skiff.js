@@ -3,7 +3,7 @@ window.skiffMotion=(()=>{
   'use strict';
   const tau=Math.PI*2,clip=n=>Math.max(0,Math.min(1,n));
   const ease=x=>{const t=clip(x);return t*t*(3-2*t)};
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced=window.galleryMotion;
   function rng(seed){
     return ()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
   }
@@ -287,8 +287,8 @@ window.skiffMotion=(()=>{
     function reset(){cancel();schedule()}
     reduced.addEventListener('change',reset,opt);
     document.addEventListener('visibilitychange',reset,opt);
-    sky.addEventListener('pointermove',e=>{
-      if(!seen||reduced.matches||!size||stage.hidden||e.pointerType==='touch'||e.target.closest('a,button')&&!boat.contains(e.target))return;
+    function respondToPoint(e){
+      if(!seen||reduced.matches||!size||stage.hidden||e.target.closest('a,button')&&!boat.contains(e.target))return;
       const rect=stage.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
       const dx=(x-bx)/size,dy=(y-by)/size,dist=Math.hypot(dx,dy);
       tilt=clip(1.22-dist)*Math.max(-1,Math.min(1,dx*2.6));
@@ -296,7 +296,9 @@ window.skiffMotion=(()=>{
         splash(x,y,3,dist<.48?.78:.39);pointer={x,y};
       }
       schedule();
-    },{...opt,passive:true});
+    }
+    sky.addEventListener('pointerdown',respondToPoint,{...opt,passive:true});
+    sky.addEventListener('pointermove',respondToPoint,{...opt,passive:true});
     sky.addEventListener('pointerleave',()=>{tilt=0;pointer=null;schedule()},opt);
     boat.addEventListener('click',()=>{
       if(reduced.matches){extra=!extra;schedule();return}

@@ -2,7 +2,7 @@
 // unmodified fallback for reduced motion, lost contexts and delayed decoding.
 window.pondMotion=(()=>{
  'use strict';
- const quiet=matchMedia('(prefers-reduced-motion: reduce)');
+ const quiet=window.galleryMotion;
  // Centres and half-spans measured on a 1000-wide proof of the 1686×1619 scan.
  // Seed, travel. Overlapping lobes with the same seed form one raft of leaves.
  const rafts=[

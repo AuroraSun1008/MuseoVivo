@@ -30,7 +30,40 @@ const arrow = icon('arrow','arrow');
 const esc = str => String(str).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const read = (key,fallback) => {try{return JSON.parse(localStorage.getItem('mv1-'+key)) ?? fallback}catch{return fallback}};
 const write = (key,value) => {try{localStorage.setItem('mv1-'+key,JSON.stringify(value));return true}catch{return false}};
-const motion = matchMedia('(prefers-reduced-motion: reduce)');
+// One choice controls the canvas loops, scroll choreography and CSS together.
+const systemMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const motion=window.galleryMotion=new EventTarget();
+let fullMotion=read('fullMotion',true);
+const originalQueries=new Map();
+function syncMotion(stylesOnly=false){
+ const override=fullMotion&&systemMotion.matches;
+ motion.matches=systemMotion.matches&&!override;
+ if(override){
+  for(const sheet of document.styleSheets){
+   let rules;try{rules=sheet.cssRules}catch{continue}
+   for(const rule of rules){
+    if(!rule.media||!rule.media.mediaText.includes('prefers-reduced-motion'))continue;
+    originalQueries.set(rule,rule.media.mediaText);
+    rule.media.mediaText=rule.media.mediaText.replace(/\(prefers-reduced-motion:\s*reduce\)/g,'(max-width: 0px)').replace(/\(prefers-reduced-motion:\s*no-preference\)/g,'(min-width: 0px)');
+   }
+  }
+ }else{
+  for(const [rule,query] of originalQueries)rule.media.mediaText=query;
+  originalQueries.clear();
+ }
+ if(!stylesOnly)motion.dispatchEvent(new Event('change'));
+}
+syncMotion();
+// WebKit may run deferred scripts before all linked sheets are readable.
+function finishMotionStyles(){
+ if(!fullMotion||!systemMotion.matches)return;
+ const count=originalQueries.size;
+ syncMotion(true);
+ if(originalQueries.size!==count)measure();
+}
+document.addEventListener('DOMContentLoaded',finishMotionStyles,{once:true});
+window.addEventListener('load',finishMotionStyles,{once:true});
+systemMotion.addEventListener('change',()=>{syncMotion();updateHeader()});
 let lang = read('lang',1)===0 ? 0 : 1;
 const t = (zh,en) => lang ? en : zh;
 const l = x => x[lang];
@@ -103,6 +136,8 @@ function indexPage(){
  $('#spine').innerHTML=`<button class="home-mark" data-go="lobby">Art <em>in</em><br>Dialogue</button><div>${entries}</div>`;
  $('#intro').innerHTML=t('二十八位艺术家，十二个展厅。<br>想和谁一起看展？','28 artists. 12 chapters.<br>Whose eyes will you borrow?');
  $('#scroll-label').textContent=t('向下滚动','Scroll to explore');
+ $('#playMotion').textContent=motion.matches?t('▶ 开启全站动效','▶ Enable motion'):t('▶ 播放开场','▶ Play intro');
+ $('#playMotion').classList.toggle('offer',motion.matches);
  $('#threshold').textContent=l(chapters[0]);
  $('#subheading').textContent=t('同一件作品，二十八种看法。','Twenty-eight ways to see the same work.');
  $('#selectHere').innerHTML=t('选择同行者','Choose your company')+icon('down');
@@ -115,6 +150,7 @@ function chapter(i){
  if(i===1){setMode('walk');go('collection');return}
  if(i===2)setMode('table');
  if(i===0&&rosterReturn)setMode(experience);
+ if(i===0&&scrollY<floor&&!motion.matches&&innerWidth<=850)return playConnection();
  if(scrollY<floor&&!motion.matches)cinematicScroll(i===0?floor*1.63:$('#artists').getBoundingClientRect().top+scrollY,i===0?1680:2260);
  else go('artists');
 }
@@ -544,9 +580,20 @@ function setLang(){
 }
 function showMenu(){
  panel(t('展览导览','Tour'),Object.entries(nav).map(([id,label])=>goBtn(id,l(label)+arrow,'menu-item')).join('')+
- `<button class="menu-item" data-about>${t('关于展览','About')}${icon('link')}</button>`);
+ `${systemMotion.matches?'<button class="menu-item" id="motionSetting">'+(fullMotion?t('恢复系统减弱动效','Use reduced motion'):t('开启全站动效','Enable motion'))+'</button>':''}<button class="menu-item" data-about>${t('关于展览','About')}${icon('link')}</button>`);
 }
 $('#menu').onclick=showMenu;
+function setFullMotion(enabled){
+ fullMotion=enabled;write('fullMotion',enabled);
+ syncMotion();updateHeader();measure();schedule();
+}
+drawer.addEventListener('click',e=>{
+ if(e.target.closest('#motionSetting')){drawer.close();setFullMotion(!fullMotion)}
+});
+$('#playMotion').onclick=()=>{
+ if(motion.matches)setFullMotion(true);
+ playConnection();
+};
 $('#about').onclick=about;$('#book').onclick=journal;$('#language').onclick=setLang;
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
@@ -694,6 +741,17 @@ function sketch(){
 }
 let scrollJob=0;
 function stopScroll(){cancelAnimationFrame(scrollJob);scrollJob=0}
+function playConnection(){
+ stopScroll();
+ const origin=scrollY,start=performance.now();
+ function tick(now){
+  const elapsed=now-start;
+  const approach=smooth(elapsed/1480),exit=smooth((elapsed-1870)/1290);
+  scrollTo(0,origin*(1-approach)+floor*(.88*approach+.75*exit));
+  scrollJob=elapsed<3160?requestAnimationFrame(tick):0;
+ }
+ scrollJob=requestAnimationFrame(tick);
+}
 function cinematicScroll(top,ms){
  if(motion.matches)return go('artists');
  stopScroll();
@@ -780,6 +838,8 @@ function stageEffect(y){
  stage.style.setProperty('--second',short?0:arrive);
  $('.hero-copy').inert=!short&&unit>(compact?.245:.121);
  $('.hero-bottom').inert=!short&&unit>.32;
+ $('#playMotion').hidden=!short&&unit>.26;
+ $('#playMotion').style.opacity=short?'1':1-smooth(unit/.26);
  $('.reveal-title').inert=$('#keyButton').inert=!short&&unit<1.24;
  const tx=short?0:clamp((unit-1.24)/.50);
  stage.style.setProperty('--travel',tx);
@@ -827,11 +887,43 @@ const sky=$('#lobby'),canvas=$('#dust'),ctx=canvas.getContext('2d');
 const motes=Array.from({length:66},()=>[Math.random(),Math.random(),Math.random()]);
 let mouseX=0,mouseY=0,x=0,y=0,loop=0;
 window.addEventListener('pointermove',e=>{
- if(e.pointerType==='touch')return;
+ if(e.pointerType==='touch'&&scrollY>floor)return;
  mouseX=e.clientX/innerWidth*2-1;mouseY=e.clientY/innerHeight*2-1;
 },{passive:true});
 // An aperture in a dark drawing board reveals the landscape before the figures arrive.
+sky.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='touch'){mouseX=e.clientX/innerWidth*2-1;mouseY=e.clientY/floor*2-1}
+},{passive:true});
+for(const type of ['pointerup','pointercancel'])sky.addEventListener(type,e=>{
+ if(e.pointerType==='touch')mouseX=mouseY=0;
+},{passive:true});
+// Portrait opening starts at the point of contact and unfolds into the index.
+let opening=innerWidth<=850&&innerHeight>innerWidth&&!location.hash&&scrollY===0;
 let openAt;
+function openingPose(time){
+ if(!opening)return;
+ const phase=clamp((time-openAt-1150)/1440);
+ if(scrollY>0||phase===1||innerWidth>850||motion.matches){
+  opening=false;
+
+  const copy=$('.hero-copy');copy.style.visibility='';copy.style.opacity='';
+  lastY=-1;stageEffect(scrollY);
+  return;
+ }
+ const approach=smooth((time-openAt)/870)*(1-smooth(phase));
+ stage.style.setProperty('--meet',approach);
+ const copy=$('.hero-copy');
+ copy.style.visibility=phase<.34?'hidden':'';
+ copy.style.opacity=smooth((phase-.34)/.66);
+ const peak=smooth((time-openAt-620)/290)*(1-smooth((time-openAt-1110)/410));
+ if(peak>0){
+  const X=canvas.width/2,Y=canvas.height*.465,R=canvas.width*.29*peak;
+  const glow=ctx.createRadialGradient(X,Y,0,X,Y,R);
+  glow.addColorStop(0,'#fff');glow.addColorStop(.12,'#fff2b9');glow.addColorStop(1,'#ffe8be00');
+  ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle=glow;
+  ctx.fillRect(X-R,Y-R,R*2,R*2);ctx.restore();
+ }
+}
 function drawOpening(w,h,time){
  openAt??=time;
  const u=clamp((time-openAt)/1140);
@@ -852,13 +944,14 @@ function drawOpening(w,h,time){
 }
 function draw(time){
  loop=0;
+ if(opening&&(scrollY>0||motion.matches))openingPose(time);
  if(motion.matches || document.hidden || scrollY>sky.offsetHeight)return;
  x+=(mouseX-x)*.048;y+=(mouseY-y)*.048;
  sky.style.setProperty('--mx',x.toFixed(3));sky.style.setProperty('--my',y.toFixed(3));
  if(canvas.width!==innerWidth||canvas.height!==floor){canvas.width=innerWidth;canvas.height=floor}
  const w=canvas.width,h=canvas.height,t=time*.00025;
  ctx.clearRect(0,0,w,h);
- drawOpening(w,h,time);drawBurst(w,h,time);
+ drawOpening(w,h,time);openingPose(time);drawBurst(w,h,time);
  for(const [a,b,r] of motes){
   ctx.fillStyle=`rgba(255,239,177,${(.38+.32*Math.sin(t*4+r*77))*r})`;
   ctx.beginPath();ctx.arc(a*w+9*Math.sin(b*31+t)+x*14*r,((b*3+3-t*(r+.35)*.02)%1+1)%1*h,r*1.6+.2,0,2*Math.PI);ctx.fill();

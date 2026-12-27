@@ -294,3 +294,11 @@
  stroke-dasharray:1 1;stroke-linecap:round;
 }
 @media(prefers-reduced-motion:reduce){.spectrum-crossing{display:none!important}}
+
+.spectrum-rail,.spectrum-rail button{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+.spectrum-rail.dragging,.spectrum-rail.dragging button{cursor:grabbing}
+.spectrum-rail:not(.dragging){transition:translate .17s ease-out}
+.spectrum-rail button{transition:transform .19s ease-out,translate .2s ease-out,box-shadow .2s}
+.spectrum-rail.dragging button{transition:none}
+
+.spectrum-pick{touch-action:pan-y pinch-zoom;-webkit-touch-callout:none}
