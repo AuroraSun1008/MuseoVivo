@@ -7,7 +7,7 @@ let cam={p:1,x:0,y:0};
 let lastWheel=0,total=0,tapTimer=0;
 const pointers=new Map(),screens=new Map();
 const blocked=()=>!!document.querySelector('dialog[open]');
-let queue=[],index=0,lastMessage='',timer=0,listen=false,paused=false,waiting=false,seenKey='',hasStarted=false;
+let queue=[],index=0,lastMessage='',timer=0,listen=true,paused=false,waiting=false,seenKey='',hasStarted=false;
 const $v=s=>view?.querySelector(s);
 const within=(x,a,b)=>Math.min(b,Math.max(a,x));
 

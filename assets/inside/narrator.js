@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  // The same installed reading voice is used for every artist in a language.
+  // Only use local installed voices for dynamic text.
   // Leaving voice unset can route text through a browser's network service.
   let synth;
   try { synth = window.speechSynthesis; } catch { /* speech disabled */ }
@@ -114,10 +114,12 @@
   // lang|speaker|text so the page never sends visitor text anywhere.
   let clip = null;
   let prerendered = {};
-  fetch('assets/voices/manifest.json')
+  let pending = true, request = 0;
+  const manifest = fetch('assets/voices/manifest.json?v=3b03897b')
     .then(r => (r.ok ? r.json() : {}))
     .then(m => { prerendered = m || {}; })
-    .catch(() => {});
+    .catch(() => {})
+    .finally(() => { pending = false; });
   function hash32(str, seed) {
     let h = seed >>> 0;
     for (const b of new TextEncoder().encode(str)) h = Math.imul(h ^ b, 16777619) >>> 0;
@@ -131,6 +133,7 @@
   }
 
   function cancel() {
+    request++;
     if (current) stop(current, false, true);
     if (clip) { clip.onended = clip.onerror = null; clip.pause(); clip = null; }
   }
@@ -192,12 +195,23 @@
 
   function speak(text, lang, done, speaker) {
     cancel();
+    // A slow first page load must not skip the recording or revive a cancelled line.
+    if (pending && speaker) {
+      const id = request;
+      Promise.race([manifest, new Promise(resolve => setTimeout(resolve, 3200))])
+        .then(() => { if (id === request) playLine(text, lang, done, speaker); });
+      return;
+    }
+    playLine(text, lang, done, speaker);
+  }
+
+  function playLine(text, lang, done, speaker) {
     const file = prerenderedFile(text, lang, speaker);
     if (file) {
       const el = clip = new Audio(file);
       // If the file cannot play, fall back to the device voice for this line.
-      const live = () => { if (clip === el) clip = null; speakLive(text, lang, done, speaker); };
-      el.onended = () => { if (clip === el) clip = null; done(false); };
+      const live = () => { if (clip !== el) return; clip = null; el.onended = el.onerror = null; speakLive(text, lang, done, speaker); };
+      el.onended = () => { if (clip !== el) return; clip = null; done(false); };
       el.onerror = live;
       el.play().catch(live);
       return;
