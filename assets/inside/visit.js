@@ -62,6 +62,7 @@ function room(id){
        ${btn('more',t('下一句','Next comment'),g('next'))}
       </div>
       <p aria-live="polite" class="spoken"></p>
+      <small class="voice-status" role="status" hidden></small>
       <div class="reply-meta"><button data-view="explain" class="explain">${staticGallery?t('查看解读','Read notes'):t('讲简单点','Simpler')}</button><button class="explain deeper" data-view="deeper" hidden>${t("深入看","Go deeper")}</button>${sentenceButton()}<span class="reply-engine"></span><button class="explain critique" data-view="critique" hidden>${t("AI 带看","AI guide")}</button></div>
       <div class="tail"></div>
      </div>
@@ -221,6 +222,13 @@ function hint(msg){
  const tip=$v('.view-nudge');tip.textContent=msg;tip.classList.add('visible');
  tipTimer=setTimeout(()=>tip.classList.remove('visible'),3300);
 }
+function voiceStatus(state){
+ const note=$v('.voice-status');
+ if(!note)return;
+ note.hidden=!state;
+ note.textContent=state==='model'?t('正在准备配音，首次加载约 107 MB','Preparing narration · first download ~107 MB'):
+  state==='synth'?t('正在为这句配音…','Preparing this line…'):'';
+}
 function scheduleRead(){
  view?.querySelectorAll('.considering').forEach(el=>el.classList.remove('considering'));
  clearTimeout(timer);readAloud.cancel();
@@ -235,12 +243,13 @@ function scheduleRead(){
     timer=setTimeout(()=>{actor?.classList.remove('considering');index++;showMessage()},560);
    }else waiting=true;
  }
+ const duration=Math.min(36000,Math.max(4200,message.text.length*(lang?66:176)));
  if(listen){
   readAloud.speak(message.text,lang,(error)=>{
-   if(error){listen=false;syncPlay();toast(t('本机缺少可用朗读声音。','A reading voice is unavailable on this device.'));scheduleRead()}
-   else timer=setTimeout(advance,680);
-  },message.speaker);
- }else timer=setTimeout(advance,Math.min(36000,Math.max(4200,message.text.length*(lang?66:176))));
+   if(error)hint(t('这句暂用字幕，下一句会继续朗读。','Captions for this line. Narration will resume.'));
+   timer=setTimeout(advance,error?duration:680);
+  },message.speaker,voiceStatus);
+ }else timer=setTimeout(advance,duration);
 }
 function syncPlay(){
  $v('[data-view=voice]').setAttribute('aria-pressed',String(listen));
