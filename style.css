@@ -815,3 +815,11 @@ body{overflow-anchor:none}
  .wing:lang(zh) .note-list summary{line-height:1.55}
  .wing:lang(zh) .art-label,.wing:lang(zh) .art-credit{line-height:1.45}
 }
+
+/* Two entry points share the left of the hero: About and How to use. */
+.hero-left{display:flex;align-items:center;gap:clamp(14px,2.2vw,28px)}
+.guide-steps{list-style:none;margin:0 0 18px;padding:0;counter-reset:step;display:grid;gap:14px}
+.guide-steps li{counter-increment:step;display:grid;grid-template-columns:2.2em 1fr;column-gap:8px}
+.guide-steps li::before{content:counter(step);font:italic 22px/1.1 Gar,Georgia,serif;grid-row:span 2}
+.guide-steps h3{margin:0;font:600 15px/1.35 var(--ui)}
+.guide-steps p{margin:4px 0 0;line-height:1.6}

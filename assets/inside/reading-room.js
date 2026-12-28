@@ -103,5 +103,82 @@ const readingRoom=(()=>{
     <ol>${path.slice(1).map(q=>`<li>${esc(l(q))}</li>`).join('')}</ol>
     ${study?`<p><b>${t('换个角度看 · 画外','Another way to look · Museo Vivo')}</b><br>${esc(l(study))}</p>`:''}</details>`;
  }
- return {prepare,background,maker,intro,record};
+ function insight(id,art,n){
+  const local=n>0&&n<3&&(detailReadings[id]?.[n-1]||closeStudies[id]?.[n]);
+  if(local)return l(local);
+  if(lookingNotes[id]&&n<3)return l(lookingNotes[id]);
+  const r=art.spots[n]?.reading;
+  if(!r?.clear)return l(paths[kind(art)][0]);
+  const {here,there,side,delta,edge,place}=r;
+  if(n===2&&edge>3)return t(
+   '从'+place[0]+'的'+here[0]+'朝'+side[0]+'看。细节对比强的一侧，眼睛容易逐个辨认，柔和的一侧则更容易一眼扫过。疏密就这样控制了我们看一幅作品的速度。',
+   'Move from the '+here[1]+' near the '+place[1]+' toward the area '+side[1]+'. Stronger contrasts let you pick out individual marks while softer ones invite a quick sweep. That change of pace gives the work rhythm.');
+  if(n===1&&here[0]!==there[0])return t(
+   '暂时挡住'+side[0]+'的'+there[0]+'，再看'+place[0]+'的'+here[0]+'。如果它一下子没那么显眼了，刚才吸引你的就有两种颜色相互衬托的功劳。换一幅画，也可以用这个办法找出容易被忽略的配色。',
+   'Cover the '+there[1]+' '+side[1]+' and look again at the '+here[1]+' near the '+place[1]+'. If it loses intensity, its neighbor was doing part of the work. Try this with a quiet supporting color in another picture.');
+  if(delta>=15)return t(
+   '从'+place[0]+'的'+here[0]+'往'+side[0]+'看，先眯眼再睁开。细节模糊后，明暗差大的交界仍容易看清，像给眼睛留了路标。再看全幅，注意这条路把你带向哪里。',
+   'Squint at the '+here[1]+' near the '+place[1]+' and look '+side[1]+'. Strong changes in brightness survive when fine marks blur. They act like signposts. Open your eyes and follow that route across the work.');
+  return t('眯眼比较'+place[0]+'的'+here[0]+'和'+side[0]+'那一片。亮度接近的地方容易连成一片。睁开眼，最先把它们分开的颜色或纹理，就是近看时才读得出的层次。',
+   'Squint at the '+here[1]+' near the '+place[1]+' and its neighbor '+side[1]+'. Similar brightness can join them into one mass. Open your eyes to see which color or texture separates them again. That is a layer of detail visible up close.');
+ }
+ return {prepare,background,maker,intro,record,insight};
 })();
+
+// Editorial interpretations, displayed apart from institutional summaries.
+const lookingNotes={
+ vangogh:['用手挡住村庄，再放开。屋顶的一排短直线像给眼睛找了个落脚处。有了这片安静的参照，天空里接连转弯的短笔才显得格外急。看静止的画怎样表现运动，可以先找它最稳的地方。','Cover the village, then reveal it. The short, straight rooflines give your eye a place to rest. Against them the turning strokes overhead feel faster. To see how a still picture moves, find its steadiest part.'],
+ monet:['沿倒影往水里看，碰到一片浮叶时停一下。倒影把目光拉进深处，叶子又把它托回水面。莫奈省去了岸线，却让你在这两种距离之间来回切换。','Look down into a reflection until you meet a pad. The reflection pulls you into depth and the pad brings you back to the surface. Monet lets you switch distances without a shoreline.'],
+ cassatt:['先看椅背围出的弧线，再看女孩摊开的手臂。宽大的椅子占去那么多地方，反而把她衬得小小的。她松下来的身体让人感觉是偶然撞见了这一刻。','Compare the sweep of the chairs with the girl’s sprawling arms. The generous space given to the upholstery makes her seem small. The relaxed pose makes the encounter feel unplanned.'],
+ leonardo:['盯着嘴角，再把目光移到眼睛，留意余光里的笑容。嘴角的阴影渐渐融进脸颊，找不到一条线把表情钉死。轮廓越难确定，表情越有变化的余地。','Look at the mouth, then at the eyes. Notice the smile in your peripheral vision. Shadow fades into the cheek without a line fixing the expression, leaving room for it to change.'],
+ vermeer:['试着沿耳环画一圈，你会在暗处丢掉它的边。上方一点亮白、下方一抹较弱的反光，已经足够让人补出一颗圆珠。精彩之处在于，画家连边都没有画满，你却能感到它的光泽和体积。','Trace the earring until its rim disappears. One bright glint above and a weaker reflection below let you complete a sphere. A remarkably small amount of paint describes both volume and sheen.'],
+ hokusai:['遮住浪下的船，再放开。只看浪尖，白色的弯钩很像花纹。看见船身和船里的人，你才有了估量浪高的尺子。漂亮的花纹一下子变成了迫近的危险。','Hide the boats and the white hooks of foam can look ornamental. Reveal the crews and you have a human measure of the wave. The same beautiful pattern becomes a threat.'],
+ arc_almond:['找一根在画边突然断掉的粗枝，顺着它看到最细的花梗。画框截断了树，却让你在脑中把它接到画外。几簇花也因此有了整棵树正在舒展的气势。','Follow a thick branch cut by the frame to a delicate blossom. Your eye continues the missing branch beyond the edge. A handful of flowers can suggest an entire tree opening out.'],
+ cma_140441:['看塔周围的空处，再看船边的纸白。同样少落墨，靠着塔像远天，挨着船就成了水。山水画里，旁边画了什么，常常决定空白有多深。','Compare the gaps by the pagoda with the bare paper by the boat. One reads as distant sky, the other as water. A neighboring mark can give empty paper depth.'],
+ cma_135836:['从山脚往上看，遇到山脊淡下去的地方，试着用目光接上下一段。若从底到顶一览无余，眼睛一瞬就走完了。这里的断续让你花时间去爬这座山。','Climb from the foot of the mountain. Each fading ridge makes you search for the next stretch. A continuous outline would take an instant to follow. These breaks make the climb take time.'],
+ cma_149563:['自己试着用手托住下巴。再看雕像的手、肩和膝，你会发现头的重量牵动了全身。思考原本看不见，罗丹让它成了一种身体也要用力维持的状态。','Rest your chin on your hand. Follow the weight through the figure’s arm, shoulder and knee. Rodin makes an invisible act of thought feel like an effort sustained by the whole body.'],
+ cma_132819:['先挡住腿，只看前探的马颈，再放开看蹄子怎样落地。上半身把你往前带，下面却有重量压住。这两股相反的力把将动未动的一刻留住了。','Hide the legs and follow the reach of the neck. Reveal the planted hooves. Forward pull meets downward weight, holding the horse on the verge of motion.'],
+ cma_137198:['让视线沿着一圈青花走，走到突出的狮首停下。笔画带你绕着罐子看，凸起的部分又提醒你它有厚度。装饰在这里还帮你读出了器形。','Follow a band of blue until the projecting mask stops you. Painted lines carry you around the jar and relief brings you back to its thickness. Ornament helps you read the volume.'],
+ cma_138689:['先用手遮住提梁，方直的器身像一块稳固的整体。放开后，弧线在上面圈出一块空处，也提示手该从哪里提起它。用途改变了整件器物看起来的轻重。','Hide the handle and the square body reads as a solid block. Its arc opens a space above and shows where a hand could lift it. Function changes the sense of weight.'],
+ cma_143278:['先看最大的红块，再去找远处细小的分隔线。大块颜色用面积吸引你，细线靠切分空间把目光拉回来。两边并不一样，却能互相牵制，这叫不对称平衡。','Notice the large red area, then the thin divisions farther away. Red draws you by size. Lines pull you back by dividing space. Unequal parts can counterbalance each other. This is asymmetrical balance.'],
+ dada_fountain:['先略过标题，看看照片里的光影怎样托出白瓷的曲面。再把它认作日用品。形状没变，你判断它的标准却可能从“好不好用”变成“谁决定它能进展厅”。这一步转换正是作品提出的问题。','First look at the photographed curves in light and shade. Then recognize the fixture. The shape stays put while the question shifts from how well it works to who decides what gets exhibited. That shift is the work’s challenge.'],
+ pm_carlton:['想象把书放上斜板，再退远看那两条像手臂的斜线。同一个角度，近看影响书怎么靠，远看却让家具像有了姿态。实用和玩笑在同一处发生。','Imagine resting a book against a diagonal. Step back and the same slant looks like a raised arm. One angle both supports a book and gives the furniture a playful posture.'],
+ met_436105:['看毒杯旁快要接触的两只手，再看向上指的那只手。杯子还没交出去，讲述却仍在继续。画家选在动作完成前停下，让死亡将至和信念未改同时可见。','Compare the almost touching hands at the cup with the finger pointing upward. The cup has yet to change hands, yet the argument continues. The suspended action holds approaching death and steady conviction together.']
+};
+
+// Second and third stops in the extended collection, in museumNotes order.
+const detailReadings={
+ arc_almond:[
+  ['试着只看蓝色。两枝之间的蓝越收越尖，把视线引向枝梢。空隙也在替树枝指路。','Look only at the blue. A tapering gap between branches points toward a tip. Empty space directs your eye as surely as a branch.'],
+  ['比较一朵花和一簇花。花密时视线停下辨认，稀时又顺枝滑走。开花的节奏就藏在距离里。','Compare one bloom with a cluster. Your eye pauses to sort out a crowd, then slips down a bare stretch. Spacing gives the flowering a rhythm.']],
+ cma_140441:[
+  ['眯起眼看树丛。浓墨聚成近处的重量，较淡的地方像隔着一层空气。纸面没有变厚，前后却分开了。','Squint at the trees. Dense ink takes on weight while paler marks suggest intervening air. Depth emerges on a flat sheet.'],
+  ['遮住船，纸白很难量出远近。船一回来，水面有了可以估量的宽度。小东西也能决定大空间。','Hide the boat and the blank paper is hard to measure. Restore it and you can estimate the width of the water. A small thing sets the scale.']],
+ cma_135836:[
+  ['试着跳过山腰的深墨直看峰顶，再按原路慢慢走。浓墨给眼睛一个停脚处，山也像多了一程。','Skip the dark hillside and look straight at the peak. Then take the slower route. A dark resting place adds a stage to the climb.'],
+  ['手指从山脚一路往上比画。每绕一次，走过的距离都比画幅的直线高度长一点。山的高也来自观看花的时间。','Trace the ascent. Every bend adds distance beyond the actual height of the sheet. Time spent looking contributes to the height you feel.']],
+ cma_149563:[
+  ['从肩膀沿手臂看向下巴，注意亮面怎样换方向。身体没有真的转动，几个朝向不同的面却让你感到它在扭。','Follow the arm from shoulder to chin. The lit planes change direction. The bronze stays still while the body seems to twist.'],
+  ['把膝盖看成支点，再看上面压下来的身体。脚下有支撑，躯干仍向前倾，沉思就带上了肌肉的紧张感。','Read the knee as a support for the leaning torso. With the body braced yet pitched forward, thought takes on muscular tension.']],
+ cma_132819:[
+  ['比较鞍具的边和垂下的釉色。一条线交代东西安放在哪里，另一条让你感到重力。表面也有自己的动势。','Compare the edge of the saddle with the descending glaze. One fixes an object in place, the other lets you feel gravity. The surface has its own motion.'],
+  ['只看蹄子接触地面的几处，再抬眼看马颈。底下越稳，向前探出的姿态越像是克制住的一步。','Look at the hoof contacts, then the neck. The steadier the footing looks, the more the forward reach feels like a step held back.']],
+ cma_137198:[
+  ['只看蓝线之间剩下的白。它们把密集的纹饰分成一组组，眼睛才有机会看清每一组怎么接下去。','Isolate the white between blue lines. It separates dense ornament into groups so the eye can follow how each leads to the next.'],
+  ['沿下腹的一圈纹样看到侧边。照片里纹样越往边上越挤，正提示罐身转向了背面。平面的图案给了你立体的线索。','Follow the lower band sideways. Its apparent compression at the edge tells you the jar turns away. Flat decoration gives a clue to volume.']],
+ cma_138689:[
+  ['把盖与器身的接缝同纹带相比。它们都横着走，一条用于开合，一条组织装饰。用途也参与了图案的节奏。','Compare the lid seam with a horizontal band. One allows opening, the other organizes ornament. Function joins the visual rhythm.'],
+  ['用手指沿凸棱划一下，再看左右鸟纹。凸棱像一条对折线，把繁密的形状整理成容易辨认的两半。','Trace the ridge between birds. Like a fold in paper, it organizes intricate forms into two legible halves.']],
+ cma_143278:[
+  ['挡住下方的蓝，再松手。那一点蓝把目光拉回画底，让大块红色不至于独占视线。小面积放对位置也有分量。','Hide the blue below. Uncover it and it pulls the eye down from the red. Position gives a small patch weight.'],
+  ['把右边的黄条挪到红旁边试想一下。两色若挨着，眼睛不用走那么远。现在隔得开，整幅画都被这次来回带动了。','Imagine yellow beside red. Your eye would have less far to travel. Their separation sets the whole surface in motion.']],
+ dada_fountain:[
+  ['沿阴影的弧线看，瓷面像从平纸上鼓了出来。把它看成雕塑的那一刻，摄影师的布光也在参与判断。','Follow the curved shadow. Porcelain swells out of flat paper. If you begin to see sculpture, the photographer’s lighting has helped shape that judgment.'],
+  ['想象拿走底座，物件就少了一个“请仔细看”的提示。陈列方式能先于作品的名字，改变你对它的期待。','Remove the support in your mind. One invitation to look closely disappears. Display can set expectations before a title does.']],
+ pm_carlton:[
+  ['顺斜板比画一本书会怎样靠住。斜线给书找了支点，又像抬起的胳膊。一个部件便兼顾了使用与表情。','Imagine a book leaning on a diagonal. It finds a support where you also see a raised arm. A single part offers both use and expression.'],
+  ['挡住抽屉，再看上方伸出的斜线。放开后，底部紧凑的横块稳住了它们，上面才敢显得那么活泼。','Hide the drawers, then restore them. Compact horizontal blocks steady the splayed lines, letting the upper part look playful.']],
+ met_436105:[
+  ['盯住手和杯之间那条缝。只要它还在，你就在等动作完成。如此窄的空隙竟能让一幅静止的画产生时间感。','Watch the gap between hand and cup. While it remains open, you wait. A sliver of space makes a still image register time.'],
+  ['先顺着低垂的头往下看，再顺着手指向上看。悲伤和坚持有了相反的方向，也就能同时出现在一幕里。','Follow a bowed head downward and the pointing finger upward. Grief and conviction take opposite directions and coexist in one scene.']]
+};

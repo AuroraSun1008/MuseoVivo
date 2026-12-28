@@ -9,6 +9,37 @@
   const supported = !!(synth && Utterance && synth.getVoices && synth.speak && synth.cancel);
   let current = null;
 
+  // Each artist keeps one character in speech: a preferred installed voice,
+  // a rate and a pitch. Voices are picked by name when they are installed,
+  // so the same speaker always sounds the same, and different speakers differ
+  // even when a Mac has only a few voices for a language.
+  const characters = {
+    vangogh: { zh: ['Tingting', 0.98, 0.86], en: ['Daniel', 0.98, 0.9] },   // intense, quick to change
+    monet: { zh: ['Tingting', 0.86, 0.92], en: ['Daniel', 0.86, 0.96] },    // unhurried, warm
+    cassatt: { zh: ['Meijia', 1.0, 1.0], en: ['Samantha', 1.0, 1.0] },      // crisp, dry, exact
+    leonardo: { zh: ['Sinji', 0.92, 1.02], en: ['Samantha', 0.9, 1.02] },   // curious, measured
+    vermeer: { zh: ['Sinji', 0.84, 0.96], en: ['Daniel', 0.88, 1.0] },      // quiet, careful
+    hokusai: { zh: ['Tingting', 1.08, 0.98], en: ['Kathy', 1.06, 1.0] },    // lively craftsman
+    kusama: { zh: ['Meijia', 1.1, 1.14], en: ['Kathy', 1.08, 1.16] },       // playful, quick
+    kahlo: { zh: ['Meijia', 0.96, 1.06], en: ['Samantha', 0.96, 1.06] },    // passionate, direct
+  };
+  const pool = {
+    zh: ['Tingting', 'Meijia', 'Sinji'],
+    en: ['Samantha', 'Daniel', 'Kathy'],
+  };
+  const tones = [[0.92, 0.95], [1.04, 1.08], [0.98, 1.16], [0.88, 1.0], [1.08, 0.94]];
+
+  function profile(speaker, lang) {
+    const key = lang === 0 ? 'zh' : 'en';
+    const named = characters[speaker]?.[key];
+    if (named) return { voice: named[0], rate: named[1], pitch: named[2] };
+    // Speakers without a written character get a stable pick from the same pool.
+    let hash = 7;
+    for (const ch of String(speaker || '')) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+    const [rate, pitch] = tones[hash % tones.length];
+    return { voice: pool[key][(hash >>> 4) % pool[key].length], rate, pitch };
+  }
+
   function installed() {
     if (!supported) return [];
     try { return synth.getVoices().filter(v => v.localService === true); }
@@ -79,8 +110,29 @@
     if (!silent && typeof job.done === 'function') job.done(error);
   }
 
+  // Pre-rendered Kokoro lines (tools/tts/prerender.py), keyed by a hash of
+  // lang|speaker|text so the page never sends visitor text anywhere.
+  let clip = null;
+  let prerendered = {};
+  fetch('assets/voices/manifest.json')
+    .then(r => (r.ok ? r.json() : {}))
+    .then(m => { prerendered = m || {}; })
+    .catch(() => {});
+  function hash32(str, seed) {
+    let h = seed >>> 0;
+    for (const b of new TextEncoder().encode(str)) h = Math.imul(h ^ b, 16777619) >>> 0;
+    return h.toString(16).padStart(8, '0');
+  }
+  function prerenderedFile(text, lang, speaker) {
+    if (!speaker || typeof text !== 'string') return null;
+    const s = (lang === 0 ? 'zh' : 'en') + '|' + speaker + '|' + text.trim();
+    const k = hash32(s, 2166136261) + hash32(s, 0x9E3779B9);
+    return prerendered[k] ? 'assets/voices/' + prerendered[k] : null;
+  }
+
   function cancel() {
     if (current) stop(current, false, true);
+    if (clip) { clip.onended = clip.onerror = null; clip.pause(); clip = null; }
   }
 
   function watch(job, ms) {
@@ -96,7 +148,13 @@
     if (!job.parts.length) { stop(job, false); return; }
     if (!job.voice) {
       const voices = installed();
-      job.voice = choose(job.lang, voices);
+      const language = job.lang === 0 ? 'zh' : 'en';
+      // Browsers may list a voice under its localised name (婷婷 for Tingting).
+      const alias = { Tingting: '婷婷', Meijia: '美佳', Sinji: '善怡' };
+      const wanted = job.profile && [job.profile.voice, alias[job.profile.voice]];
+      const named = wanted && voices.find(v => wanted.includes(v.name)
+        && (v.lang || '').replace(/_/g, '-').toLowerCase().split('-')[0] === language);
+      job.voice = named || choose(job.lang, voices);
       if (!job.voice) {
         // Chromium may populate the voice list asynchronously on first use.
         if (!voices.length && job.retries-- > 0) {
@@ -113,8 +171,8 @@
       job.utterance = utterance;
       utterance.lang = job.voice.lang.replace(/_/g, '-');
       utterance.voice = job.voice;
-      utterance.rate = 1;
-      utterance.pitch = 1;
+      utterance.rate = job.profile?.rate ?? 1;
+      utterance.pitch = job.profile?.pitch ?? 1;
       const valid = () => current === job && job.utterance === utterance;
       utterance.onstart = () => {
         if (valid()) watch(job, Math.min(30000, 6000 + part.length * (job.lang === 0 ? 520 : 165)));
@@ -132,10 +190,24 @@
     } catch { stop(job, true); }
   }
 
-  function speak(text, lang, done) {
+  function speak(text, lang, done, speaker) {
     cancel();
+    const file = prerenderedFile(text, lang, speaker);
+    if (file) {
+      const el = clip = new Audio(file);
+      // If the file cannot play, fall back to the device voice for this line.
+      const live = () => { if (clip === el) clip = null; speakLive(text, lang, done, speaker); };
+      el.onended = () => { if (clip === el) clip = null; done(false); };
+      el.onerror = live;
+      el.play().catch(live);
+      return;
+    }
+    speakLive(text, lang, done, speaker);
+  }
+
+  function speakLive(text, lang, done, speaker) {
     const parts = typeof text === 'string' ? chunks(text, lang) : [];
-    const job = current = { parts, lang, done, retries: 12 };
+    const job = current = { parts, lang, done, retries: 12, profile: profile(speaker, lang) };
     if (!supported || !parts.length) {
       job.timer = setTimeout(() => stop(job, true), 0);
       return;
@@ -164,7 +236,7 @@
   });
 
   installed(); // Prime lazy voice lists before the visitor presses Play.
-  window.readAloud = { available, speak, cancel };
+  window.readAloud = { available, speak, cancel, profile };
 })();
 
 // On this Mac, the same system voices can be read by the local gallery server
@@ -180,16 +252,17 @@
   controller?.abort();controller=null;
   if(track){track.onended=null;track.stop();track.disconnect();track=null}
  }
- async function speak(text,language,done){
+ async function speak(text,language,done,speaker){
   cancel();
-  if(native.available(language))return native.speak(text,language,done);
+  if(native.available(language))return native.speak(text,language,done,speaker);
   const ctrl=controller=new AbortController();
+  const voice=native.profile(speaker,language);
   try{
    const AC=window.AudioContext||window.webkitAudioContext;
    audio??=new AC();
    const unlock=audio.resume();
    const res=await fetch('/api/read',{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({text,lang:language?'en':'zh'}),signal:ctrl.signal});
+    body:JSON.stringify({text,lang:language?'en':'zh',voice:voice.voice,rate:voice.rate}),signal:ctrl.signal});
    if(!res.ok)throw Error();
    const decoded=await audio.decodeAudioData(await res.arrayBuffer());await unlock;
    if(ctrl.signal.aborted)return;
@@ -200,5 +273,22 @@
    src.start();
   }catch{if(!ctrl.signal.aborted)done(true)}
  }
- window.readAloud={speak,cancel,available:native.available};
+ window.readAloud={speak,cancel,available:native.available,profile:native.profile};
+})();
+
+// Both system speech and the local fallback share the same music envelope.
+(() => {
+ const reader=window.readAloud;
+ const notify=detail=>window.dispatchEvent(new CustomEvent('gallery-reading',{detail}));
+ let active=false;
+ function finish(){
+  if(active){active=false;notify(false)}
+ }
+ window.readAloud={...reader,
+  cancel(){reader.cancel();finish()},
+  speak(text,language,done,speaker){
+   active=true;notify(true);
+   return reader.speak(text,language,error=>{finish();done(error)},speaker);
+  }
+ };
 })();

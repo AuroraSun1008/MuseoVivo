@@ -128,7 +128,8 @@ function exchange(id,spot,turns){
  if(pair&&point[id]===0&&turns.length===2&&turns[0].speaker==='vangogh'&&turns[1].speaker==='kusama'){
   return [0,1,0].map((n,i)=>({speaker:turns[n].speaker,text:pair[2*i+lang]}));
  }
- const question=museumNotes[id]?.[2+point[id]]?.slice(-2)||spot.question;
+ const n=point[id];
+ const takeaway=readingRoom.insight(id,ART[id],n);
  if(turns.length===1)return turns;
  const start=turns[0].speaker;
  const lead=l(spot.observation);
@@ -137,12 +138,13 @@ function exchange(id,spot,turns){
  };
  const lines=turns.map(({speaker,text},i)=>{
   if(!i)return {speaker,text};
-  const reply=text.startsWith(lead)?text.slice(lead.length).trim():l(window.galleryStudies[speaker]);
+  const reply=lead&&text.startsWith(lead)?text.slice(lead.length).trim():text;
   const prev=turns[i-1].speaker;
   const name=l(PEOPLE[prev].name),topic=l(themes[prev]||PEOPLE[prev].lens);
   const link=i%2?t(name+'，你说到'+topic+'，我倒想换个办法看。',name+', on '+topic+', try this. '):t('刚才说的'+topic+'，在这里还有个线索。','Another clue about '+topic+' is right here. ');
   return {speaker,text:link+reply};
  });
- lines.push({speaker:start,text:t('那我们回到这处细节试试看。','Let’s test that here. ')+l(question)});
+ const repeated=turns.some(row=>row.text===takeaway);
+ lines.push({speaker:start,text:repeated&&lookingNotes[id]?l(lookingNotes[id]):takeaway});
  return lines;
 }

@@ -87,6 +87,7 @@ const catalog=Promise.all(volumes.map(readVolume)).then(async books=>{
  };
  for(const m of library)m.keywords=[...(m.keywords||[]),...(vocabulary[m.section]||[]),
    ...themes.filter(row=>row[2].split(' ').includes(m.id)).flatMap(r=>r.slice(0,2))];
+ library.forEach(indexWork);
  loaded=true;
  return tour;
 });
@@ -187,6 +188,7 @@ function wing(c,next){
      <div><span class="folio-count">${folio(c)} &nbsp; / &nbsp; ${slug}</span><h3>${esc(l(sub))}</h3></div>
      <button class="paper-link" data-study="${lead.id}">${t('重看开篇作品','Revisit the opening work')} ${icon('link')}</button>
     </div>
+    ${['ceramics','sculpture','figures','treasures'].includes(key)?`<button data-studio="play:${lead.id}" class="cv-entry">${t('拼合工坊 · 沿纹路拼一拼','Puzzle studio · Follow the seams')} ↗</button>`:''}
     ${introduction(key)}
     <div class="special-guests">
      <div class="expert-art">${party.map(id=>`<button data-profile="${id}" title="${l(PEOPLE[id].full)}" aria-label="${l(PEOPLE[id].full)}">${face(id)}</button>`).join('')}</div>
@@ -204,20 +206,130 @@ function motifPanel(){
  return `<section class="break-section" data-wing="motifs" id="motifs">
    <div class="motif-lead"><h2>${t('从一个词出发','Follow a thread')}</h2>
    <p>${t('点一个词，看看它把哪些作品串在了一起。','Pick a word to find works that share a detail.')}</p></div>
-   <div class="word-field">${themes.map(([zh,en,_,x,y,size],i)=>`<button data-tag="${i}" aria-pressed="${i===selected}" style="--px:${x}%;--py:${y}%;--size:${size};--drift:${Math.round((x-48)*.55)}vw;--wave:${(y-45)/1.4}vh"><span>/${t(zh,en)}</span></button>`).join('')}</div>
-   <div class="thread-works" id="thread-results" aria-live="polite"></div>
+   <div class="word-field">${themes.map(([zh,en,_,x,y,size],i)=>`<button data-tag="${i}" aria-pressed="false" style="--px:${x}%;--py:${y}%;--size:${size};--drift:${Math.round((x-48)*.55)}vw;--wave:${(y-45)/1.4}vh"><span>/${t(zh,en)}</span></button>`).join('')}</div>
+   <div id="word-branch" hidden></div><div class="thread-works" id="thread-results" aria-live="polite"></div>
  </section>`;
 }
-function thread(i){
- selected=i;
- const [zh,en,ids]=themes[i], rows=ids.split(' ').map(get).filter(Boolean);
- $$('#motifs [data-tag]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.tag===i)));
- $('#thread-results').innerHTML=`<div><h3>/${t(zh,en)}</h3><button data-jump="motifs" class="paper-link">${t('换一个词','Another word')}${icon('up')}</button></div>
- <div class="thread-line">${rows.map((m,n)=>item(m,n,true)).join('')}</div>`;
+// Each anchor belongs to the full uncropped image in its theme row.
+const strands=[
+ [['眼神','Eyes',0,50,37],['回眸','Turning',1,42,42],['侧脸','Profile',2,56,37]],
+ [['浮叶','Lily pads',0,38,72],['浪尖','Foam',1,45,34],['舟影','Boats',2,59,90],['波纹','Ripples',3,40,51]],
+ [['叠放','Stacking',0,34,36],['椅子','Chair',1,23,60],['切面','Planes',2,42,59],['壶嘴','Spout',3,86,29]],
+ [['指向','Pointing',0,68,36],['伸手','Reaching',1,19,48],['环抱','Encircling',2,42,40],['摆臂','Swing',3,69,25]],
+ [['队列','Rows',0,57,55],['围坐','Gathering',1,44,48],['停顿','Pause',2,51,45]],
+ [['伞沿','Umbrellas',0,67,39],['斜雨','Slant',1,48,30],['闪电','Lightning',2,76,76]],
+ [['星晕','Halos',0,39,23],['头巾','Turban',1,58,26],['暗处','Shadows',2,58,24]],
+ [['坐姿','Posture',0,66,48],['帽檐','Hat brim',1,45,39],['依偎','Embrace',2,60,29]],
+ [['裙摆','Skirts',0,46,60],['重心','Balance',1,58,63],['足尖','Toes',2,45,72],['衣袖','Sleeves',3,47,39]],
+ [['花色','Petals',0,64,77],['枝头','Branches',1,60,49],['花冠','Garland',2,69,60],['浮雕','Relief',3,46,47]],
+ [['峰顶','Summit',0,50,39],['淡墨','Pale ink',1,56,37],['云带','Clouds',2,32,36],['雪线','Snow',3,67,27]],
+ [['石面','Stone',0,52,38],['眉眼','Brow',1,52,38],['并肩','Pair',2,66,42],['嘴唇','Lips',3,41,59]],
+ [['枝间','Branches',0,44,43],['藏身','Hiding',1,46,64],['石兽','Guardian',2,48,51],['鬃毛','Mane',3,34,30]],
+ [['墨点','Ink dots',0,53,71],['树干','Trunks',1,70,27],['层林','Groves',2,54,62]],
+ [['透视','Perspective',0,50,63],['窗光','Daylight',1,16,36],['椅背','Armchair',2,21,45],['斜撑','Braces',3,34,43]],
+ [['弧线','Curve',0,39,28],['渐变','Gradation',1,67,52],['发饰','Hairpins',2,52,20],['衣纹','Folds',3,49,68]]
+];
+// Each term indexes the same records used by the viewer, including newly opened search results.
+const topics=[
+ ['肖像','Portraits',/\bportrait(s)?\b|肖像|自画像/i],['自画像','Self-portraits',/self[- ]portrait|自画像/i],
+ ['山水','Landscapes',/landscape|山水/i],['花','flowers',/flowers?|blossom|roses?\b|irises|sunflower|lilies|杏花|荷花/i],
+ ['水面','water',/\b(river|sea|lake|pond|canal|water|ocean|waves?)\b|湖畔|河岸/i],
+ ['树影','trees',/\b(trees?|cypresses|cypress|orchard)\b|树木|柏树/i],['山岚','mountains',/\b(mountains?|mount|fuji)\b|富士山/i],
+ ['雨','rain',/\b(rain|rainy|shower)\b|骤雨/i],['静物','still-life',/still life|静物/i],
+ ['动物','animals',/\b(horses?|cats?|dogs?|birds?|tiger|ox|cows?)\b/i],
+ ['夜色','Night',/\b(night|evening|moonlight|nocturne|starry)\b|夜景|星夜/i],
+ ['田野','Fields',/\b(fields?|wheat|harvest|meadow)\b|麦田/i],['桥','Bridges',/\bbridge\b|大桥/i],
+ ['海上','At sea',/\b(boats?|ship|sea|seascape)\b/i],['花园','Gardens',/\bgardens?\b|花园/i],
+ ['街道','Streets',/\b(street|boulevard|avenue|road)\b/i],['瓶与罐','Vessels',/\b(vase|jar|bottle|pot|ewer)\b|花瓶/i]
+];
+const materials=[['油彩','Oil paint',/\boil\b/i],['水墨','Ink',/\bink\b/i],['木版','Woodblock',/woodblock|woodcut/i],['青铜','Bronze',/bronze/i],['瓷','Porcelain',/porcelain/i],['陶','Earthenware',/earthenware|terracotta/i],['水彩','Watercolor',/watercolou?r/i],['铅笔','Pencil',/pencil|graphite/i],['纸本','Paper',/paper/i],['画布','Canvas',/canvas/i],['丝绢','Silk',/silk/i],['摄影','Photography',/gelatin silver|photograph/i]];
+const terms=new Map(),byWork=new Map(),trail=[];
+function indexWork(m){
+ if(!m||byWork.has(m.id))return;
+ const keys=new Set();
+ function add(key,z,e){
+  if(!e||!key)return;
+  if(!terms.has(key))terms.set(key,{label:[z||e,e],rows:new Set()});
+  terms.get(key).rows.add(m);keys.add(key);
+ }
+ themes.forEach(([z,e,ids])=>{if(ids.split(' ').includes(m.id))add(e,z,e)});
+ const title=[m.title,m.titleZh].join(' ');
+ for(const [z,e,re] of topics)if(re.test(title))add(e,z,e);
+ for(const [z,e,re] of materials)if(re.test(m.medium||''))add(e,z,e);
+ const section=subjects.find(c=>c.key===m.section);
+ if(section)add('room:'+section.key,...section.name);
+ if(m.artist)add('artist:'+m.artist,m.artistZh,m.artist);
+ if(m.source==='personal')add('personal','我的收藏','My collection');
+ else if(m.museum)add('museum:'+m.museum,m.museumZh||labels[m.source],m.museum);
+ if(!keys.size)add('all','馆藏','Collection');
+ byWork.set(m.id,keys);
+}
+function badges(id){
+ indexWork(get(id));
+ return '<div class="work-words">'+[...(byWork.get(id)||[])].map(k=>termBtn(k)).join('')+'</div>';
+}
+function termBtn(k,count=''){
+ return `<button data-term="${esc(k)}">#${esc(l(terms.get(k).label))}${count?` <sup>${count}</sup>`:''}</button>`;
+}
+// The same floating field, pointer attraction and scroll drift as the opening wall.
+function cloud(related,state){
+ const slots=[[49,44,1.8],[18,14,1.24],[75,8,1.08],[82,58,1.34],[21,76,1.18],[58,86,1.4],[45,24,.94],[14,48,1.07],[81,32,.92],[47,65,.91],[83,93,.94],[14,94,.88]];
+ const start=state.page*slots.length;
+ const batch=related.slice(start,start+slots.length);
+ const buttons=batch.map(([key,n],j)=>{
+  const [x,y,size]=slots[j],name=l(terms.get(key).label);
+  return `<button data-term="${esc(key)}" title="${esc(name)}" style="--px:${x}%;--py:${y}%;--size:${name.length>12 ? .84 : size};--drift:${(x-48)*.55}vw;--wave:${(y-45)/1.4}vh"><span>/${esc(name)} <sup>${n}</sup></span></button>`;
+ }).join('');
+ return `<div class="word-field related-cloud">${buttons}</div>
+  ${related.length>slots.length?`<div class="cloud-pages"><button data-terms="-1" ${start?'':'disabled'}>← ${t('上一组','Previous')}</button> ${state.page+1} / ${Math.ceil(related.length/slots.length)} <button data-terms="1" ${start+slots.length>=related.length?'disabled':''}>${t('更多词条','More words')} →</button></div>`:''}`;
+}
+function branch(reposition=true){
+ const field=$('#motifs .word-field'),panel=$('#word-branch'),out=$('#thread-results');
+ const state=trail.at(-1);
+ if(!state)$$('[data-tag]',field).forEach(b=>b.setAttribute('aria-pressed','false'));
+ $('#motifs .motif-lead').hidden=!!state;
+ field.hidden=!!state;panel.hidden=!state;out.hidden=!state;
+ if(!state){out.innerHTML=panel.innerHTML='';fine=-1}
+ else{
+  const {key,limit}=state,term=terms.get(key),rows=[...term.rows],counts=new Map();
+  for(const m of rows)for(const k of byWork.get(m.id))if(k!==key)counts.set(k,(counts.get(k)||0)+1);
+  const related=[...counts].sort(([a,n],[b,m])=>Number(a.includes(':'))-Number(b.includes(':'))||m-n);
+  const i=themes.findIndex(r=>r[1]===key);
+  panel.innerHTML=`<div class="word-nav"><button data-step-back>← ${t('返回','Back')}</button><button data-word-home>${t('全部主题','All themes')} ↗</button></div>
+   <h3 tabindex="-1">${esc(l(term.label))}</h3>
+   <p>${rows.length} ${t('件作品 · 点关联词继续探索','works · Follow a related word')}</p>
+   ${cloud(related,state)}`;
+  if(i>=0)thread(i,state.fine);else out.innerHTML='';
+  const pinned=i>=0?themes[i][2].split(' '):[];
+  const extra=rows.filter(m=>!pinned.includes(m.id));
+  if(extra.length)out.insertAdjacentHTML('beforeend',`<section class="linked-grid">${extra.slice(0,limit).map(m=>`<button data-related="${esc(m.id)}"><img loading="lazy" src="${esc(m.thumb||m.image)}" alt="">${readTitle(m)}</button>`).join('')}</section>${extra.length>limit?`<button class="paper-link" data-more-art>${t('更多作品','More works')} ＋</button>`:''}`);
+ }
+ if(!reposition)return;
+ measure();const dest=state?panel:field;
+ dest.scrollIntoView({block:'start',behavior:'instant'});
+ if(state)$('h3',panel).focus({preventScroll:true});
+}
+function follow(key){
+ if(!terms.has(key))return;
+ if(drawer.open)drawer.close();
+ if(inside.active)inside.leave(true);
+ if(trail.at(-1)?.key!==key)trail.push({key,limit:12,page:0,fine:-1});
+ branch();
 }
 
-
-
+let fine=-1;
+function thread(i,n=-1){
+ selected=i;fine=n;if(trail.length)trail.at(-1).fine=n;
+ const [zh,en,ids]=themes[i], rows=ids.split(' ').map(get);
+ $$('#motifs [data-tag]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.tag===i)));
+ $('#thread-results').innerHTML=`<div><h3>${t('细节放大镜','Look closer')}</h3></div>
+ <div class="strand-tabs">${strands[i].map(([z,e],j)=>`<button data-strand="${j}" aria-pressed="${n===j}">${t(z,e)}</button>`).join('')}<small>${t('选一个细节，再点图近看','Select a detail, then open the image')}</small></div>
+ <div class="thread-line">${strands[i].map(([z,e,k,x,y],j)=>{
+  const m=rows[k];if(!m)return '';
+  return `<figure class="plate strand-piece" data-focused="${j===n}"><button data-pinned="${j}"><span><img loading="lazy" src="${esc(m.thumb)}" alt=""><i style="left:${x}%;top:${y}%"></i></span>
+    <b>${t(z,e)} ↗</b>${readTitle(m)}</button></figure>`
+ }).join('')}</div>`;
+}
 function render(){
  if(!loaded)return;
  const openNotes=$$(".field-notes details[open]").map(el=>el.id);
@@ -229,7 +341,7 @@ function render(){
    return wing(chapters.find(c=>c.key===key),itinerary[n+1]||'recap');
  }).join('');
  for(const id of openNotes)if(byId(id))byId(id).open=true;
- thread(selected);
+ branch(false);
  window.colorShow?.mount($('#color-room'),library,chapters);
  zones=$$('[data-wing]',book);
  progress=zones.map(el=>({el,sky:$('.held',el),leaf:$('.leaf',el),words:$('.word-field',el)}));
@@ -293,9 +405,10 @@ function paint(){
   if(el.id==='volume')volumeStudy.update(r,H);
   else if(!sky)galleryScenes.paperSeam(el,words?9:10,-local);
   if(words){
-   const box=words.getBoundingClientRect();
+   const activeField=words.hidden?el.querySelector(".related-cloud"):words;
+   const box=activeField.getBoundingClientRect();
    revealPage(el,r.top,H);
-   words.style.setProperty('--spread',number(motion.matches?0:1-smooth((H-box.top)/(H*.75))));
+   activeField.style.setProperty('--spread',number(motion.matches?0:1-smooth((H-box.top)/(H*.75))));
    if(r.top<=45&&r.bottom>=45){light=true;root.style.setProperty('--leaf-glow','#e8e6d7')}
   }
  }
@@ -387,6 +500,7 @@ async function inspect(m,route=tour,sample=null,guide=false){
    attach(m,img);
    if(sample){
     ART[m.id].spots[3]={...window.spotAt(img,sample.x,sample.y),sampleHex:sample.hex};
+    if(sample.word)ART[m.id].spots[3].label=sample.word;
     point[m.id]=3;
    }
   }
@@ -429,10 +543,23 @@ document.addEventListener('click',e=>{
  else if('study'in d){
    const chosen=b.closest('.thread-line')?themes[selected][2].split(' ').map(get).filter(Boolean):tour;
    inspect(get(d.study),chosen);
+ }else if('strand'in d){
+   thread(selected,+d.strand);
+   $('#thread-results [aria-pressed=true]').focus({preventScroll:true});
+ }else if('pinned'in d){
+   const [zh,en,k,x,y]=strands[selected][+d.pinned];
+   const rows=themes[selected][2].split(' ').map(get);
+   if(fine!==+d.pinned)thread(selected,+d.pinned);
+   inspect(rows[k],rows,{x,y,word:[zh,en]});
  }else if('tag'in d){
-   thread(+d.tag);
-   const el=$('#thread-results');
-   el.scrollIntoView({block:'center',behavior:motion.matches?'instant':'smooth'});
+   follow(themes[+d.tag][1]);
+ }else if('term'in d)follow(d.term);
+ else if('stepBack'in d){trail.pop();branch()}
+ else if('wordHome'in d){trail.length=0;branch()}
+ else if('terms'in d){trail.at(-1).page+=Number(d.terms);branch()}
+ else if('moreArt'in d){trail.at(-1).limit+=12;branch(false);measure()}
+ else if('related'in d){
+   inspect(get(d.related),[...terms.get(trail.at(-1).key).rows]);
  }else if(d.change==='walk'&&index.contains(b))bookmark=activeZone;
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){toggleIndex(false);request++;root.classList.remove('taking-look')}});
@@ -445,14 +572,17 @@ window.addEventListener('artdeleted',({detail:m})=>{
  if(!id?.startsWith('local_'))return;
  if(inside.active&&inside.id===id)inside.leave();
  sequence=sequence.filter(a=>a.id!==id);
- list.delete(id);
+ const removed=list.get(id);
+ for(const k of byWork.get(id)||[])terms.get(k).rows.delete(removed);
+ byWork.delete(id);list.delete(id);
+ if(trail.length)branch(false);
  if(ART[id]){
   delete ART[id];delete point[id];artists.splice(artists.indexOf(id),1);byId('work-'+id)?.remove();
   for(const k of threads.keys())if(k.startsWith(id+'/'))threads.delete(k);
   tourLog.delete(id);recap();
  }
 });
-window.workshelf={catalog:()=>catalog,library:()=>catalog.then(()=>library),linkOnly:()=>extra.then(books=>books.flat().filter(m=>!m.image)),render,paint,inspect,adjacent,
+window.workshelf={badges,get,catalog:()=>catalog,library:()=>catalog.then(()=>library),linkOnly:()=>extra.then(books=>books.flat().filter(m=>!m.image)),render,paint,inspect,adjacent,
  anchor:()=>active==='collection'?byId(activeZone):null,
  resume:()=>{if(!bookmark)return false;const key=bookmark;bookmark='';jumpTo(key);return true},
  thumb:id=>get(id)?.thumb||(/^(aic|met)_\d+$/.test(id)?'/api/collection-image?size=thumb&id='+id:'')};

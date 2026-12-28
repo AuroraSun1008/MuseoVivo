@@ -48,6 +48,7 @@ function room(id){
     <div class="v-tools">
      ${btn('plus',t('放大','Zoom in'),g('plus'))}
      ${btn('minus',t('缩小','Zoom out'),g('minus'))}
+     <button data-jury="${esc(id)}" aria-pressed="false" aria-label="${t('收藏并选展','Save for my show')}" title="${t('收藏并选展','Save for my show')}"><span class="cv-add">${t('收藏','Save')}</span></button>
      ${btn('fit',t('完整原作','Whole work'),g('fit'))}
     </div>
     <div class="v-guide">
@@ -164,7 +165,7 @@ function build(){
  $v('.picture').replaceChildren(img);
  view.inert=false;view.classList.add('showing');
  view.classList.toggle('quiet',mode==='whole');
- dims();cast();indicator();$v('.look').focus({preventScroll:true});
+ curator.sync();dims();cast();indicator();$v('.look').focus({preventScroll:true});
  const current=view;
  img.onload=()=>{
    if(!on||view!==current||img!==$v('.picture img'))return;
@@ -238,7 +239,7 @@ function scheduleRead(){
   readAloud.speak(message.text,lang,(error)=>{
    if(error){listen=false;syncPlay();toast(t('本机缺少可用朗读声音。','A reading voice is unavailable on this device.'));scheduleRead()}
    else timer=setTimeout(advance,680);
-  });
+  },message.speaker);
  }else timer=setTimeout(advance,Math.min(36000,Math.max(4200,message.text.length*(lang?66:176))));
 }
 function syncPlay(){
@@ -382,6 +383,7 @@ function leave(immediate=false){
  clean();on=false;lock(false);
  if(!immediate&&origin?.isConnected)origin.focus({preventScroll:true});
  origin=null;
+ window.dispatchEvent(new CustomEvent('visit-end',{detail:{immediate}}));
 }
 function reconnect(){
  if(!on)return;
@@ -418,12 +420,14 @@ function peek(){
    <span><b>${n===3?t('你选的点','Your spot'):text(item.label)}</b>${!info&&n<3?text(item.observation)+t('',' '):''}${text(question)}</span><span>↗</span></button>`;
  }).join('');
  panel(t('作品导赏','Art guide'),`<section class="museum-guide">
- <h3>${text(art.title)}</h3><small>${desc(art)}${art.medium?' · '+esc(art.medium):''}</small>
+ <h3>${text(art.title)}</h3>${window.workshelf.badges(work)}<div class="cv-links"><button data-jury="${esc(work)}">${t('收藏并选展','Save for my show')} ↗</button></div><small>${desc(art)}${art.medium?' · '+esc(art.medium):''}</small>
  ${info?`<h4>${work==='pm_carlton'?t('设计档案摘要','Design archive summary'):t('馆方资料摘要','Museum notes · paraphrased')}</h4><p>${esc(info[lang])}</p>`:''}
  ${/^https:\/\//.test(art.link||'')?`<a class="work-link" href="${esc(art.link)}" target="_blank" rel="noreferrer">${info?label:t('作品来源','Source')+' · '+label} ↗</a>`:''}
  ${links[work]?`<a class="work-link" href="${links[work]}" target="_blank" rel="noreferrer">${t('馆方专文','Museum essay')} ↗</a>`:''}
  ${readingRoom.background(maker)}
  ${info?'':readingRoom.intro(art)}
+ <h4>${t('画外 · 妙在哪里','Museo Vivo · What makes it work')}</h4>
+ <p>${esc(readingRoom.insight(work,art,step))}</p>
  <h4>${t('画外 · 点选鉴赏点','Museo Vivo · Explore details')}</h4>
  ${!info&&art.description?.[lang]?`<p>${text(art.description)}</p>`:''}
  <small>${t('点选后放大细节，听同行者讨论。','Choose a detail to zoom in and hear your companions.')}</small>
@@ -583,6 +587,6 @@ window.addEventListener('resize',()=>{
  if(W===oldW&&H===oldH)return;
  stop();put(mode==='whole'?fit():focusOn(step));
 });
-return {room,enter,guide:peek,leave,reconnect,cast,chat,detail:select,spotInfo,get active(){return on},get id(){return work}};
+return {room,enter,guide:peek,leave,reconnect,cast,chat,detail:select,spotInfo,get moving(){return !!frame},get active(){return on},get id(){return work}};
 })();
 

@@ -124,6 +124,7 @@ function updateHeader(){
  
  $('#visit-label').textContent=sketched?t('返回油画','Return to color'):t('切换画风','See the sketch');
  $('#about-label').textContent=t('关于展览','About');
+ $('#guide-label').textContent=t('新手引导','Quick tour');
  $('.scroll').removeAttribute('data-go');$('.scroll').onclick=()=>chapter(0);$('.scroll').ariaLabel=t('向下滚动','Scroll to explore');
  $('#nav').ariaLabel=t('展览导览','Tour');
  document.documentElement.lang=t('zh-CN','en');
@@ -174,6 +175,8 @@ function people(){
  <div class="company-controls">
   <button id="company-prev" aria-label="${t('上一组艺术家','Previous artists')}">←</button>
   <button id="company-next" aria-label="${t('下一组艺术家','Next artists')}">→</button>
+  <button class="tour-help" data-tour-stop="artists">ⓘ ${t('新手引导','Quick tour')}</button>
+  <button data-tour-guide class="tour-help tour-index-link">${t('功能索引','Index')}</button>
   <button id="company-mode" aria-controls="company-row"></button>
  </div>
  <div class="portraits" id="company-row">${roster.map(id=>{
@@ -221,6 +224,7 @@ function drawGuests(){
  $$('.cast').forEach(el=>el.innerHTML=cast('walk'));
  $('#present').innerHTML=cast('table');
  $('#tableGuests').innerHTML=groups.table.map((id,i)=>`<button data-profile="${id}" class="table-person" style="--order:${i}" aria-label="${l(PEOPLE[id].full)}">${face(id)}<img class="served" src="assets/scene/cup.webp" alt=""></button>`).join('');
+ window.renderClueShelf?.();
 }
 function markSpeaker(id,speaker){
  const target=id==='salon'?'#tableGuests, #present':`[data-cast="${id}"]`;
@@ -260,7 +264,9 @@ function salon(){
  <div class="seat paper"><div class="discuss">
    <div class="study-title"><h2>${t('会客厅','The salon')}</h2>${saveBtn('salon')}</div>
    <div class="guests"><div id="present"></div><button class="sub-btn" data-change="table">${t("换人","Change")}</button></div>
+   <div id="salon-clues"></div>
    ${conversation('salon')}
+   <div class="cv-links"><button data-studio="clues">${t('递给同行者一条线索','Give a guest a clue')} ↗</button><button data-studio="wall">${t('去布展','Arrange my show')} →</button></div>
    <div class="bottom-line"><button id="clearChat" class="sub-btn">${t('另起话题','New conversation')}</button>${goBtn('lobby',t('回到序厅','Back to lobby')+icon('up'),'text-btn')}</div>
  </div></div>`;
 }
@@ -304,8 +310,8 @@ function initialLines(id){
   const close=closeStudies[id]?.[point[id]];
   if(close&&speaker===id)return {speaker,text:l(close)};
   if(speaker==='duchamp'&&id==='vermeer'&&!point[id])return {speaker,text:l(original)};
-  const anchor=i===0?l(s.observation):t('再看'+s.label[0]+'。','Look again at this detail.');
-  return {speaker,text:anchor+t('',' ')+l(study)};
+  const anchor=i===0?l(s.observation):'';
+  return {speaker,text:anchor?anchor+t('',' ')+l(study):l(study)};
  });
  return exchange(id,s,turns);
 }
@@ -492,6 +498,24 @@ function about(){
  <h4>${t('原始六件展品','The original six')}</h4>${originals.map(id=>`<a class="work-link" href="${ART[id].link}" target="_blank" rel="noreferrer">${l(ART[id].title)}<small>${l(ART[id].museum)}</small>${icon('link')}</a>`).join('')}
  <p class="fine">${t('独立互动实验。展品使用公版图像，序厅和会客厅场景由 AI 生成。','An independent gallery experiment with public domain art and AI-generated scenery.')}</p>`);
 }
+function guide(){
+ const steps=[
+  [t('从序厅进入','Begin in the lobby'),t('选「艺术家」浏览全部同行者，或选「结伴看展」挑几位一起逛展。','Choose The artists to browse everyone, or Gallery walk to pick a few companions for a tour.')],
+  [t('在作品前停下','Stop in front of a work'),t('点一幅画，再点画上的光、树或影子。每位同行者会从自己的角度解读你点到的地方。','Open a painting, then tap a light, tree or shadow in it. Each companion reads that spot from their own angle.')],
+  [t('向他们提问','Ask them'),t('写下你的问题；也可以用「我是什么意思？」引用一句话继续追问。','Type a question, or use What do you mean? to quote a line and follow up.')],
+  [t('听他们说话','Listen'),t('开启朗读后，每位同行者都有自己的声音、语速和语调。','With reading on, each companion has their own voice, pace and tone.')],
+  [t('留下一句','Keep a line'),t('点书签保存一句话或整段对话，之后在「漫游手记」里阅读、复制或下载。','Use a bookmark to keep a line or a whole conversation, then read, copy or download it in My journal.')],
+  [t('找到其他作品','Find other works'),t('「找作品」可以按关键词或颜色搜索馆藏；「上传」可以加入你自己的图片。','Find art searches the collection by keyword or colour. Upload adds an image of your own.')],
+  [t('做自己的展览','Curate your show'),t('从主题词墙选择细节，点作品右侧的「收藏」选择展出。在菜单里打开会客厅线索，把细节递给同行者，再到我的展览布展。','Choose a detail by theme and tap Save in the viewer to exhibit it. Open Salon clues in the menu to give the detail to a guest, then arrange My exhibition.')],
+  [t('拼合工坊','Puzzle studio'),t('按纹饰与轮廓拼合六块碎片，读解锁的手记。','Join six fragments along the patterns and contours to unlock a note.')],
+  [t('围坐漫谈','Table talk'),t('「围桌漫谈」最多可以请三位同行者入座，适合就一个话题展开讨论。','Table talk seats up to three companions around one topic.')]
+ ];
+ panel(t('新手引导','Quick tour'),`<button class="ts-button" data-replay-tour>${t('从选择艺术家开始','Start with the artists')} →</button>
+ <h3 class="tour-heading">${t('功能索引','Feature index')}</h3>
+ <div class="tour-index">${[['artists','选择艺术家','Artists'],['collection','结伴看展','Gallery walk'],['classical','第一幅画怎么欣赏','First painting tour'],['motifs','主题词墙','Word wall'],['color-room','色彩实验','By color'],['salon','围桌漫谈','Table talk'],['clues','会客厅线索','Salon clues'],['wall','个人策展','My exhibition'],['play','拼合工坊','Puzzle studio'],['journal','漫游手记','My journal']].map(([key,z,e])=>`<button data-tour-stop="${key}">${t(z,e)} ↗</button>`).join('')}</div>
+ <h3 class="tour-heading">${t('操作说明','How to use')}</h3><ol class="guide-steps">${steps.map(([h,b])=>`<li><h3>${h}</h3><p>${b}</p></li>`).join('')}</ol>
+ <p class="fine">${t('对白均为虚构，并非艺术家原话。','Conversations are fictional, not quotations from the artists.')}</p>`);
+}
 function enlarge(id){
  viewer.innerHTML=`<div class="magnify"><img src="${esc(workSrc(id))}" alt="${esc(l(ART[id].title))}"></div>
  <button class="round" data-close aria-label="${t('关闭','Close')}">${icon('cross')}</button>
@@ -522,19 +546,63 @@ function enlarge(id){
  };
  wrap.onpointerup=wrap.onpointercancel=e=>pts.delete(e.pointerId);
 }
+// Route music through a gain node on mobile Safari, where element volume is fixed.
+let musicContext,musicGain,readingNow=false,releaseMusic;
+function mixMusic(){
+ const level=readingNow ? .10 : .52;
+ if(!musicGain){ambience.volume=level;return}
+ const gain=musicGain.gain, now=musicContext.currentTime;
+ gain.cancelScheduledValues(now);
+ gain.setTargetAtTime(level,now,readingNow ? .06 : .45);
+}
+window.addEventListener('gallery-reading',event=>{
+ clearTimeout(releaseMusic);
+ if(event.detail){readingNow=true;mixMusic()}
+ else releaseMusic=setTimeout(()=>{readingNow=false;mixMusic()},1350);
+});
 function updateSound(){
  const on=!ambience.paused;
  sound.setAttribute('aria-pressed',String(on));
- sound.title=sound.ariaLabel=on?t('关闭环境声','Mute ambience'):t('开启环境声','Play ambience');
+ sound.title=sound.ariaLabel=on?t('关闭背景音乐','Pause music'):t('开启背景音乐','Play music');
 }
-sound.onclick=async()=>{
- if(ambience.paused){
-  if(!ambience.getAttribute('src'))ambience.src='assets/scene/valley.m4a';
-  ambience.volume=.42;
-  try{await ambience.play()}catch{toast(t('当前浏览器无法播放环境声。','Ambience could not play in this browser.'))}
- }else ambience.pause();
+ambience.addEventListener('play',updateSound);
+ambience.addEventListener('pause',updateSound);
+let musicWanted=true,attempt=0;
+ambience.src='assets/scene/gallery-light.mp3';
+async function startMusic(gesture=false){
+ const token=++attempt;
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(gesture&&AC&&!musicContext){
+  try{
+   musicContext=new AC();
+   const node=musicContext.createGain();
+   node.gain.value=0;
+   node.connect(musicContext.destination);
+   musicContext.createMediaElementSource(ambience).connect(node);
+   musicGain=node;
+   ambience.volume=1;
+  }catch{musicContext?.close().catch(()=>{});musicContext=null}
+ }
+ mixMusic();
+ try{
+  await Promise.all([musicContext?.resume(),ambience.play()]);
+ }catch(error){
+  if(token!==attempt)return;
+  if(error.name!=='AbortError'&&error.name!=='NotAllowedError'&&gesture)
+   toast(t('暂时无法播放背景音乐。','Music could not play in this browser.'));
+ }
  updateSound();
+}
+sound.onclick=()=>{
+ if(!ambience.paused){musicWanted=false;attempt++;ambience.pause();updateSound();return}
+ musicWanted=true;startMusic(true);
 };
+function unlockMusic(e){
+ if(!musicWanted||sound.contains(e.target)||e.repeat)return;
+ if(ambience.paused||musicContext?.state==='suspended')startMusic(true);
+}
+for(const event of ['click','touchend','keydown'])document.addEventListener(event,unlockMusic,{capture:true,passive:true});
+startMusic();
 const clamp=n=>Math.min(1,Math.max(0,n));
 let areas=[],floor=0,frame=0;
 function measure(){
@@ -589,7 +657,7 @@ function setLang(){
 }
 function showMenu(){
  panel(t('展览导览','Tour'),Object.entries(nav).map(([id,label])=>goBtn(id,l(label)+arrow,'menu-item')).join('')+
- `${systemMotion.matches?'<button class="menu-item" id="motionSetting">'+(fullMotion?t('恢复系统减弱动效','Use reduced motion'):t('开启全站动效','Enable motion'))+'</button>':''}<button class="menu-item" data-about>${t('关于展览','About')}${icon('link')}</button>`);
+ `<button class="menu-item" data-tour-guide>${t("新手引导与功能索引","Quick tour & index")}${arrow}</button><button class="menu-item" data-studio="wall">${t('我的展览','My exhibition')}${arrow}</button><button class="menu-item" data-studio="clues">${t('会客厅线索','Salon clues')}${arrow}</button><button class="menu-item" data-studio="play">${t('拼合工坊','Puzzle studio')}${arrow}</button>${systemMotion.matches?'<button class="menu-item" id="motionSetting">'+(fullMotion?t('恢复系统减弱动效','Use reduced motion'):t('开启全站动效','Enable motion'))+'</button>':''}<button class="menu-item" data-about>${t('关于展览','About')}${icon('link')}</button>`);
 }
 $('#menu').onclick=showMenu;
 function setFullMotion(enabled){
@@ -603,7 +671,7 @@ $('#playMotion').onclick=()=>{
  if(motion.matches)setFullMotion(true);
  playConnection();
 };
-$('#about').onclick=about;$('#book').onclick=journal;$('#language').onclick=setLang;
+$('#about').onclick=about;$('#guide').onclick=guide;$('#book').onclick=journal;$('#language').onclick=setLang;
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  const d=b.dataset;
@@ -731,7 +799,7 @@ function recap(){
   <button class="proof-art" data-go="work-${id}"><img src="${esc(workSrc(id))}" alt=""><b>${esc(title)}</b></button>
   <p>${esc(question)}</p><div class="excerpt">${lines.map(m=>`<p><b>${esc(m.name)}</b> ${esc(m.text)}</p>`).join('')}</div>
   <button class="text-btn" data-keep="${idx}">${icon(notes.some(n=>n.token===token)?'check':'save')}${t('保存','Keep')}</button></div>`).join('')||goBtn('collection',t('去看展','Explore the collection')+arrow,'text-btn')}</div>
- <div class="choice"><button class="ts-button" data-change="table">${t('去会客厅','Join the table')}${arrow}</button><button class="text-btn" data-chapter="3">${icon('book')}${l(chapters[3])}</button></div></div>`;
+ <div class="choice"><button class="text-btn" data-studio="wall">${t('我的展览','My exhibition')}${arrow}</button><button class="ts-button" data-change="table">${t('去会客厅','Join the table')}${arrow}</button><button class="text-btn" data-chapter="3">${icon('book')}${l(chapters[3])}</button></div></div>`;
 }
 function keep(i){
  const note=[...tourLog.values()][i];

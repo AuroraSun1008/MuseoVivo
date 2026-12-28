@@ -219,7 +219,7 @@ html.in-gallery #header .brand{visibility:hidden}
 
 #artists .company-controls{display:flex;gap:10px;align-items:center;margin:14px auto 0}
 .company-controls button{font:inherit;color:inherit;min-height:36px}
-.company-controls button:not(#company-mode){font-size:20px;border:1px solid #79604d66;border-radius:50%;width:36px}
+.company-controls :is(#company-prev,#company-next){font-size:20px;border:1px solid #79604d66;border-radius:50%;width:36px}
 .company-controls button:disabled{opacity:.32}
 #company-mode{margin-left:auto;font-size:14px;border-bottom:1px solid currentColor}
 #artists #company-row.single{display:flex;flex-wrap:nowrap;overflow:auto hidden;width:100%;max-width:100%;margin:0 auto 8px;gap:clamp(12px,1.9vw,32px);padding:30px 0 18px;scrollbar-width:thin;scrollbar-color:#9c593c #46301d1a;overscroll-behavior-x:contain;cursor:grab;user-select:none}

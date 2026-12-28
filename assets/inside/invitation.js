@@ -8,7 +8,7 @@
   const node = document.createElement('div');
   node.className = 'mv-flight';
   node.hidden = true;
-  node.setAttribute('aria-hidden','true');
+
 
   // The aperture, sun and engraved ridges echo the landscape on the book jacket.
   const edge = 'M0 0H599a15 15 0 0 0 30 0H760' +
@@ -103,6 +103,7 @@
     </g>
    </svg>
   </div>`;
+  node.querySelectorAll('svg').forEach(svg=>svg.setAttribute('aria-hidden','true'));
   document.body.append(node);
   const paper = node.querySelector('.mv-folio');
   const slip = node.querySelector('.mv-slip');
@@ -135,6 +136,7 @@
     paper.style.transform = `translate3d(${innerWidth*x/100}px,${y}px,0) translate(-50%,-50%) scale(${scale/2})`;
     paper.style.opacity = ease(p/.18)*(1-ease((p-.60)/.24));
     ticket.style.transform = `rotateZ(${-49+43*enter+26*exit}deg) rotateY(${56-62*enter-38*exit}deg) rotateX(${-45+50*enter+40*exit}deg)`;
+    hit.hidden = p < .32 || p > .59;
     const lag = ease((p-.03)/.47)-ease((p-.49)/.30);
     slip.style.transform = `rotateZ(${-31+41*lag}deg) translate3d(${-9+11*lag}%,${17-15*lag}%,-120px) rotateX(${75-72*lag}deg)`;
   }
@@ -143,6 +145,63 @@
   addEventListener('resize',update);
   reduce.addEventListener('change',update);
   update();
+
+  // Tear the stub off the ticket. A tap or a sideways drag starts the tear: the
+  // paper keeps its left part, and a copy of the stub falls away along the seam.
+  const seamAt = i => 80.8 + (i % 2 ? 0.9 : 0);
+  const rows = 40;
+  const seam = Array.from({length: rows + 1}, (_, i) => [seamAt(i), (i / rows) * 100]);
+  const pct = pts => pts.map(([x, y]) => `${x}% ${y}%`).join(',');
+  const keepPaper = `polygon(${pct([[0, 0], ...seam, [0, 100]])})`;
+  const dropStub = `polygon(${pct([[seam[0][0], 0], [100, 0], [100, 100], ...seam.slice().reverse()])})`;
+  const hit = document.createElement('button');
+  hit.type = 'button';
+  hit.className = 'mv-tear';
+  hit.innerHTML = '<span class="stub-tip"><span class="mv-han">轻点或拖动，撕下票根</span><span class="mv-en">Tap or drag to tear off the stub</span> ↘</span>';
+  paper.append(hit);
+  let torn = false, start = null;
+  function tear() {
+    if (torn) return;
+    torn = true;
+    hit.remove();
+    const base = ticket.style.transform;
+    ticket.style.clipPath = keepPaper;
+    stopScroll();
+    if (reduce.matches) { go('artists'); return; }
+    const piece = ticket.cloneNode(true);
+    piece.removeAttribute('id');
+    piece.setAttribute('aria-hidden', 'true');
+    piece.classList.add('mv-stub-piece');
+    piece.style.clipPath = dropStub;
+    piece.style.transform = base;
+    paper.append(piece);
+    const fall=piece.animate([
+      { transform: base, opacity: 1 },
+      { transform: `${base} translate3d(16px,230px,0) rotate(24deg)`, opacity: 0 }
+    ], { duration: 800, easing: 'cubic-bezier(.45,0,.75,.5)', fill: 'forwards' });
+    fall.onfinish=()=>piece.remove();
+    // Follow the torn edge into the guest list. A new gesture always wins.
+    const cancel=new AbortController();
+    const next=setTimeout(()=>{
+      cancel.abort();
+      if(inside.active||document.querySelector('dialog[open]'))return;
+      cinematicScroll(scrollY+artists.getBoundingClientRect().top,920);
+      artists.querySelectorAll('.guest:not([hidden]) .portrait').forEach((b,i)=>{
+        if(i<6)b.animate([{opacity:0,transform:'translateY(32px) rotate(-4deg)'},{opacity:1,transform:'none'}],
+          {duration:480,delay:420+i*58,fill:'backwards',easing:'cubic-bezier(.2,.8,.3,1)'});
+      });
+    },370);
+    for(const event of ['wheel','pointerdown','keydown'])window.addEventListener(event,()=>{
+      clearTimeout(next);cancel.abort();
+    },{signal:cancel.signal,passive:true});
+  }
+  hit.addEventListener('pointerdown', e => { start = { x: e.clientX, y: e.clientY }; });
+  hit.addEventListener('pointercancel',()=>{start=null});
+  hit.addEventListener('pointerup',()=>{start=null});
+  hit.addEventListener('pointermove', e => {
+    if (start && Math.hypot(e.clientX - start.x, e.clientY - start.y) > 28) tear();
+  });
+  hit.addEventListener('click', tear);
 
   // Observe confirmed changes only. A rejected invitation never gets a stamp.
   new MutationObserver(changes => {

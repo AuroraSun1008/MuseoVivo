@@ -10,30 +10,30 @@
 <link rel="preload" href="assets/scene/valley.webp" as="image">
 <link rel="preload" href="assets/fonts/cormorantgaramond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/font.css">
-<link rel="stylesheet" href="style.css?v=guides7">
+<link rel="stylesheet" href="style.css?v=salon5">
 <link rel="stylesheet" href="assets/inside/cast.css">
-<link rel="stylesheet" href="assets/inside/invitation.css">
+<link rel="stylesheet" href="assets/inside/invitation.css?v=entry3">
 <link rel="stylesheet" href="assets/inside/epilogue.css">
-<link rel="stylesheet" href="assets/inside/visit.css?v=guides7">
-<link rel="stylesheet" href="assets/inside/collection.css">
+<link rel="stylesheet" href="assets/inside/visit.css?v=salon5">
+<link rel="stylesheet" href="assets/inside/collection.css?v=entry3">
 <link rel="stylesheet" href="assets/inside/finder.css">
 <link rel="stylesheet" href="assets/inside/import.css">
 <script defer src="assets/inside/details.js?v=guides7"></script>
 <script defer src="assets/inside/cast.js"></script>
-<script defer src="assets/inside/narrator.js"></script>
+<script defer src="assets/inside/narrator.js?v=music1"></script>
 <script defer src="assets/inside/company.js"></script>
-<script defer src="assets/inside/reading-room.js"></script>
-<script defer src="assets/inside/museum.js"></script>
-<script defer src="assets/inside/visit.js?v=guides7"></script>
+<script defer src="assets/inside/reading-room.js?v=looking1"></script>
+<script defer src="assets/inside/museum.js?v=looking1"></script>
+<script defer src="assets/inside/visit.js?v=salon5"></script>
 <script defer src="data.js"></script>
 <script defer src="assets/inside/guests.js"></script>
 <script defer src="assets/inside/table-readings.js"></script>
 <script defer src="assets/inside/voices.js"></script>
 <script defer src="assets/inside/vision.js?v=guides7"></script>
 <script defer src="assets/inside/studies.js"></script>
-<script defer src="app.js?v=guides7"></script>
+<script defer src="app.js?v=salon5"></script>
 <script defer src="assets/inside/collage.js"></script>
-<script defer src="assets/inside/invitation.js?v=motion3"></script>
+<script defer src="assets/inside/invitation.js?v=entry3"></script>
 <script defer src="assets/inside/epilogue.js?v=motion3"></script>
 <script defer src="assets/key/key.js?v=motion3"></script>
 <script defer src="assets/inside/import.js"></script>
@@ -53,10 +53,10 @@
 <script defer src="assets/inside/porcelain.js?v=guides7"></script>
 <script defer src="assets/inside/ink-scroll.js?v=motion3"></script>
 <script defer src="assets/inside/bronze.js"></script>
-<script defer src="assets/inside/ideas.js"></script>
+<script defer src="assets/inside/ideas.js?v=salon5"></script>
 <script defer src="assets/inside/scale-study.js?v=motion3"></script>
 <script defer src="assets/inside/scenes.js?v=motion3"></script>
-<script defer src="assets/inside/collection.js?v=guides7"></script>
+<script defer src="assets/inside/collection.js?v=entry3"></script>
 <script defer src="assets/inside/quotes.js"></script>
 <link rel="stylesheet" href="assets/inside/practices.css">
 <link rel="stylesheet" href="assets/inside/scenes.css?v=guides7">
@@ -68,9 +68,13 @@
 <link rel="stylesheet" href="assets/inside/atelier-light.css">
 <script defer src="assets/inside/outer-edges.js?v=motion3"></script>
 <link rel="stylesheet" href="assets/inside/quotes.css">
-<link rel="stylesheet" href="assets/inside/ideas.css">
+<link rel="stylesheet" href="assets/inside/ideas.css?v=salon5">
 <link rel="stylesheet" href="assets/inside/scale-study.css">
 <link rel="stylesheet" href="assets/inside/voices.css">
+<link rel="stylesheet" href="assets/inside/curator.css?v=salon5">
+<script defer src="assets/inside/curator.js?v=salon5"></script>
+<link rel="stylesheet" href="assets/inside/tour.css?v=salon5">
+<script defer src="assets/inside/tour.js?v=salon5"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -106,7 +110,7 @@
  <div class="tools">
   <button id="discover" data-find><svg class="ic" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.2"/><path d="m15.5 15.5 6 6"/></svg><span>Find art</span></button>
   <button id="bring" data-bring><svg class="ic" viewBox="0 0 24 24"><path d="M12 16V2m-5 5 5-5 5 5M3 14v7h18v-7"/></svg><span>Upload</span></button>
-  <button id="sound" aria-pressed="false" aria-label="Play ambience"><span class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+  <button id="sound" aria-pressed="false" aria-label="Play music"><span class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
   <button id="language" aria-label="切换到中文">中</button>
   <button id="book" class="round" aria-label="Journal"><svg class="ic"><use href="#icon-book"/></svg></button>
   <button id="menu" aria-label="Menu"><svg class="ic"><use href="#icon-menu"/></svg></button>
@@ -134,7 +138,10 @@
    <button id="keyButton"><canvas id="keyCanvas"></canvas><span></span></button>
    <button id="playMotion" type="button"></button>
    <div class="hero-bottom">
-    <button id="about"><span class="info">i</span><span id="about-label">About</span></button>
+    <div class="hero-left">
+     <button id="about"><span class="info">i</span><span id="about-label">About</span></button>
+     <button id="guide"><span class="info">?</span><span id="guide-label">How to use</span></button>
+    </div>
     <button class="scroll" data-go="artists"><svg class="ic"><use href="#icon-down"/></svg><span id="scroll-label"></span></button>
     <button class="visit"><span id="visit-label"></span><svg class="ic"><use href="#icon-link"/></svg></button>
    </div>
@@ -150,7 +157,7 @@
 <dialog id="drawer"></dialog>
 <dialog id="viewer"></dialog>
 <div role="status" id="toast" aria-live="polite"></div>
-<audio id="ambience" preload="none" loop></audio>
+<audio id="ambience" preload="auto" loop></audio>
 <noscript>需要启用 JavaScript 才能参加导览。Please enable JavaScript to enter the gallery.</noscript>
 </body>
 </html>
