@@ -17,7 +17,7 @@
   ['jury','.showing [data-jury]','留下这件作品','Keep this work','点这里选择展出，把作品和当前细节带到自己的展览。','Choose Exhibit to keep the work and this detail for your show.']
  ];
  const studio=[
-  ['saveWork','.cv-jury .cv-buttons','收藏此刻的细节','Keep this detail','选择展出，当前细节就会成为会客厅的线索。之后仍能撤下作品。','Exhibit the work to save this detail as a salon clue. You can take the work down later.'],
+  ['saveWork','.cv-jury .cv-buttons','收藏此刻的细节','Keep this detail','看过或收藏的作品都能带到会客厅。选择「展出」才会把它挂上展墙。','Use viewed or saved works as salon clues. Choose Exhibit to put this one on your wall.'],
   ['clue','.cv-strip','递出一条线索','Share a clue','把卡片拖到同行者头像上，或先点卡片再点头像。','Drag a card onto a guest, or tap a card and then a portrait.'],
   ['hang','.cv-exhibit:not(.hung) [data-hang]','安排展墙','Hang your show','拖动作品互换位置，或点选一件调整大小和高度。完成后点布展按钮。','Drag to swap works, or select one to adjust size and height. Install when ready.'],
   ['puzzle','.cv-tray','沿纹路拼合','Follow the seams','拖动碎片到图中，或先点碎片再点空位。留意断开的线条能否接上。','Drag a piece onto the image or tap a piece and its slot. Look for lines that continue across the cut.']

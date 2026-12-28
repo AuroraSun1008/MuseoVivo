@@ -584,11 +584,14 @@ window.addEventListener('artdeleted',({detail:m})=>{
   tourLog.delete(id);recap();
  }
 });
-window.workshelf={badges,get,catalog:()=>catalog,library:()=>catalog.then(()=>library),linkOnly:()=>extra.then(books=>books.flat().filter(m=>!m.image)),render,paint,inspect,adjacent,
+const personalReady=window.personalArt.list().then(rows=>{
+ rows.forEach(m=>list.set(m.id,m));
+ return rows.map(m=>m.id);
+}).catch(()=>[]);
+window.workshelf={personalReady,badges,get,catalog:()=>catalog,library:()=>catalog.then(()=>library),linkOnly:()=>extra.then(books=>books.flat().filter(m=>!m.image)),render,paint,inspect,adjacent,
  anchor:()=>active==='collection'?byId(activeZone):null,
  resume:()=>{if(!bookmark)return false;const key=bookmark;bookmark='';jumpTo(key);return true},
  thumb:id=>get(id)?.thumb||(/^(aic|met)_\d+$/.test(id)?'/api/collection-image?size=thumb&id='+id:'')};
-window.personalArt.list().then(rows=>rows.forEach(m=>list.set(m.id,m))).catch(()=>{});
 catalog.then(()=>{
  render();measure();
  const query=new URLSearchParams(location.search);

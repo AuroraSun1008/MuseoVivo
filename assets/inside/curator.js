@@ -4,15 +4,16 @@ const curator=(()=>{
  modal.id='curator';document.body.append(modal);
  const defaults={items:[],title:'',layout:3,paint:0,installed:false,solved:[],declined:[]};
  const state={...defaults,...read('curator',{})};
- const photos=new Map();
- const get=id=>workshelf.get(id)||photos.get(id);
+ const library=createClueLibrary(state,shelf);
+ const get=library.get;
+ const clue=id=>library.rows().find(row=>row.id===id);
  const title=m=>esc(t(m.titleZh||m.title,m.title));
  const save=()=>{if(!write('curator',state))toast(t('本次改动仅在本页有效','Changes kept for this page only'))};
  const chosen=id=>state.items.find(a=>a.id===id);
  const button=(cmd,label,pressed)=>`<button data-curate="${cmd}" ${pressed==null?'':'aria-pressed="'+!!pressed+'"'}>${label}</button>`;
  const palette=[['松石','Pine'],['赤陶','Clay'],['灰泥','Plaster']];
  const pieces=['cma_137198','cma_138689','cma_149563','cma_132819'];
- let focus='',tab='',guest='',puzzle=0,held=null;
+ let focus='',tab='',guest='',query='',puzzle=0,held=null;
  function choose(id,yes){
   const m=get(id)||ART[id];if(!m)return;
   const spot=ART[id]?.spots[point[id]||0];
@@ -26,6 +27,7 @@ const curator=(()=>{
     if(id==='dada_fountain')Object.assign(item,{x:36,cy:78,label:['署名','Signature'],observation:['瓷面上的署名和日期让日用品有了作品的身份线索。','A signature and date mark the porcelain like a signed artwork.']});
    }
    if(!old)state.items.push(item);
+   if(spot)library.remember(id,true);
    state.declined=state.declined.filter(i=>i!==id);
    focus=id;
   }else{
@@ -45,10 +47,10 @@ const curator=(()=>{
  function jury(id){
   const m=get(id);
   return `<div class="cv-jury"><img src="${esc(m.image)}" alt=""><div><small>${t('你的策展选择','Your selection')}</small><h2>${title(m)}</h2>
-  <p>${t('展出会把作品和此刻的细节带到会客厅。','Exhibit to keep this work and its detail for the salon.')}</p>
+  <p>${t('看过或收藏的作品都能带到会客厅。选择「展出」才会加入我的展览。','Viewed and saved works are available in the salon. Choose Exhibit to add this one to your show.')}</p>
   <div class="cv-buttons">${action(id,true)}${action(id,false)}</div>
   <p role="status">${chosen(id)?t('已入选 · 可在展墙调整位置','Selected · Arrange it on your wall'):state.declined.includes(id)?t('未入选 · 随时可以重选','Declined · You can reconsider'):''}</p>
-  ${chosen(id)?`<div class="cv-buttons">${button('clues',t('递给同行者','Share a clue'))}${button('wall',t('去布展 →','Arrange my show →'))}</div>`:''}
+  <div class="cv-buttons">${clue(id)?button('clues',t('递给同行者','Share a clue')):''}${chosen(id)?button('wall',t('去布展 →','Arrange my show →')):''}</div>
   ${pieces.includes(id)?button('play:'+id,t('拼合这件作品 ↗','Piece it together ↗')):''}</div></div>`;
  }
  function wall(){
@@ -75,36 +77,57 @@ const curator=(()=>{
  }
  function empty(){return `<div class="cv-empty"><h2>${t('第一件作品，选哪件？','What goes up first?')}</h2><p>${t('点作品旁的「收藏」，或从这里开始。','Tap Save beside a work, or start here.')}</p><div class="cv-samples">${['vermeer','cma_137198','vangogh','dada_fountain'].map(id=>`<button data-curate="jury:${id}"><img src="${esc(get(id).thumb)}" alt="">${title(get(id))}</button>`).join('')}</div></div>`}
  function clues(){
-  const rows=entries();if(!rows.length)return empty();
+  const all=library.rows();
+  if(!all.length)return `<div class="cv-empty"><h2>${t('想和艺术家聊哪件作品？','What would you like to discuss?')}</h2>
+    <p>${t('点开详情或收藏作品，回到这里就能选。不展出也可以聊。','Open or save a work to bring it here, even if you leave it out of your show.')}</p>
+    ${button('browse',t('去看作品 →','Explore works →'))}</div>`;
+  return `<section class="cv-clues"><h2>${t('把线索交给谁？','Who gets the clue?')}</h2>
+   <p>${t('看过和收藏的作品都在这里。把作品拖给同行者，或先点作品再点头像。','Drag a viewed or saved work to a guest, or tap a work and then a portrait.')}</p>
+   ${all.length>6?`<input type="search" class="cv-search" aria-label="${t('查找线索','Find a clue')}" placeholder="${t('搜索作品名或作者','Search by work or artist')}" value="${esc(query)}">`:''}
+   <div class="cv-results">${clueResults(all)}</div>
+   ${button('wall',t('去布展 →','Arrange my show →'))}</section>`;
+ }
+ function clueResults(all){
+  const term=query.trim().toLowerCase();
+  const rows=term?all.filter(a=>{
+   const m=get(a.id);
+   return [m.title,m.titleZh,m.artist,m.artistZh,...(PEOPLE[m.creator]?.full||[])].some(x=>typeof x==='string'&&x.toLowerCase().includes(term));
+  }):all;
+  if(!rows.length)return `<p role="status">${t('没找到匹配的作品，试试其他名字。','No matches. Try another title or artist.')}</p>`;
   const item=rows.find(a=>a.id===focus)||rows[0];focus=item.id;
   const m=get(focus),who=groups.table.includes(guest)?guest:null;
-  const subject=item.label?esc(l(item.label)):title(m);
-
-  return `<section class="cv-clues"><h2>${t('把线索交给谁？','Who gets the clue?')}</h2>
-   <p>${t('拖一张细节卡给同行者，也可以先选卡再点人。','Drag a detail to a guest, or tap a card and then a guest.')}</p>
-   <div class="cv-strip">${rows.map(a=>`<button data-curate="clue:${a.id}" data-clue="${a.id}" aria-pressed="${a.id===focus}"><span><img src="${esc(get(a.id).thumb)}" style="object-position:${a.x??50}% ${a.cy??50}%;transform-origin:${a.x??50}% ${a.cy??50}%" alt=""></span>${title(get(a.id))}</button>`).join('')}</div>
+  const subject=title(m)+(item.label?' · '+esc(l(item.label)):m.archive?
+   ` · <a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${t('馆方档案','Museum record')} ↗</a>`:'');
+  return `<div class="cv-strip">${rows.map(a=>`<button data-curate="clue:${esc(a.id)}" data-clue="${esc(a.id)}" aria-pressed="${a.id===focus}" title="${title(get(a.id))}"><span style="--x:${a.x??50}%;--y:${a.cy??50}%">${cluePicture(get(a.id))}</span>${title(get(a.id))}</button>`).join('')}</div>
    ${rows.length>2?`<div class="cv-buttons">${button('clue:'+rows[(rows.indexOf(item)+rows.length-1)%rows.length].id,t('← 上一张','← Previous'))}<small>${rows.indexOf(item)+1} / ${rows.length}</small>${button('clue:'+rows[(rows.indexOf(item)+1)%rows.length].id,t('下一张 →','Next →'))}</div>`:''}
    <div class="cv-people">${groups.table.map(k=>`<button data-curate="give:${k}" data-receive="${k}" aria-pressed="${k===who}">${face(k)}${l(PEOPLE[k].name)}</button>`).join('')}</div>
    <div class="cv-reply" aria-live="polite">${who?`<small>${l(PEOPLE[who].name)}　/　${subject} · ${t('虚构对谈','Imagined dialogue')}</small>
    <p>${esc(respond(item,who))}</p>
-   ${button('talk',t('带去会客厅追问 ↗','Continue at the table ↗'))}`:subject}</div>
-   ${button('wall',t('去布展 →','Arrange my show →'))}</section>`;
+   ${button('talk',t('带去会客厅追问 ↗','Continue at the table ↗'))}`:subject}</div>`;
+ }
+ function revealClue(){
+  modal.querySelector('[aria-pressed=true][data-clue]')?.scrollIntoView({block:'nearest',inline:'nearest'});
  }
  function render(){
   const [page,id]=tab.split(':');
+  if(page!=='clues')query='';
   modal.innerHTML=`<div class="cv-nav"><div class="cv-buttons">${button('wall',t('我的展览','My show')+' · '+entries().length,page==='wall')}${button('clues',t('会客厅线索','Clues'),page==='clues')}${button('play',t('拼合工坊','Puzzles'),page==='play')}</div>${button('close','×')}</div>
   <div class="cv-body">${page==='jury'?jury(id):page==='clues'?clues():page==='play'?play():wall()}</div>`;
   modal.querySelector('[data-curate="close"]').ariaLabel=t('关闭','Close');
-  modal.querySelector('[aria-pressed=true][data-clue]')?.scrollIntoView({block:'nearest',inline:'nearest'});
+  if(modal.open)revealClue();
  }
  async function open(page){
-  await workshelf.catalog();
-  if(state.items.some(r=>r.id.startsWith('local_'))||page.includes('local_'))
-    for(const m of await personalArt.list().catch(()=>[]))photos.set(m.id,m);
-  if(page.startsWith('jury:')&&!get(page.slice(5)))return;
+  await library.ready;
+  query='';
+  if(page.startsWith('jury:')){
+   focus=page.slice(5);
+   if(!get(focus))return;
+   if(ART[focus]){library.remember(focus,true);shelf()}
+  }else if(page==='clues')focus=armed||library.rows()[0]?.id||'';
   if(drawer.open)drawer.close();
   tab=page;guest='';render();
   if(!modal.open)modal.showModal();
+  revealClue();
  }
  function swap(a,b){
   const i=state.items.indexOf(chosen(a)),j=state.items.indexOf(chosen(b));
@@ -112,6 +135,12 @@ const curator=(()=>{
   [state.items[i],state.items[j]]=[state.items[j],state.items[i]];focus=a;save();render();
  }
  modal.oninput=e=>{
+  if(e.target.matches('.cv-search')){
+   query=e.target.value;guest='';
+   modal.querySelector('.cv-results').innerHTML=clueResults(library.rows());
+   revealClue();
+   return;
+  }
   const prop=e.target.dataset.adjust;
   if(prop){
    const row=chosen(focus),img=modal.querySelector('[data-hang][aria-pressed=true] img');
@@ -120,27 +149,51 @@ const curator=(()=>{
   }else state.title=e.target.value;
   save();
  };
- // The same saved crop can be handed to a guest on the salon page or in the drawer.
- let armed='',shelfIndex=0;
+ // Keep the full row scrollable so any work can be handed to a guest directly.
+ let armed='';
+ function cluePicture(m){
+  const src=m.thumb||m.image;
+  return src?'<img loading="lazy" draggable="false" src="'+esc(src)+'" alt="">':icon('book');
+ }
  function shelf(){
   const slot=document.getElementById('salon-clues');
   if(!slot)return;
-  const rows=entries();
+  const rows=library.rows();
   if(!rows.some(r=>r.id===armed))armed='';
-  shelfIndex=Math.min(shelfIndex,3*Math.max(0,Math.ceil(rows.length/3)-1));
-  for(const avatar of $$('#present [data-profile],#tableGuests [data-profile]')){
-   avatar.dataset.receive=avatar.dataset.profile;
-   avatar.classList.toggle('awaiting-clue',!!armed);
-  }
+  const offset=slot.querySelector('.clue-rail')?.scrollLeft||0;
+  const head=rows[0]?.id||'';
+  const reset=slot.dataset.first!==head;
+  slot.dataset.first=head;
   slot.innerHTML=`<div class="shelf-title"><button data-studio="clues">${t('我的线索','My clues')} · ${rows.length} ↗</button>
   <button data-studio="wall">${t('我的展览','My show')} ↗</button><button data-studio="play">${t('拼合工坊','Puzzles')} ↗</button></div>
-  ${rows.length?`<div class="shelf-cards">${rows.length>3?'<button data-page="-1" aria-label="'+t('上一组','Previous')+'">←</button>':''}
-  ${rows.slice(shelfIndex,shelfIndex+3).map(a=>`<button data-clue="${esc(a.id)}" aria-pressed="${a.id===armed}" title="${title(get(a.id))}"><span><img draggable="false" src="${esc(get(a.id).thumb||get(a.id).image)}" style="object-position:${a.x??50}% ${a.cy??50}%;transform-origin:${a.x??50}% ${a.cy??50}%" alt=""></span>${a.label?esc(l(a.label)):title(get(a.id))}</button>`).join('')}
-  ${rows.length>3?'<button data-page="1" aria-label="'+t('下一组','Next')+'">→</button>':''}</div>`:''}
-  <p>${rows.length?t('把细节拖给上方的艺术家，或先点细节再点头像。','Drag a detail to a guest above, or tap the detail and then a guest.'):t('近看作品时点「收藏」，选「展出」，把细节带到这里。','Open a work, choose Save and then Exhibit to bring a detail here.')}</p>`;
+  ${rows.length?`<div class="shelf-cards">
+   ${rows.length>2?`<button data-page="-1" aria-label="${t('上一组作品','Previous works')}">←</button>`:''}
+   <div class="clue-rail">${rows.map(a=>{
+    const m=get(a.id);
+    const detail=a.label?esc(l(a.label)):m.archive?t('馆方档案','Museum record'):esc(t(m.artistZh||m.artist||'',m.artist||''));
+    return `<button data-clue="${esc(a.id)}" title="${title(m)}"><span>${cluePicture(m)}</span><div><b>${title(m)}</b><small>${detail}</small></div></button>`;
+   }).join('')}</div>
+   ${rows.length>2?`<button data-page="1" aria-label="${t('下一组作品','Next works')}">→</button>`:''}</div>`:''}
+  <p aria-live="polite"></p>`;
+  const rail=slot.querySelector('.clue-rail');
+  if(rail&&!reset)rail.scrollLeft=offset;
+  updateSelectionHint();
+ }
+ function updateSelectionHint(){
+  const slot=document.getElementById('salon-clues');
+  const text=slot?.querySelector('p');
+  if(!text)return;
+  const m=armed&&get(armed);
+  for(const b of $$('#salon [data-clue]'))b.setAttribute('aria-pressed',String(b.dataset.clue===armed));
+  for(const avatar of $$('#present [data-profile],#tableGuests [data-profile]')){
+   avatar.dataset.receive=avatar.dataset.profile;
+   avatar.classList.toggle('awaiting-clue',!!m);
+  }
+  text.textContent=m?t('已选《'+(m.titleZh||m.title)+'》，点一位艺术家的头像。','Selected “'+m.title+'”. Tap a guest to share.'):
+   slot.querySelector('.clue-rail')?t('看过或收藏的作品都在这里。拖给艺术家，或先点作品再点头像。','Viewed and saved works. Drag one to a guest or tap a work, then a portrait.'):
+   t('点开作品详情或收藏作品，就能在这里选它和艺术家聊聊。','Open or save a work to discuss it with a guest here.');
  }
  window.renderClueShelf=shelf;
- workshelf.catalog().then(shelf);
  function respond(a,who){
   const m=get(a.id),spot=a.n===3?null:ART[a.id]?.spots[a.n||0];
   const name=t(m.titleZh||m.title,m.title);
@@ -150,6 +203,7 @@ const curator=(()=>{
    const spot=n===3?readingRoom.tap({...m,spots},null,a.x,a.cy):spots[n];
    if(spot)return t('《'+name+'》','“'+name+'” ')+objectVoices.line(a.id,spot,n,who);
   }
+  if(m.archive)return t('打开馆方档案，对照《'+name+'》看。','Open the museum record for “'+name+'”. ')+l(window.galleryStudies[who]||PEOPLE[who].reading);
   const detail=a.label?l(a.label):'';
   const intro=t('《'+name+'》','“'+name+'” ')+(detail?t('里的'+detail,' · '+detail):'');
   const reference=spot?.voices?.[who];
@@ -158,12 +212,12 @@ const curator=(()=>{
   return intro+t('。','. ')+(reference?'':evidence+t('',' '))+l(lens);
  }
  function deliver(id,who){
-  const a=chosen(id),th=getThread('salon');
+  const a=clue(id),th=getThread('salon');
   if(!a||!groups.table.includes(who))return;
   if(th.busy){toast(t('等同行者说完再递线索。','Please wait for the reply.'));return}
   th.to=who;th.error='';
   th.lines.push({speaker:who,text:respond(a,who),provider:'written'});
-  armed='';focus=id;shelf();displayChat('salon',true);markSpeaker('salon',who);
+  armed='';focus=id;updateSelectionHint();displayChat('salon',true);markSpeaker('salon',who);
  }
  document.addEventListener('click',e=>{
   const b=e.target.closest('#salon-clues [data-clue],#salon-clues [data-page],#present [data-receive],#tableGuests [data-receive]');
@@ -173,10 +227,15 @@ const curator=(()=>{
    return;
   }
   if(b.dataset.page){
-   const pages=Math.ceil(entries().length/3);
-   shelfIndex=3*((Math.floor(shelfIndex/3)+Number(b.dataset.page)+pages)%pages);armed='';
-  }else armed=armed===b.dataset.clue?'':b.dataset.clue;
-  shelf();
+   const rail=b.parentElement.querySelector('.clue-rail');
+   const step=rail.children[2].offsetLeft-rail.firstElementChild.offsetLeft;
+   const last=rail.scrollWidth-rail.clientWidth,dir=Number(b.dataset.page);
+   const left=dir>0&&rail.scrollLeft>=last-1?0:dir<0&&rail.scrollLeft<=1?last:rail.scrollLeft+dir*step;
+   rail.scrollTo({left,behavior:motion.matches?'instant':'smooth'});
+   return;
+  }
+  armed=armed===b.dataset.clue?'':b.dataset.clue;
+  updateSelectionHint();
  },true);
  async function tourShow(){
   const route=entries().map(a=>get(a.id));
@@ -191,13 +250,15 @@ const curator=(()=>{
  }
  function give(id,key){focus=id;guest=key;render()}
  function talk(){
-  const a=chosen(focus),m=get(focus),th=getThread('salon');
+  const a=clue(focus),m=get(focus),th=getThread('salon');
+  if(!a||!m)return;
   if(th.busy){toast(t('请稍等，同行者还在回答。','Please wait for the reply.'));return}
   const name=t(m.titleZh||m.title,m.title);
   const last=th.lines.at(-1);
   if(last?.speaker!==guest||last.text!==respond(a,guest))deliver(focus,guest);
   th.to=guest;
-  th.draft ||= t('我想展出《'+name+'》。','I want to show “'+name+'”. ')+(a.label?t('我选的细节是','My detail is ')+l(a.label)+t('。','. '):'')+t('从你的角度，旁边适合放怎样的作品？为什么？','What would you hang beside it, and why?');
+  if(!th.draft||th.draft===th.clueDraft)th.draft=th.clueDraft=chosen(focus)?t('我想展出《'+name+'》。','I want to show “'+name+'”. ')+(a.label?t('我选的细节是','My detail is ')+l(a.label)+t('。','. '):'')+t('从你的角度，旁边适合放怎样的作品？为什么？','What would you hang beside it, and why?'):
+   t('再看《'+name+'》，你会带我留意哪一处？为什么？','What would you look at next in “'+name+'”, and why?');
   modal.close();go('salon');displayChat('salon');
   const input=$('#salon input');input.value=th.draft;input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();
  }
@@ -266,6 +327,7 @@ const curator=(()=>{
   const [key,id]=cmd.split(':');
   switch(key){
    case 'close':modal.close();return;
+   case 'browse':modal.close();go('collection');return;
    case 'jury':case 'wall':case 'clues':tab=cmd;guest='';break;
    case 'play':tab='play';if(id)reset(pieces.indexOf(id));break;
    case 'pattern':reset(+id);break;
@@ -312,9 +374,17 @@ const curator=(()=>{
   const {ghost,to,el,host}=drag;drag=null;
   ghost?.remove();to?.classList.remove('cv-target');
   if(!ghost||e.type!=='pointerup')return;
-  const prevent=ev=>{ev.stopImmediatePropagation();ev.preventDefault()};
-  host.addEventListener('click',prevent,{capture:true,once:true});
-  setTimeout(()=>host.removeEventListener('click',prevent,true),75);
+  // Pointer capture can send a click back to the source after the drop.
+  // Intercept it before the document listener can arm that work again.
+  const prevent=ev=>{
+   if(ev.detail&&(el.contains(ev.target)||to?.contains(ev.target))){
+    ev.stopImmediatePropagation();ev.preventDefault();
+   }
+  };
+  const clear=()=>window.removeEventListener('click',prevent,true);
+  window.addEventListener('click',prevent,{capture:true,once:true});
+  window.addEventListener('pointerdown',clear,{capture:true,once:true});
+  setTimeout(clear,400);
   if(!to)return;
   if(el.dataset.hang&&to.dataset.hang)swap(el.dataset.hang,to.dataset.hang);
   if(el.dataset.clue&&to.dataset.receive)(host===modal?give:deliver)(el.dataset.clue,to.dataset.receive);
@@ -331,7 +401,7 @@ const curator=(()=>{
   if(b)open(b.dataset.studio||'jury:'+b.dataset.jury);
  });
  window.addEventListener('artdeleted',({detail})=>{
-  photos.delete(detail.id);state.items=state.items.filter(a=>a.id!==detail.id);save();shelf();
+  library.remove(detail.id);state.items=state.items.filter(a=>a.id!==detail.id);save();shelf();
  });
- return {open,choose,chosen,sync,declined:id=>state.declined.includes(id)};
+ return {open,choose,chosen,sync,clue,get,archive:library.archive,viewed:library.remember,declined:id=>state.declined.includes(id)};
 })();

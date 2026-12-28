@@ -80,6 +80,14 @@
     const by=[r.credits.map(id=>l(PEOPLE[id].full)).join(' / '),r.date,textOf(r,'museum')].filter(Boolean);
     return `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer"><strong>${esc(textOf(r,'title'))}</strong><span>${esc(by.join(' · '))}</span>${symbols.external}</a>${readingRoom.record(r)}`;
   }
+  // Museum-only records have a guide but no viewer image. Count opening, not listing.
+  const records=new WeakMap();
+  function opened(el){
+    const r=records.get(el);
+    if(r)curator.archive(r,linkKey(r));
+  }
+  dialog.addEventListener('toggle',e=>{if(e.target.open)opened(e.target)},true);
+  dialog.addEventListener('click',e=>opened(e.target.closest('.find-links > a')));
   let session;
   function header() {
     const hint = t('搜索艺术家、作品或主题','Search by artist, title or subject');
@@ -177,6 +185,10 @@
     grid.hidden=onLinks;
     list.hidden=!onLinks;
     list.innerHTML=onLinks?refs.slice(0,s.limit).map(sourceRow).join(''):'';
+    if(onLinks)list.querySelectorAll('.record-study').forEach((el,i)=>{
+      records.set(el,refs[i]);
+      records.set(el.previousElementSibling,refs[i]);
+    });
     const totalCount=onLinks?refs.length:local.length;
     s.moreHere=totalCount>s.limit;
     const visible=local.slice(0,s.limit);

@@ -410,6 +410,7 @@ function enter(key){
  }
  clean();on=true;work=key;mode='detail';
  step=point[key]=within(point[key]||0,0,ART[key].spots.length-1);
+ curator.viewed(key);
  build();put(fit());
  const current=view;
  requestAnimationFrame(()=>{

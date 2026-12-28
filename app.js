@@ -371,6 +371,7 @@ async function status(){
 
 function detail(id,n){
  const study=$('#work-'+id);point[id]=n;
+ if(inside.active&&inside.id===id){curator.viewed(id);window.renderClueShelf()}
  const s=ART[id].spots[n];$('.question',study).textContent=l(s.question);
  $$('[data-detail]',study).forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.n===n)));
  displayChat(id);beginGuide(id);
@@ -507,7 +508,7 @@ function guide(){
   [t('听他们说话','Listen'),t('开启朗读后，每位同行者都有自己的声音、语速和语调。','With reading on, each companion has their own voice, pace and tone.')],
   [t('留下一句','Keep a line'),t('点书签保存一句话或整段对话，之后在「漫游手记」里阅读、复制或下载。','Use a bookmark to keep a line or a whole conversation, then read, copy or download it in My journal.')],
   [t('找到其他作品','Find other works'),t('「找作品」可以按关键词或颜色搜索馆藏；「上传」可以加入你自己的图片。','Find art searches the collection by keyword or colour. Upload adds an image of your own.')],
-  [t('做自己的展览','Curate your show'),t('从主题词墙选择细节，点作品右侧的「收藏」选择展出。在菜单里打开会客厅线索，把细节递给同行者，再到我的展览布展。','Choose a detail by theme and tap Save in the viewer to exhibit it. Open Salon clues in the menu to give the detail to a guest, then arrange My exhibition.')],
+  [t('做自己的展览','Curate your show'),t('看过详情或收藏的作品都可以在会客厅递给同行者。想把作品挂到自己的展墙上，点「收藏」再选「展出」。','Share viewed or saved works with guests in the salon. To put a work on your own wall, choose Save and then Exhibit.')],
   [t('拼合工坊','Puzzle studio'),t('按纹饰与轮廓拼合六块碎片，读解锁的手记。','Join six fragments along the patterns and contours to unlock a note.')],
   [t('围坐漫谈','Table talk'),t('「围桌漫谈」最多可以请三位同行者入座，适合就一个话题展开讨论。','Table talk seats up to three companions around one topic.')]
  ];
