@@ -6,7 +6,8 @@
   const local = ['localhost', '127.0.0.1', '[::1]'].includes(self.location.hostname);
   const url = local ? new URL('model/model_quantized.onnx', self.location.href).href
     : 'https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/' + revision + '/onnx/model_quantized.onnx';
-  const voices = new Set(["af_bella", "af_heart", "am_adam", "am_michael", "bf_emma", "bm_george", "zf_xiaobei", "zf_xiaoni", "zf_xiaoxiao", "zf_xiaoyi", "zm_yunjian", "zm_yunxi", "zm_yunxia", "zm_yunyang"]);
+  // The file ID is fixed in voice-cast.json. Only numbered Kokoro speaker IDs are valid.
+  const voiceID = /^z[mf]_[0-9]{3}$/;
   const vocab = {";": 1, ":": 2, ",": 3, ".": 4, "!": 5, "?": 6, "—": 9, "…": 10, "\"": 11, "(": 12, ")": 13, "“": 14, "”": 15, " ": 16, "̃": 17, "ʣ": 18, "ʥ": 19, "ʦ": 20, "ʨ": 21, "ᵝ": 22, "ꭧ": 23, "A": 24, "I": 25, "O": 31, "Q": 33, "S": 35, "T": 36, "W": 39, "Y": 41, "ᵊ": 42, "a": 43, "b": 44, "c": 45, "d": 46, "e": 47, "f": 48, "h": 50, "i": 51, "j": 52, "k": 53, "l": 54, "m": 55, "n": 56, "o": 57, "p": 58, "q": 59, "r": 60, "s": 61, "t": 62, "u": 63, "v": 64, "w": 65, "x": 66, "y": 67, "z": 68, "ɑ": 69, "ɐ": 70, "ɒ": 71, "æ": 72, "β": 75, "ɔ": 76, "ɕ": 77, "ç": 78, "ɖ": 80, "ð": 81, "ʤ": 82, "ə": 83, "ɚ": 85, "ɛ": 86, "ɜ": 87, "ɟ": 90, "ɡ": 92, "ɥ": 99, "ɨ": 101, "ɪ": 102, "ʝ": 103, "ɯ": 110, "ɰ": 111, "ŋ": 112, "ɳ": 113, "ɲ": 114, "ɴ": 115, "ø": 116, "ɸ": 118, "θ": 119, "œ": 120, "ɹ": 123, "ɾ": 125, "ɻ": 126, "ʁ": 128, "ɽ": 129, "ʂ": 130, "ʃ": 131, "ʈ": 132, "ʧ": 133, "ʊ": 135, "ʋ": 136, "ʌ": 138, "ɣ": 139, "ɤ": 140, "χ": 142, "ʎ": 143, "ʒ": 147, "ʔ": 148, "ˈ": 156, "ˌ": 157, "ː": 158, "ʰ": 162, "ʲ": 164, "↓": 169, "→": 171, "↗": 172, "↘": 173, "ᵻ": 177};
   const packs = new Map();
   let session, chain = Promise.resolve();
@@ -64,14 +65,7 @@
       .catch(e => { packs.delete(name); throw e; }));
     return packs.get(name);
   }
-  function styleAt(styles, count) {
-    const vector = new Float32Array(256), start = (count - 1) * 256;
-    for (const [pack, weight] of styles) {
-      for (let i=0; i<256; i++) vector[i] += pack[start + i] * weight;
-    }
-    return vector;
-  }
-  async function phonemes({phones, text, lang, british}) {
+  async function phonemes({phones, text, lang}) {
     if (typeof phones === 'string') return phones;
     if (typeof text !== 'string' || !text.trim() || text.length > 2000) throw Error('Invalid speech text');
     if (lang === 'zh') {
@@ -80,7 +74,7 @@
     }
     if (lang === 'en') {
       if (!self.phonemizeEN) importScripts('./enphones.js');
-      return self.phonemizeEN(text, !!british);
+      return self.phonemizeEN(text, false);
     }
     throw Error('Invalid speech language');
   }
@@ -106,23 +100,18 @@
     return parts;
   }
   async function generate(req) {
-    const mix = Object.entries(req.mix || {}), speed = req.speed ?? 1;
-    const total = mix.reduce((sum, [, v]) => sum + v, 0);
-    if (!total || !Number.isFinite(total) || mix.some(([name, w]) =>
-      !voices.has(name) || !Number.isFinite(w) || w < 0)) throw Error('Invalid actor voice');
+    const {voice,speed=1} = req;
+    if (typeof voice !== 'string' || !voiceID.test(voice)) throw Error('Invalid actor voice');
     if (!Number.isFinite(speed) || speed < 0.6 || speed > 1.6) throw Error('Invalid voice speed');
     const chunks = split(await phonemes(req));
-    const [engine, styles] = await Promise.all([
-      prepare(),
-      Promise.all(mix.map(async ([name, w]) => [await loadPack(name), w / total]))
-    ]);
+    const [engine, style] = await Promise.all([prepare(),loadPack(voice)]);
     const audio = [];
     let length = 0;
     for (const ps of chunks) {
       const ids = BigInt64Array.from([0,...Array.from(ps, c=>vocab[c]),0], BigInt);
       const out = await engine.run({
         input_ids:new ort.Tensor('int64', ids, [1, ids.length]),
-        style:new ort.Tensor('float32', styleAt(styles, ps.length), [1,256]),
+        style:new ort.Tensor('float32', style.slice((ps.length-1)*256,ps.length*256), [1,256]),
         speed:new ort.Tensor('float32', Float32Array.of(speed), [1])
       });
       const wave = out[engine.outputNames[0]].data;

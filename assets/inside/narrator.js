@@ -2,7 +2,8 @@
 // system voice fallback: installed voices vary across browsers and devices.
 (() => {
   'use strict';
-  const release = 'portrait1';
+  // Invalidate all previous recordings together, including repeat visits on mobile.
+  const release = 'cast28-v1';
   const root = typeof document.currentScript?.src === 'string'
     ? new URL('./', document.currentScript.src)
     : new URL('assets/inside/', location.href);
@@ -19,7 +20,7 @@
   }
   const ready = Promise.all([
     load('voice-cast.json').then(data => {cast = data}),
-    load('../voices/manifest.json').then(data => {manifest = data})
+    load('../voices/manifest.json').then(data => {manifest = data}).catch(() => {manifest = {}})
   ]).catch(() => {});
 
   function key(lang, speaker, text) {
@@ -33,7 +34,8 @@
 
   function profile(speaker, lang) {
     if (!cast || !Object.hasOwn(cast,speaker)) return null;
-    return cast[speaker][lang === 0 ? 'zh' : 'en'];
+    const {voice,speed} = cast[speaker];
+    return {voice,speed:speed[lang === 0 ? 'zh' : 'en']};
   }
 
   function audio() {
@@ -72,22 +74,20 @@
     job.timer = setTimeout(()=>finish(job,true),ms);
   }
 
-  function play(job,buffer,rate) {
+  function play(job,buffer) {
     return new Promise((resolve,reject)=>{
       if (current !== job) return resolve();
       const ctx = audio();
       if (ctx.state !== 'running') return reject(Error('Audio unavailable'));
       const src = job.src = ctx.createBufferSource();
       src.buffer = buffer;
-      // Apply the identical per-character resonance/tempo shift on both paths.
-      src.playbackRate.value = rate;
       src.connect(ctx.destination);
       src.onended = () => {
         src.disconnect();
         if (current === job) job.src = null;
         resolve();
       };
-      limit(job,buffer.duration * 1000/rate + 10000);
+      limit(job,buffer.duration * 1000 + 10000);
       job.status?.('');
       if (!job.playing) {job.playing = true; notify(true)}
       src.start();
@@ -121,7 +121,7 @@
     return w;
   }
   async function synthesize(job,text,voice) {
-    const cacheKey = [job.lang,job.speaker,text].join('|');
+    const cacheKey = [job.lang,job.speaker,voice.voice,voice.speed,text].join('|');
     if (recent.has(cacheKey)) return recent.get(cacheKey);
     // Do not queue stale slides behind a slow worker.
     if (busy) await busy.promise;
@@ -131,8 +131,7 @@
     let resolve;
     const promise = new Promise(done=>{resolve=done});
     busy = {id,promise,resolve,timeout:setTimeout(resetEngine,95000)};
-    w.postMessage({id,text,lang:job.lang,mix:voice.mix,speed:voice.speed,
-      british:Object.keys(voice.mix)[0].startsWith('b')});
+    w.postMessage({id,text,lang:job.lang,voice:voice.voice,speed:voice.speed});
     const samples = await promise;
     if (!samples || current !== job) return null;
     if (recent.size >= 12) recent.delete(recent.keys().next().value);
@@ -172,7 +171,7 @@
       const buffer = audio().createBuffer(1,samples.length,24000);
       buffer.copyToChannel(samples,0);
       if (i+1 < segments.length) waiting = synthesize(job,segments[i+1],voice).catch(()=>null);
-      await play(job,buffer,voice.rate);
+      await play(job,buffer);
     }
   }
   async function read(job) {
@@ -184,13 +183,15 @@
     if (!voice || !manifest || !job.text.trim()) throw Error('Missing cast or line');
     const name = manifest[key(job.lang, job.speaker, job.text)];
     if (name) {
-      const res = await fetch(file('../voices/'+name),{signal:job.controller.signal});
-      if (!res.ok) throw Error('Recording unavailable');
-      const clip = await ctx.decodeAudioData(await res.arrayBuffer());
-      if (current === job) await play(job,clip,voice.rate);
-    } else {
-      await live(job,voice);
+      let clip;
+      try {
+        const res = await fetch(file('../voices/'+name),{signal:job.controller.signal});
+        if (res.ok) clip = await ctx.decodeAudioData(await res.arrayBuffer());
+      } catch { /* A broken recording can be read with the same actor locally. */ }
+      if (current !== job) return;
+      if (clip) return play(job,clip);
     }
+    await live(job,voice);
   }
   function speak(text,language,done,speaker,status) {
     cancel();
