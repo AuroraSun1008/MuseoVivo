@@ -144,6 +144,12 @@ const curator=(()=>{
  function respond(a,who){
   const m=get(a.id),spot=a.n===3?null:ART[a.id]?.spots[a.n||0];
   const name=t(m.titleZh||m.title,m.title);
+  // Rebuild a saved clue from the current route. Old saves can contain a photograph's sampled color.
+  if(readingRoom.objectKind(m)){
+   const spots=readingRoom.prepare(m),n=a.n||0;
+   const spot=n===3?readingRoom.tap({...m,spots},null,a.x,a.cy):spots[n];
+   if(spot)return t('《'+name+'》','“'+name+'” ')+objectVoices.line(a.id,spot,n,who);
+  }
   const detail=a.label?l(a.label):'';
   const intro=t('《'+name+'》','“'+name+'” ')+(detail?t('里的'+detail,' · '+detail):'');
   const reference=spot?.voices?.[who];

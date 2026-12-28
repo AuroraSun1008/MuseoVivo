@@ -62,7 +62,11 @@ function room(id){
        ${btn('more',t('下一句','Next comment'),g('next'))}
       </div>
       <p aria-live="polite" class="spoken"></p>
-      <small class="voice-status" role="status" hidden></small>
+      <div class="voice-status" hidden>
+       <span class="voice-stage" role="status"></span>
+       <span class="voice-percent" aria-hidden="true"></span>
+       <div class="voice-track" role="progressbar" aria-valuemin="0" aria-valuemax="100"></div>
+      </div>
       <div class="reply-meta"><button data-view="explain" class="explain">${staticGallery?t('查看解读','Read notes'):t('讲简单点','Simpler')}</button><button class="explain deeper" data-view="deeper" hidden>${t("深入看","Go deeper")}</button>${sentenceButton()}<span class="reply-engine"></span><button class="explain critique" data-view="critique" hidden>${t("AI 带看","AI guide")}</button></div>
       <div class="tail"></div>
      </div>
@@ -113,6 +117,12 @@ function focusOn(n){
  const s=ART[work].spots[n],u=s.x/100,v=s.y/100;
  // A tighter crop near the lower edge keeps the chosen detail above
  // the speakers while the real painting still fills the screen.
+ if(ART[work].objectKind){
+   // Keep the profile and some of its support visible, even on a narrow phone.
+   const p=Math.min(maxScale(),Math.max(1.48,Math.min(2.25,fillScale()*1.16)));
+   return {p,x:within((.5-u)*artW*p,-artW*p*.43,artW*p*.43),
+    y:(.5-v)*artH*p-H*.19};
+ }
  const edge=Math.max(.595/Math.max(.01,1-v),.16/Math.max(.01,v));
  const p=Math.min(maxScale(),Math.max(fillScale()*(n===0?1.20:1.45),Math.min(3.4,edge)*H/artH));
  const targetY=H*(W<=680 ? .315 : .355);
@@ -222,12 +232,34 @@ function hint(msg){
  const tip=$v('.view-nudge');tip.textContent=msg;tip.classList.add('visible');
  tipTimer=setTimeout(()=>tip.classList.remove('visible'),3300);
 }
-function voiceStatus(state){
+function voiceStatus(state, progress){
  const note=$v('.voice-status');
  if(!note)return;
- note.hidden=!state;
- note.textContent=state==='model'?t('正在准备配音，首次加载约 107 MB','Preparing narration · first download ~107 MB'):
-  state==='synth'?t('正在为这句配音…','Preparing this line…'):'';
+ const stage=note.querySelector('.voice-stage'),track=note.querySelector('.voice-track');
+ const percent=state==='download' && progress?.total>0
+  ? Math.min(100,Math.floor(progress.loaded/progress.total*100)) : null;
+ const label=!state?'':state==='download'?t('正在下载配音模型','Downloading voice model'):
+  state==='init'?t('正在载入配音模型','Loading voice model'):
+  state==='synth'?t('正在生成语音','Generating speech'):
+  state==='clip'?t('正在加载录音','Loading recording'):t('正在准备配音','Preparing narration');
+ // Announce phase changes only. The progress bar exposes the exact percentage.
+ if(stage.textContent!==label){
+  stage.textContent=label;
+  track.setAttribute('aria-label',label);
+ }
+ note.querySelector('.voice-percent').textContent=percent===null?'':percent+'%';
+ if(percent===null){
+  track.removeAttribute('aria-valuenow');
+  track.style.removeProperty('--download');
+ }else{
+  track.setAttribute('aria-valuenow',percent);
+  track.style.setProperty('--download',percent+'%');
+ }
+ const hide=!state;
+ if(note.hidden!==hide){
+  note.hidden=hide;
+  positionTail();
+ }
 }
 function scheduleRead(){
  view?.querySelectorAll('.considering').forEach(el=>el.classList.remove('considering'));
@@ -337,8 +369,8 @@ function inspect(x,y){
  const b=img.getBoundingClientRect();
  if(x<b.left||x>b.right||y<b.top||y>b.bottom)return;
  let spot;
- try{spot=window.spotAt(img,100*(x-b.left)/b.width,100*(y-b.top)/b.height)}
- catch{hint(t('这里暂时无法取色','Unable to sample this spot'));return}
+ try{spot=readingRoom.tap(a,img,100*(x-b.left)/b.width,100*(y-b.top)/b.height)}
+ catch{hint(t('暂时无法查看这里','Cannot inspect this spot'));return}
  // Preserve the three tour positions. The fourth tab follows the last tap.
  a.spots[3]=spot;
  $v('.marks').innerHTML=pins(work,a.spots);
@@ -418,7 +450,7 @@ function peek(){
  clearTimeout(timer);readAloud.cancel();
  drawer.addEventListener('close',scheduleRead,{once:true});
  const art=ART[work],s=art.spots[point[work]];
- const info=museumNotes[work],maker=art.creator||work;
+ const record=readingRoom.source(art),info=record?null:museumNotes[work],maker=art.creator||work;
 
  const label=work==='dada_fountain'?t('费城艺术博物馆','Philadelphia Museum of Art'):text(art.museum);
  const links={leonardo:'https://www.louvre.fr/en/explore/the-palace/from-the-mona-lisa-to-the-wedding-feast-at-cana',monet:'https://publications.artic.edu/renoir/reader/monet/section/135621'};
@@ -430,15 +462,17 @@ function peek(){
  }).join('');
  panel(t('作品导赏','Art guide'),`<section class="museum-guide">
  <h3>${text(art.title)}</h3>${window.workshelf.badges(work)}<div class="cv-links"><button data-jury="${esc(work)}">${t('收藏并选展','Save for my show')} ↗</button></div><small>${desc(art)}${art.medium?' · '+esc(art.medium):''}</small>
+ ${record?`<h4>${t('机构与设计方资料 · 摘要','Museum and design records · Summary')}</h4><p>${text(record.fact)}</p>
+ <a class="work-link" href="${esc(record.url)}" target="_blank" rel="noreferrer">${esc(record.source)} ↗</a>`:''}
  ${info?`<h4>${work==='pm_carlton'?t('设计档案摘要','Design archive summary'):t('馆方资料摘要','Museum notes · paraphrased')}</h4><p>${esc(info[lang])}</p>`:''}
- ${/^https:\/\//.test(art.link||'')?`<a class="work-link" href="${esc(art.link)}" target="_blank" rel="noreferrer">${info?label:t('作品来源','Source')+' · '+label} ↗</a>`:''}
+ ${art.link!==record?.url&&/^https:\/\//.test(art.link||'')?`<a class="work-link" href="${esc(art.link)}" target="_blank" rel="noreferrer">${info?label:t('作品来源','Source')+' · '+label} ↗</a>`:''}
  ${links[work]?`<a class="work-link" href="${links[work]}" target="_blank" rel="noreferrer">${t('馆方专文','Museum essay')} ↗</a>`:''}
  ${readingRoom.background(maker)}
- ${info?'':readingRoom.intro(art)}
+ ${info||record?'':readingRoom.intro(art)}
  <h4>${t('画外 · 妙在哪里','Museo Vivo · What makes it work')}</h4>
- <p>${esc(readingRoom.insight(work,art,step))}</p>
+ <p>${record?text(record.value):esc(readingRoom.insight(work,art,step))}</p>
  <h4>${t('画外 · 点选鉴赏点','Museo Vivo · Explore details')}</h4>
- ${!info&&art.description?.[lang]?`<p>${text(art.description)}</p>`:''}
+ ${!record&&!info&&art.description?.[lang]?`<p>${text(art.description)}</p>`:''}
  <small>${t('点选后放大细节，听同行者讨论。','Choose a detail to zoom in and hear your companions.')}</small>
  ${stops}
  <button class="text-btn" data-expand="${esc(work)}">${t('查看原图','View original')}${icon('zoom')}</button>

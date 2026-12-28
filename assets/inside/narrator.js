@@ -108,10 +108,15 @@
   }
   function worker() {
     if (engine) return engine;
-    const w = engine = new Worker(file('webvoice/voice-worker.js'));
+    const w = engine = new Worker(new URL('webvoice/voice-worker.js?v=voice-progress1',root).href);
     w.onerror = () => { if (w === engine) resetEngine(); };
     w.onmessage = ({data}) => {
       if (w !== engine || !busy || data.id !== busy.id) return;
+      if (data.progress) {
+        // Never show the next segment's preparation while the current one is audible.
+        if (busy.job === current && !current.src) current.status?.(data.progress.stage, data.progress);
+        return;
+      }
       const {resolve,timeout} = busy;
       busy = null;
       clearTimeout(timeout);
@@ -130,8 +135,8 @@
     const id = ++nextId;
     let resolve;
     const promise = new Promise(done=>{resolve=done});
-    busy = {id,promise,resolve,timeout:setTimeout(resetEngine,95000)};
-    w.postMessage({id,text,lang:job.lang,voice:voice.voice,speed:voice.speed});
+    busy = {id,job,promise,resolve,timeout:setTimeout(resetEngine,95000)};
+    w.postMessage({id,text,lang:job.lang,voice:voice.voice,speed:voice.speed,trackProgress:true});
     const samples = await promise;
     if (!samples || current !== job) return null;
     if (recent.size >= 12) recent.delete(recent.keys().next().value);
@@ -184,10 +189,14 @@
     const name = manifest[key(job.lang, job.speaker, job.text)];
     if (name) {
       let clip;
+      const pending = setTimeout(()=>{
+        if (current === job) job.status?.('clip');
+      }, 350);
       try {
         const res = await fetch(file('../voices/'+name),{signal:job.controller.signal});
         if (res.ok) clip = await ctx.decodeAudioData(await res.arrayBuffer());
       } catch { /* A broken recording can be read with the same actor locally. */ }
+      finally { clearTimeout(pending); }
       if (current !== job) return;
       if (clip) return play(job,clip);
     }

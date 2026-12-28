@@ -40,7 +40,7 @@
     if (!urls.has(id)) urls.set(id,URL.createObjectURL(item.blob || new Blob([item.bytes], {type:item.mime})));
     const url = urls.get(id);
     return {
-      id,title,artist,date:'',museum:t('我的收藏','My collection'),source:'personal',
+      id,title,artist,objectKind:['volume','design','vessel',''].includes(item.objectKind)?item.objectKind:undefined,date:'',museum:t('我的收藏','My collection'),source:'personal',
       url:'',image:url,thumb:url,medium:'',description:'',width,height,ratio:width/height
     };
   }
@@ -170,7 +170,8 @@
     const item = {
       id:newId(),created:Date.now(),blob:next.blob,width:next.width,height:next.height,
       title:get('[name=title]').value.trim() || next.fileTitle || t('无题','Untitled'),
-      artist:get('[name=artist]').value.trim()
+      artist:get('[name=artist]').value.trim(),
+      objectKind:get('[name=objectKind]').value
     };
     saving = true;
     message('');
@@ -224,6 +225,15 @@
           <div class="import-fields">
             <label>${t('作品名','Title')}<input type="text" name="title" maxlength="150" placeholder="${t('默认使用文件名','Use the file name')}"></label>
             <label>${t('艺术家','Artist')}<input type="text" name="artist" maxlength="110" placeholder="${t('选填','Optional')}"></label>
+            <label class="import-kind">${t('导赏类型','Viewing guide')}
+              <select name="objectKind">
+                <option value="auto">${t('自动选择','Automatic')}</option>
+                <option value="">${t('平面作品 · 构图与空间','Flat work · composition')}</option>
+                <option value="vessel">${t('器物 · 器形与纹样','Vessel · form and pattern')}</option>
+                <option value="volume">${t('雕塑 · 姿态与重心','Sculpture · pose and balance')}</option>
+                <option value="design">${t('设计 · 结构与用途','Design · structure and use')}</option>
+              </select>
+            </label>
           </div>
           <p role="alert" hidden></p>
         </div>

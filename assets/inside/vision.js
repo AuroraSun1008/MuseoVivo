@@ -31,35 +31,75 @@ const vision=(()=>{
    ctx.imageSmoothingQuality='high';ctx.drawImage(img,x,y,w,h,0,0,canvas.width,canvas.height);
    return canvas.toDataURL('image/jpeg',.9);
  }
- async function images(id,spot){
+ async function images(id,spot,objectKind){
    const img=document.querySelector('#work-'+id+' [data-flat-art]');
    if(!img)throw Error('missing');
    if(!img.complete||!img.naturalWidth)await img.decode();
    const W=img.naturalWidth,H=img.naturalHeight;
    const x=Math.max(0,Math.min(100,spot.x)),y=Math.max(0,Math.min(100,spot.y));
-   const size=Math.min(W,H,Math.max(72,Math.round(.16*Math.min(W,H))));
+   // Include enough of a rim, joint or supporting edge to see its curvature.
+   const size=Math.min(W,H,Math.max(72,Math.round((objectKind ? .30 : .16)*Math.min(W,H))));
    const X=W*x/100,Y=H*y/100;
    const left=Math.max(0,Math.min(W-size,X-size/2)),top=Math.max(0,Math.min(H-size,Y-size/2));
    return {coords:{x,y,cropX:100*(X-left)/size,cropY:100*(Y-top)/size},
      whole:jpeg(img,0,0,W,H,780),crop:jpeg(img,left,top,size,size,622)};
  }
  function notice(reason){
+   if(reason==='object')return t('已切换到本件作品的立体导赏。','Showing the guide to the physical work.');
+   if(reason==='repeated')return t('这段与前一处重复了，改用本处导赏。','That reply repeated an earlier stop. Showing this detail’s written guide.');
    const label={quota:['暂达提问或预算上限','Question or budget limit reached'],credentials:['API 授权不可用','OpenAI authorization failed'],
     busy:['OpenAI 暂时繁忙','OpenAI is busy'],network:['OpenAI 连接中断','OpenAI connection interrupted'],
     rejected:['OpenAI 未接受这次请求','OpenAI declined this request']}[reason]||['OpenAI 暂不可用','OpenAI unavailable'];
    return l(label)+t('。本轮改用本机解读。','. Using the local guide for this turn.');
  }
+ // Never copy questions, replies or uploads from another thread. Only recall
+ // generated opening remarks for this work, group and language.
+ function priorStops(id,language,speakers){
+   return ART[id].spots.slice(0,3).flatMap((spot,n)=>{
+     if(n===point[id])return [];
+     const lines=threads.get(keyOf(id,n))?.guides?.[language]||[];
+     return speakers.flatMap(speaker=>{
+       const text=lines.find(line=>line.speaker===speaker)?.text;
+       return text?[{speaker,text}]:[];
+     });
+   });
+ }
+ const normalize=text=>text.toLowerCase().replace(/[\s\p{P}]/gu,'');
  async function lines(id,speakers,language,question='',history=[]){
    if(!permitted(id))throw Error('private');
    const drawing=id!=='salon',a=ART[id],spot=drawing?a.spots[point[id]]:null;
    const body={speakers,lang:language?'en':'zh',kind:!drawing?'salon':personal(id)?'personal':'art',work:id,
      permission:personal(id)&&grants.has(id),intro:!question,exchange:!question&&drawing&&speakers.length>1,question,history:history.slice(-14).map(({speaker,text})=>({speaker,text}))};
+   const prior=drawing&&!question?priorStops(id,language,speakers):[];
    if(drawing){
      body.free_point=point[id]===3;
-     if(body.free_point&&spot.sampleHex)body.sample_srgb=spot.sampleHex;
+     const objectKind=readingRoom.objectKind(a);
+     body.route={stop:point[id],objectKind,
+       focus:body.free_point?'':(spot.question?.[language]||'').slice(0,160),
+       earlier:prior.map(({speaker,text})=>({speaker,text:text.slice(0,language?100:48)}))};
+     if(!objectKind&&body.free_point&&spot.sampleHex)body.sample_srgb=spot.sampleHex;
      body.label={title:a.title[language],artist:a.full[language],museum:a.museum[language],date:a.date[language],
         medium:a.medium||'',note:museumNotes[id]?.[language]||a.description?.[language]||'',detail:spot.label[language]};
-     Object.assign(body,await images(id,spot));
+     if(objectKind){
+       // Keep institutional evidence distinct from our reading and from the
+       // user's choice of a point. The photograph may show a different edition.
+       const record=readingRoom.source(a);
+       if(body.free_point){
+         delete body.label.note;
+         delete body.label.detail;
+       }else{
+         if(record){
+           body.label.note=record.fact[language];
+           body.label.source=record.source;
+           body.label.interpretation=record.value[language];
+         }
+         body.label.observation=spot.observation[language];
+       }
+       if(!question)body.question=language?
+         'Use the object record as context. Relate the selected feature to the whole physical work, its use, structure or space. Each guest should explain why it matters. Omit photographic color and background.':
+         '依据这件作品的资料，从所选部位回到整个立体作品。结合各自的创作方法，解释结构、用途或空间关系为什么值得看。区分事实与解读，略过照片颜色和展墙。';
+     }
+     Object.assign(body,await images(id,spot,objectKind));
    }
    if(publicGuide){
      try{body.visitor=localStorage.museoVisitor ||= crypto.randomUUID()}catch{body.visitor='private'}
@@ -68,8 +108,14 @@ const vision=(()=>{
      signal:AbortSignal.timeout(35000),body:JSON.stringify(body)});
    const data=await response.json();
    if(!response.ok||data.provider!=='openai'||!Array.isArray(data.lines))throw Error(data.problem||'network');
+   if(body.route?.objectKind&&body.intro&&[data.caption,...data.lines.map(row=>row.text)].some(value=>
+     /画面|色块|画布|笔触|色面|浅蓝|灰调|配色|色彩对比|\b(?:brushstrokes?|palette|canvas|color fields?|pale blue|tonal contrast)\b/i.test(value||'')))throw Error('object');
    const order=body.exchange&&data.lines.length===speakers.length+1?[...speakers,speakers[0]]:speakers;
    if(data.lines.length!==order.length||data.lines.some((r,i)=>r.speaker!==order[i]||typeof r.text!=='string'||!r.text))throw Error('incomplete');
+   // Do not pay for another attempt or let a repeated opening displace the
+   // written stop. The caller falls back to the point-specific dialogue.
+   if(data.lines.slice(0,speakers.length).some(line=>prior.some(previous=>
+      previous.speaker===line.speaker&&normalize(previous.text)===normalize(line.text))))throw Error('repeated');
    return data.lines.map(line=>({...line,provider:'openai',caption:data.caption||''}));
  }
  function disclosure(id){

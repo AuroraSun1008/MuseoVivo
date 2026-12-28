@@ -287,7 +287,7 @@ function render(){
  window.workshelf?.render();
  salon();refreshChats();recap();measure();inside.reconnect();
 }
-function keyOf(id){const spot=point[id]===3?ART[id]?.spots[3]:null;return [id,point[id]??0,...(spot?[spot.x,spot.y]:[]),...party(id)].join('/')}
+function keyOf(id,n=point[id]??0){const spot=n===3?ART[id]?.spots[3]:null;return [id,n,...(spot?[spot.x,spot.y]:[]),...party(id)].join('/')}
 function getThread(id){
  const k=keyOf(id);
  if(!threads.has(k)) threads.set(k,{lines:[],busy:false,draft:'',error:''});
@@ -303,6 +303,7 @@ function initialLines(id){
  if(th.opening&&th.lines.length)return th.opening;
  if(th.guides?.[lang])return th.guides[lang];
  const s=ART[id].spots[point[id]];
+ if(ART[id].objectKind)return objectVoices.exchange(id,s,point[id],party(id));
  const turns=party(id).map((speaker,i)=>{
   const study=window.galleryStudies[speaker];
   const original=s.voices[speaker];
@@ -398,9 +399,9 @@ function contextFor(id,language){
  const a=ART[id];
  if(!a?.custom&&point[id]!==3)return {work:id==='salon'?null:id};
  const g=a.spots[point[id]];
- return {work:null,study:{id,title:a.title[language],author:a.full[language],date:a.date[language],
+ return {work:null,study:{id,objectKind:readingRoom.objectKind(a),title:a.title[language],author:a.full[language],date:a.date[language],
    medium:a.medium||'',source:a.museum[language],observation:g.observation?.[language]||g.label[language],
-   note:a.description?.[language]||''}};
+   note:readingRoom.source(a)?.fact[language]||a.description?.[language]||''}};
 }
 async function submit(id){
  const th=getThread(id),prompt=th.draft.trim();

@@ -25,7 +25,7 @@ const subjects=[
  ['japan',['日本版画','Japanese prints'],['一瞬的浪，一刀一线地刻下来。','How do you carve a wave?'],['江户的天气','Weather over Edo'],['hokusai','cma_111654','aic_87008','cma_103244','cma_111688','cma_111675'],'50% 48%'],
  ['sculpture',['雕塑','Sculpture'],['静止的身体，下一刻会怎样动？','What happens just before a gesture?'],['身体的重量','The weight of a body'],['cma_149563','cma_172659','cma_108312','cma_147010','cma_111811','met_544442'],'52% 27%'],
  ['figures',['中国造像与陶俑','Chinese figures'],['四蹄落地之前，先看马颈的弧线。','Where does a gallop begin?'],['俑与像','Figures in clay and wood'],['cma_132819','cma_152022','cma_112857','cma_94676','cma_161427','cma_142279'],'50% 38%'],
- ['ceramics',['中国陶瓷','Chinese ceramics'],['沿着器身看，釉色在哪里变深？','Where does the glaze pool?'],['窑火与釉色','Out of the kiln'],['cma_137198','cma_123616','cma_145937','cma_125978','cma_137127','cma_118084'],'52% 39%'],
+ ['ceramics',['中国陶瓷','Chinese ceramics'],['两只狮首怎样改变了罐身的轮廓？','How do the lion heads change the outline?'],['器形与纹样','Form and ornament'],['cma_137198','cma_123616','cma_145937','cma_125978','cma_137127','cma_118084'],'52% 39%'],
  ['treasures',['中国器物','Chinese objects'],['手指会先碰到哪一处纹路？','What would your fingers find first?'],['铜、玉与漆','Bronze, jade and lacquer'],['cma_138689','cma_140006','cma_152837','cma_149130','cma_121889','cma_149146'],'48% 39%'],
  ['modernism',['现代主义','Modernism'],['一条线能改变多少重量？','How much can a line weigh?'],['画面如何取得平衡','A question of balance'],[],'50% 50%'],
  ['dada',['达达与现成品','Dada & readymades'],['谁说它能进展厅？','Who gets to call it art?'],['把日常用品搬进展厅','An object out of place'],[],'50% 50%'],
@@ -470,9 +470,10 @@ function attach(m,img){
  const id=m.id;
  if(ART[id])return;
  const source=m.source==='personal'?'My collection':m.museum;
- const stops=museumNotes[id]?.slice(2);
+ const objectKind=readingRoom.objectKind(m);
+ const stops=!objectKind&&museumNotes[id]?.slice(2);
  const spots=stops?stops.map(([x,y,zh,en,q,r])=>({...spotAt(img,x,y),label:[zh,en],question:[q,r]})):readingRoom.prepare(m,img);
- ART[id]={custom:true,section:m.section,creator:readingRoom.maker(m),image:m.image,link:/^https:\/\//.test(m.url)?m.url:'',
+ ART[id]={id,objectKind,custom:true,section:m.section,creator:readingRoom.maker(m),image:m.image,link:/^https:\/\//.test(m.url)?m.url:'',
   title:[m.titleZh||m.title,m.title],full:[m.artistZh||m.artist||'作者未填',m.artist||'Artist unknown'],
   medium:m.medium||'',date:[m.dateZh||(m.date?zhDate(m.date):''),m.date||''],museum:[m.museumZh||labels[m.source]||source,source],
   description:[m.descriptionZh||m.description||'',m.description||''],ratio:img.naturalWidth/img.naturalHeight,focus:'50% 50%',spots};
@@ -499,8 +500,9 @@ async function inspect(m,route=tour,sample=null,guide=false){
    if(token!==request||(modal&&!modal.open)||(wasInside&&!inside.active))return;
    attach(m,img);
    if(sample){
-    ART[m.id].spots[3]={...window.spotAt(img,sample.x,sample.y),sampleHex:sample.hex};
-    if(sample.word)ART[m.id].spots[3].label=sample.word;
+    ART[m.id].spots[3]=readingRoom.tap(ART[m.id],img,sample.x,sample.y);
+    if(!ART[m.id].objectKind)ART[m.id].spots[3].sampleHex=sample.hex;
+    if(sample.word&&!ART[m.id].objectKind)ART[m.id].spots[3].label=sample.word;
     point[m.id]=3;
    }
   }

@@ -269,3 +269,20 @@ html.in-gallery #header .brand{visibility:hidden}
 #finder .record-study a{display:inline-flex;font-size:14px;padding:0}
 .museum-stop .stop-preview{display:block;overflow:hidden;width:56px;height:60px}
 .museum-stop .stop-preview img{transform:scale(2.65)}
+
+/* Keep the narration meter inside the speech balloon. */
+.voice-status:not([hidden]){
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  gap:6px 8px;margin:9px 0 3px;color:#744122;font:550 12px/1.35 var(--ui);
+}
+.voice-percent{font-variant-numeric:tabular-nums;font-weight:650}
+.voice-track{grid-column:1/-1;position:relative;height:4px;border-radius:4px;overflow:hidden;background:#e7d9c1}
+.voice-track::before,.voice-track:not([aria-valuenow])::after{
+  content:"";position:absolute;inset:0 auto 0 0;border-radius:inherit;
+  background:linear-gradient(90deg,#98451e,#c17c37);
+}
+.voice-track::before{width:0}
+.voice-track[aria-valuenow]::before{width:var(--download);transition:width .13s linear}
+.voice-track:not([aria-valuenow])::after{width:36%;animation:voice-wait 1.35s ease-in-out infinite}
+@keyframes voice-wait{from{transform:translateX(-100%)}to{transform:translateX(280%)}}
+@media(max-height:580px){.voice-status:not([hidden]){margin:4px 0 0;row-gap:3px}}
