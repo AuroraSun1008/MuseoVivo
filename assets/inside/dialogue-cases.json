@@ -1,0 +1,478 @@
+{
+  "vermeer": [
+    [
+      {
+        "fact": [
+          "显微观察显示，维米尔在颈部阴影上薄薄扫出耳饰的形状，靠上方的水滴状亮点则用了较厚的铅白。",
+          "Microscopy shows a thin veil of paint over the shadow of the neck and thicker lead white in the droplet-shaped glint near the top."
+        ],
+        "question": [
+          "厚薄不同的两笔，哪一笔让你觉得珠子有体积？顺着外沿找一圈，有多少轮廓是眼睛自己接上的？",
+          "Which stroke gives the jewel volume? Trace the perimeter. How much of the edge do your eyes complete?"
+        ],
+        "source": "https://www.mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/up-close-and-personal-with-the-girl-with-a-pearl-earring-vermeer",
+        "angles": {
+          "vangogh": 1,
+          "kusama": 1
+        },
+        "maker": 0
+      },
+      {
+        "fact": [
+          "耳部大半藏在暗处和头巾下，画中看不到把耳饰连到耳朵上的挂钩。",
+          "Much of the ear is hidden by the dark and the turban. No hook attaching the earring to the ear is visible."
+        ],
+        "question": [
+          "找一找耳饰是挂在哪儿的。没有画挂钩，为什么我们仍会感觉它有分量、会往下坠？",
+          "Trace how the jewel hangs. Without a painted hook, what still suggests the weight pulling down?"
+        ],
+        "source": "https://www.nature.com/articles/s40494-019-0344-0",
+        "angles": {
+          "vangogh": 0,
+          "kusama": 0
+        },
+        "maker": 1
+      },
+      {
+        "fact": [
+          "馆方把耳饰下缘那一抹柔和的浅色解释成白衣领的反光，左上方另有一处鲜明的高光。",
+          "The Mauritshuis reads the soft pale mark below as a reflection of the white collar. A sharper glint sits at the upper left."
+        ],
+        "question": [
+          "下缘的柔光究竟像珠子固有的颜色，还是借来的光？从珠子移到白领再回来，哪处形状帮你判断？",
+          "Does the soft lower gleam belong to the bead or to its surroundings? Look down at the collar and back. Which shape helps you decide?"
+        ],
+        "source": "https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring",
+        "angles": {
+          "vangogh": 3,
+          "kusama": 2
+        },
+        "maker": 1
+      },
+      {
+        "fact": [
+          "馆方研究者指出耳饰大得不同寻常，提出仿珠或画家放大尺寸的可能，未确定实物材质。",
+          "Museum researchers note the unusual size of the jewel and consider both imitation and artistic enlargement. Its actual material remains uncertain."
+        ],
+        "question": [
+          "耳饰这么大，为什么不一定抢走脸的风头？比较它与嘴唇的宽度，再退远一点看。",
+          "Compare the width of the jewel with the lips, then step back. Does the unusually large earring compete with the face, or draw you to it?"
+        ],
+        "source": "https://www.mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/up-close-and-personal-with-the-girl-with-a-pearl-earring-vermeer",
+        "angles": {
+          "vangogh": 2,
+          "kusama": 3
+        },
+        "maker": 0
+      }
+    ],
+    [
+      {
+        "fact": [
+          "鼻梁没有勾出轮廓线，鼻尖一侧的颜色渐渐融进脸颊。",
+          "The bridge of the nose has no drawn outline, and the tip blends into the cheek."
+        ],
+        "question": [
+          "从鼻翼往鼻梁看，哪里还能分清鼻子和脸颊？你凭什么判断鼻子向前突出了多少？",
+          "Look from the nostril up to the bridge. Where can you separate the nose from the cheek? What tells you how far it projects?"
+        ],
+        "source": "https://www.nature.com/articles/s40494-019-0344-0"
+      },
+      {
+        "fact": [
+          "1994 年清理旧清漆和后补的颜料时，修复人员在嘴角重新发现了两小笔粉色亮光。",
+          "In 1994, removing old varnish and overpaint revealed two small touches of pink at the corner of the mouth."
+        ],
+        "question": [
+          "把嘴角和下唇中间的亮处放在一起看。哪一处更能让你感觉到嘴唇的质地？",
+          "Compare the corner of the mouth with the light at the centre of the lower lip. Which tells you more about the texture of the lips?"
+        ],
+        "source": "https://www.mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/vermeer-illuminated"
+      },
+      {
+        "fact": [
+          "馆方将此作归为人物习作（tronie），这类画着重表现人物类型，画中人的身份并未得到确认。",
+          "The Mauritshuis classifies this as a tronie, a study of a character type. The sitter’s identity is not established."
+        ],
+        "question": [
+          "先不看头巾和耳饰，单看这张脸。你会凭哪一处认出这个人？哪些特征换到别人脸上也成立？",
+          "Set the headscarf and jewel aside. Which feature of the face might let you recognise this individual? Which could just as easily belong to someone else?"
+        ],
+        "source": "https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring"
+      },
+      {
+        "fact": [
+          "肉眼很难看到睫毛。显微观察和元素分布扫描让研究人员辨认出了两眼周围的细小毛发。",
+          "Eyelashes are difficult to see unaided. Microscopy and elemental mapping revealed tiny hairs around both eyes."
+        ],
+        "question": [
+          "不去数睫毛，只比上下眼皮。哪些深浅变化让你看出眼皮的厚薄，哪些地方仍看不清？",
+          "Rather than counting lashes, compare the upper and lower lids. What changes in tone suggest their thickness, and what remains hard to see?"
+        ],
+        "source": "https://www.mauritshuis.nl/en/press-releases/closer-to-vermeer-and-the-girl"
+      }
+    ],
+    [
+      {
+        "fact": [
+          "头巾的浅蓝处混用了群青与铅白。跨过明暗交界，维米尔又用半透明的颜料画出曲折的笔道。",
+          "The pale blue mixes ultramarine and lead white. Zigzag strokes of translucent paint cross the transition between light and dark."
+        ],
+        "question": [
+          "从额头上方慢慢移到耳朵上方。你会把明暗交界看作头部的弧度、布料的折痕，还是两者都有？",
+          "Move from above the forehead towards the ear. Would you read the change of light as the curve of the head, a fold in the cloth, or a little of both?"
+        ],
+        "source": "https://www.mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/blue-pigment-girl-with-a-pearl-earring-vermeer"
+      },
+      {
+        "fact": [
+          "馆方指出，白衣领的颜料堆得较厚，头巾上的用笔相对干涩。",
+          "The Mauritshuis contrasts the thickly applied paint of the white collar with the drier handling of the headscarf."
+        ],
+        "question": [
+          "对照头巾和白衣领的亮部。哪块布摸起来可能更挺？你是从边缘、褶子还是亮光猜的？",
+          "Compare the light on the headscarf and collar. Which fabric might feel stiffer? Are you judging by edges, folds or sheen?"
+        ],
+        "source": "https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring"
+      },
+      {
+        "fact": [
+          "这种外套在当时的荷兰女子中可以见到，蓝黄相间的缠头方式却并非当地日常装束。",
+          "A jacket like this was worn by Dutch women of the period. The blue and yellow head wrap was unusual for everyday local dress."
+        ],
+        "question": [
+          "先遮住脑后垂下的黄布，再看整身装束。哪一种看起来更像精心装扮过？你看到了什么差别？",
+          "Hide the yellow fabric trailing behind the head, then look at the whole outfit again. Which version seems more deliberately dressed up, and why?"
+        ],
+        "source": "https://www.mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/clothes-girl-with-a-pearl-earring-vermeer"
+      },
+      {
+        "fact": [
+          "颜料分析和复原实验提示，头巾暗部原先可能有更多层次的蓝绿色。颜料变化使今天的效果难以还原。",
+          "Analysis and paint reconstructions suggest a wider range of blue-green shades in the shadows before the paint deteriorated. The original appearance remains uncertain."
+        ],
+        "question": [
+          "只凭今天看得见的痕迹，哪一道褶子在暗处还能追得下去？到了哪里，你就拿不准它的走向了？",
+          "Using only the marks still visible, can you follow a fold into the shadow? At what point, if any, does its direction become uncertain?"
+        ],
+        "source": "https://research.tudelft.nl/en/publications/out-of-the-blue-vermeers-use-of-ultramarine-in-girl-with-a-pearl-/"
+      }
+    ]
+  ],
+  "dada_wheel": [
+    [
+      {
+        "fact": [
+          "车叉倒装在凳面上，托着轮轴。车轮绕轴转时，辐条和轮圈随轮转，车叉和凳子不跟着转。轮子离开地面，无法驱车前进。",
+          "The inverted fork mounted on the stool supports the axle. As the wheel spins about it, spokes and rim rotate. The fork and stool stay put. The suspended wheel cannot propel a bicycle."
+        ],
+        "question": [
+          "选一根辐条，想象它转过半圈。它和车叉的位置关系变了吗？轮心呢？",
+          "Pick a spoke and imagine half a turn. How has its position relative to the fork changed? What about the centre?"
+        ],
+        "source": "https://artsandculture.google.com/asset/roue-de-bicyclette/cQHojLcfnuIo3g",
+        "angles": {
+          "mondrian": 2,
+          "kusama": 1,
+          "duchamp": 1
+        }
+      },
+      {
+        "fact": [
+          "杜尚回忆，在工作室里看轮子转，给他的乐趣像坐着看炉火。",
+          "Duchamp recalled enjoying the spinning wheel in his studio much as he enjoyed watching a fire."
+        ],
+        "question": [
+          "想象轮子由快转慢。你更愿意看辐条渐渐分开，还是盯着几乎不变的轮圈？为什么？",
+          "Imagine the wheel slowing. Would you watch the spokes reappear one by one or the nearly unchanging rim? Why?"
+        ],
+        "source": "https://www.moma.org/explore/inside_out/2016/01/15/marcel-duchamps-readymades-celebrating-the-centennial/",
+        "angles": {
+          "mondrian": 0,
+          "kusama": 2,
+          "duchamp": 2
+        }
+      },
+      {
+        "fact": [
+          "蓬皮杜中心把这件能转动的作品与杜尚后来用旋转制造视觉变化的实验联系起来。",
+          "The Centre Pompidou connects this movable work to Duchamp’s later optical experiments with rotation."
+        ],
+        "question": [
+          "透过辐条找一处背景。假如车轮换成实心圆盘，你还能凭什么看出它在转？",
+          "Find something behind the spokes. If the wheel became a solid disc, how could you tell it was turning?"
+        ],
+        "source": "https://www.centrepompidou.fr/fr/ressources/oeuvre/gCIMyPS",
+        "angles": {
+          "mondrian": 3,
+          "kusama": 0,
+          "duchamp": 0
+        }
+      },
+      {
+        "fact": [
+          "罗马馆藏的题名只提到车轮，实物还包括支撑车轮的凳子。",
+          "The Rome collection title names only the wheel. The object includes the supporting stool."
+        ],
+        "question": [
+          "先遮住轮轴下方，再露出整件。是哪一刻，旋转开始让你想到出发，或留在原地？",
+          "Hide everything below the axle, then reveal the whole object. When does a spin suggest setting off or staying put?"
+        ],
+        "source": "https://artsandculture.google.com/asset/roue-de-bicyclette/cQHojLcfnuIo3g",
+        "angles": {
+          "mondrian": 1,
+          "kusama": 3,
+          "duchamp": 3
+        }
+      }
+    ],
+    [
+      {
+        "fact": [
+          "1913年，杜尚在一张厨房凳的座面上钻孔，倒过来插入自行车前叉。",
+          "In 1913 Duchamp drilled a kitchen stool and inserted an inverted bicycle fork."
+        ],
+        "question": [
+          "顺着前叉找到座面上的孔。改动只占那么小一块，原先的坐和骑各受了多大影响？",
+          "Follow the fork to the hole. How much does that small change affect the actions of sitting and riding?"
+        ],
+        "source": "https://www.moma.org/explore/inside_out/2016/01/15/marcel-duchamps-readymades-celebrating-the-centennial/"
+      },
+      {
+        "fact": [
+          "在这件组合里，轮圈下缘和凳面之间留有一段空隙。",
+          "A gap separates the bottom of the rim from the seat."
+        ],
+        "question": [
+          "设想把前叉往下放，让轮圈贴住座面。外形变化和转动受到的影响，哪个更大？",
+          "Imagine lowering the fork until the rim meets the seat. What changes more, the silhouette or the freedom to turn?"
+        ],
+        "source": "https://artsandculture.google.com/asset/roue-de-bicyclette/cQHojLcfnuIo3g"
+      },
+      {
+        "fact": [
+          "杜尚把车轮和凳子装在一起时，还没开始用“现成品”这个词来称呼他的作品。",
+          "Duchamp put the wheel and stool together before he began using the term readymade."
+        ],
+        "question": [
+          "如果只把车轮靠在凳旁，和现在插进座面相比，你会把哪一种算作一件作品？接点有多重要？",
+          "Would a wheel leaning against a stool count as one work as readily as this assembly? How much does the joint matter?"
+        ],
+        "source": "https://www.moma.org/collection/works/81631"
+      },
+      {
+        "fact": [
+          "1964年，杜尚授权再版，意大利工匠参照工作室的旧照片重新组装。",
+          "In 1964 Duchamp authorised an edition assembled by Italian craftspeople using earlier studio photographs."
+        ],
+        "question": [
+          "若有人照相片重做，却把车叉移到凳面边缘，你会从哪里看出它还是或已经不像同一件作品？",
+          "If a maker moved the fork to the edge of the seat, what would make you recognise this as the same work or a different one?"
+        ],
+        "source": "https://www.centrepompidou.fr/fr/ressources/oeuvre/gCIMyPS"
+      }
+    ],
+    [
+      {
+        "fact": [
+          "凳腿向下张开，落地的是凳脚，轮圈悬在上方。",
+          "The stool legs spread towards the floor. The feet touch down while the wheel hangs above."
+        ],
+        "question": [
+          "把凳脚落地的位置连起来。上方那个大圆，看起来稳不稳？哪两处宽度让你这样判断？",
+          "Join the foot contacts in your mind. Does the large circle above look stable? Which two widths inform your judgment?"
+        ],
+        "source": "https://artsandculture.google.com/asset/roue-de-bicyclette/cQHojLcfnuIo3g"
+      },
+      {
+        "fact": [
+          "从地面往上看，凳腿之间有横档，座面以上则是从轮心散开的辐条。",
+          "Crossbars join the legs below the seat. Spokes radiate outwards above it."
+        ],
+        "question": [
+          "从横档看到辐条，下面的空隙和上面的空隙有何不同？哪一组更让你想到受力？",
+          "Compare the openings between the crossbars with those between spokes. Which set makes you more aware of forces at work?"
+        ],
+        "source": "https://artsandculture.google.com/asset/roue-de-bicyclette/cQHojLcfnuIo3g"
+      },
+      {
+        "fact": [
+          "这组装置最初留在杜尚的工作室里，后来另制的版本进入了美术馆。",
+          "Duchamp kept the first assembly in his studio. Later versions entered museum collections."
+        ],
+        "question": [
+          "设想把凳脚从展厅地面挪回厨房。你会先注意到一张不能坐的凳子，还是一座托起车轮的雕塑？",
+          "Imagine those feet on a kitchen floor. Would you notice a stool you cannot sit on or a sculpture supporting a wheel first?"
+        ],
+        "source": "https://www.moma.org/explore/inside_out/2016/01/15/marcel-duchamps-readymades-celebrating-the-centennial/"
+      },
+      {
+        "fact": [
+          "1913年的原件已失。按画廊主家人的回忆，1951年纽约版本的凳子是在布鲁克林另买的。",
+          "The 1913 original was lost. The dealer’s son recalled a new stool bought in Brooklyn for the 1951 New York version."
+        ],
+        "question": [
+          "看着眼前的凳脚，想象把凳子换成同样高的实心台座。车轮照样能转，作品还留住了什么，又少了什么？",
+          "Imagine replacing these legs with a solid plinth of equal height. The wheel still turns. What survives, and what is lost?"
+        ],
+        "source": "https://www.moma.org/collection/works/81631"
+      }
+    ]
+  ],
+  "cma_137198": [
+    [
+      {
+        "fact": [
+          "两只狮首从罐肩向外伸出，突出了器身的弧线。",
+          "Two sculpted lion heads project from the curved shoulder."
+        ],
+        "question": [
+          "用手指在屏幕上遮住两只狮首再移开。最宽的地方看起来在罐肩还是罐腹？",
+          "Cover both heads on the screen, then uncover them. Where does the jar look widest, at the shoulder or the belly?"
+        ],
+        "source": "https://www.clevelandart.org/art/1962.154",
+        "angles": {
+          "hamada": 2,
+          "kusama": 0
+        }
+      },
+      {
+        "fact": [
+          "馆方的英文题名把这对狮首称为把手，图中能看到狮首与罐肩相接。",
+          "The museum title identifies the lion heads as handles. The view shows where they meet the shoulder."
+        ],
+        "question": [
+          "只凭这个角度，哪里像能让手借力，哪里还看不清？要判断怎样握住它，你想再看哪一面？",
+          "Where could fingers gain purchase, and what remains hidden? Which view would help you judge how to hold it?"
+        ],
+        "source": "https://www.clevelandart.org/art/1962.154",
+        "angles": {
+          "hamada": 1,
+          "kusama": 3
+        }
+      },
+      {
+        "fact": [
+          "这件景德镇瓷罐的狮首有凸起的体积，旁边的花枝则绘在釉下。",
+          "The lion heads on this Jingdezhen porcelain jar project in relief. The flowers beside them were painted under the glaze."
+        ],
+        "question": [
+          "假如花枝和狮首都只画在表面，转到侧面看时，哪一处的变化会最大？",
+          "If flowers and lions were both painted on the surface, which would change most when seen from the side?"
+        ],
+        "source": "https://www.clevelandart.org/art/1962.154",
+        "angles": {
+          "hamada": 0,
+          "kusama": 1
+        }
+      },
+      {
+        "fact": [
+          "馆方记录这件罐的口径为15.6厘米，通高39.4厘米，横向尺寸37.5厘米。",
+          "The jar’s mouth measures 15.6 cm across. The whole piece measures 39.4 cm high by 37.5 cm across."
+        ],
+        "question": [
+          "拿罐口的宽度作尺子，往下量到狮首。宽度增长最多的地方，是肩部斜坡还是狮首伸出的那一步？",
+          "Use the mouth as a ruler down to the lions. Which adds more width, the slope of the shoulder or the projecting heads?"
+        ],
+        "source": "https://www.clevelandart.org/art/1962.154",
+        "angles": {
+          "hamada": 3,
+          "kusama": 2
+        }
+      }
+    ],
+    [
+      {
+        "fact": [
+          "罐腹上部的云肩纹像一圈下垂的花边，里面有凤凰和花卉。",
+          "The scalloped pendants around the upper belly form a cloud collar enclosing phoenixes among flowers."
+        ],
+        "question": [
+          "把正中的一瓣和两旁的比较。看起来较窄的部分，可能是纹样本身变了，还是罐腹转过去了？怎样核对？",
+          "Compare the central pendant with its neighbours. Does the motif narrow or does the body turn away? How could you check?"
+        ],
+        "source": "https://www.clevelandart.org/art/1962.154"
+      },
+      {
+        "fact": [
+          "云肩纹下方另有一圈卷曲的花枝，连着一朵朵大花。",
+          "Below the cloud collar a scroll of curving stems connects large blossoms."
+        ],
+        "question": [
+          "先看一朵花，再沿枝条往两边走。把你的视线带向背面的是花朵的间隔，还是枝条的转弯？",
+          "Look at a blossom, then follow its stems. What leads your eye round the back, the spacing of flowers or the turns of the stems?"
+        ],
+        "source": "https://www.clevelandart.org/art/1962.154"
+      },
+      {
+        "fact": [
+          "馆方指出，凤凰与花卉组成的云肩纹，在伊朗伊儿汗时期的装饰艺术中也有相近例子。",
+          "The museum notes parallels in Ilkhanid Iranian ornament for the cloud collar with phoenixes and flowers."
+        ],
+        "question": [
+          "只取一瓣放到平面上，哪些花样还认得出？哪些联系得靠整圈绕着罐腹才能看见？",
+          "Imagine one pendant on a flat surface. Which motifs would remain recognisable? Which relationships depend on the curve of the whole jar?"
+        ],
+        "source": "https://www.clevelandart.org/art/1962.154"
+      },
+      {
+        "fact": [
+          "这件元代瓷罐把凤凰收在有边界的垂瓣里，下方花枝则横向相连。",
+          "On this Yuan jar the phoenixes occupy separate lobed frames while the flowering stems below link across the body."
+        ],
+        "question": [
+          "试着给这只罐找一个正面。上面的垂瓣和下面的大花指向同一处吗？换个角度会怎样？",
+          "Try choosing a front for the jar. Do the pendants and the large flowers suggest the same centre? What might a turn reveal?"
+        ],
+        "source": "https://www.clevelandart.org/art/1962.154"
+      }
+    ],
+    [
+      {
+        "fact": [
+          "器身从鼓起的腹部向底部收窄，近底处有一圈几何纹。",
+          "The rounded belly tapers towards a band of geometric ornament near the base."
+        ],
+        "question": [
+          "挡住近底的纹带，只留外缘，再把纹带露出来。哪种看法更容易判断罐身从哪里开始收窄？",
+          "Hide the lower ornament but keep the outline visible, then uncover it. Which view makes the start of the taper easier to judge?"
+        ],
+        "source": "https://www.clevelandart.org/art/1962.154"
+      },
+      {
+        "fact": [
+          "在大花和底部一排竖向小格之间，隔着一道较窄的横纹带。",
+          "A slim horizontal band separates the large flowers from the upright compartments below."
+        ],
+        "question": [
+          "沿横带走一遍，再沿小格的直边往下看。哪一种走法让你更能感觉到罐底的宽度？",
+          "Trace the band across, then follow the sides of a compartment down. Which route gives you a better sense of the base’s width?"
+        ],
+        "source": "https://www.clevelandart.org/art/1962.154"
+      },
+      {
+        "fact": [
+          "靠近底部的小格沿器身排列，在这个视角里，两边的格子显得比正面的窄。",
+          "Compartments encircle the base. From this angle the ones at the sides look narrower than those in front."
+        ],
+        "question": [
+          "把一只侧边的小格想象着转到正面。若它依然较窄，和转过来变宽，分别能说明什么？",
+          "Imagine turning a side compartment to face you. What would you infer if it stayed narrow, or if it widened?"
+        ],
+        "source": "https://www.clevelandart.org/art/1962.154"
+      },
+      {
+        "fact": [
+          "罐口和近底处都有几何纹带，中间的罐身向外鼓起。",
+          "Geometric bands encircle both rim and base, with the body swelling between them."
+        ],
+        "question": [
+          "先遮住罐口，再遮住底部。哪一道纹带更像给这只罐收住了分量？你是看宽度还是看纹样的排列？",
+          "Cover the rim, then the base. Which band seems to anchor the jar? Is it the width or the arrangement of motifs?"
+        ],
+        "source": "https://www.clevelandart.org/art/1962.154"
+      }
+    ]
+  ]
+}

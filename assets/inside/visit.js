@@ -477,6 +477,7 @@ function peek(){
  ${!record&&!info&&art.description?.[lang]?`<p>${text(art.description)}</p>`:''}
  <small>${t('点选后放大细节，听同行者讨论。','Choose a detail to zoom in and hear your companions.')}</small>
  ${stops}
+ ${artistDialogue.references(work,point[work],party(work))}
  <button class="text-btn" data-expand="${esc(work)}">${t('查看原图','View original')}${icon('zoom')}</button>
  <h4>${t('同行者 · 虚构对谈','Companions · Imagined dialogue')}</h4>
  <div class="cast">${party(work).map(id=>`<button class="cast-member" data-profile="${id}">${face(id)}${l(PEOPLE[id].name)}</button>`).join('')}</div>

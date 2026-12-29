@@ -38,8 +38,8 @@ hokusai:[
  ['近浪和远山的三角形，哪一个看起来更大？','Which triangle looks larger, the near crest or distant peak?'],
  ['船上人的头与浪花相比有多大？','Compare the size of the boatmen’s heads with the foam.']],
 arc_almond:[
- '梵高博物馆介绍，1890 年梵高把这幅画送给刚出生的侄子。早春开放的杏花寄托着新生的寓意。梵高收藏的日本版画也给了他构图上的启发。',
- 'The Van Gogh Museum describes this as a gift for the artist’s newborn nephew in 1890. Early almond flowers suggested new life. Van Gogh also drew on the Japanese prints he collected when composing the picture.',
+ '梵高博物馆介绍，1890 年梵高把这幅画送给弟弟提奥和弟媳乔，庆祝他们的儿子出生。早春开放的杏花寄托着新生的寓意。梵高收藏的日本版画也给了他构图上的启发。',
+ 'The Van Gogh Museum describes this as a gift to his brother Theo and sister-in-law Jo on the birth of their son in 1890. Early almond flowers suggested new life. Van Gogh also drew on the Japanese prints he collected when composing the picture.',
  [55,89,'枝干入画','Truncated trunk','树干在画框外延伸，你觉得自己站在哪里？','The trunk runs beyond the frame. Where does that put you?'],
  [49,34,'枝间的蓝','Blue between branches','只看枝条围出的蓝色，空隙也有方向吗？','Follow the blue gaps alone. Do they suggest a direction?'],
  [74,20,'花簇','Flower clusters','沿细枝比较花朵的疏密，目光在哪里停顿？','Follow the blossom spacing. Where does the eye pause?']],
