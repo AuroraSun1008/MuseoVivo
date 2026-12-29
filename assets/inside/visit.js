@@ -8,6 +8,7 @@ let lastWheel=0,total=0,tapTimer=0;
 const pointers=new Map(),screens=new Map();
 const blocked=()=>!!document.querySelector('dialog[open]');
 let queue=[],index=0,lastMessage='',timer=0,listen=true,paused=false,waiting=false,seenKey='',hasStarted=false;
+let playback=0,interrupted=false,settleAt=0;
 const $v=s=>view?.querySelector(s);
 const within=(x,a,b)=>Math.min(b,Math.max(a,x));
 
@@ -51,6 +52,7 @@ function room(id){
      <button data-jury="${esc(id)}" aria-pressed="false" aria-label="${t('收藏并选展','Save for my show')}" title="${t('收藏并选展','Save for my show')}"><span class="cv-add">${t('收藏','Save')}</span></button>
      ${btn('fit',t('完整原作','Whole work'),g('fit'))}
     </div>
+    <div class="looking-tools" hidden></div>
     <div class="v-guide">
      <div class="voices"></div>
      <div class="bubble" hidden>
@@ -67,7 +69,7 @@ function room(id){
        <span class="voice-percent" aria-hidden="true"></span>
        <div class="voice-track" role="progressbar" aria-valuemin="0" aria-valuemax="100"></div>
       </div>
-      <div class="reply-meta"><button data-view="explain" class="explain">${staticGallery?t('查看解读','Read notes'):t('讲简单点','Simpler')}</button><button class="explain deeper" data-view="deeper" hidden>${t("深入看","Go deeper")}</button>${sentenceButton()}<span class="reply-engine"></span><button class="explain critique" data-view="critique" hidden>${t("AI 带看","AI guide")}</button></div>
+      <div class="reply-meta"><button data-view="explain" class="explain">${staticGallery?t('查看解读','Read notes'):t('讲简单点','Simpler')}</button><button class="explain deeper" data-view="deeper" hidden>${t("深入看","Go deeper")}</button>${sentenceButton()}<span class="reply-engine"></span><button class="explain critique" data-view="critique" hidden>${t('AI 连讲','AI tour')}</button></div>
       <div class="tail"></div>
      </div>
     </div>
@@ -82,6 +84,7 @@ function room(id){
     <div class="view-nudge"></div>
    </div>
    ${btn('clean',t('隐藏或显示讲解','Hide or show guides'),g('eye'),'glass hide-ui')}
+   ${btn('replay',t('重播导赏','Replay tour'),g('return')+t('重播导赏','Replay tour'),'glass replay-tour')}
    <div class="panel-shade" hidden data-view="dismiss"></div>
    <aside class="study paper" hidden aria-label="${t('作品对谈','Conversation')}">
     <div class="study-title"><h2>${t('作品对谈','In conversation')}</h2>${saveBtn(id)}${btn('dismiss',t('关闭','Close'),g('close'),'round')}</div>
@@ -148,10 +151,10 @@ function put(c){
  });
 }
 function stop(){cancelAnimationFrame(frame);frame=0}
-function glide(to,ms=690){
+function glide(to,ms=690,delay=0){
  stop();
  if(motion.matches||!ms){put(to);return}
- const from=cam,start=performance.now();
+ const from=cam,start=performance.now()+delay;
  function run(now){
   if(!on)return;
   const k=within((now-start)/ms,0,1),t=k*k*(3-2*k);
@@ -163,13 +166,11 @@ function glide(to,ms=690){
 }
 function build(){
  view=document.getElementById('work-'+work);
- // The color room can set a fresh, fourth inspection point before entry.
- if(step===3){
-   const spots=ART[work].spots;
-   $v('.marks').innerHTML=pins(work,spots);
-   $v('.details').innerHTML=tabs(work,spots);
-   $v('.question').textContent=l(spots[step].question);
- }
+ // Reopening a work resets the route, but explicit detail links keep their spot.
+ const spots=ART[work].spots;
+ $v('.marks').innerHTML=pins(work,spots);
+ $v('.details').innerHTML=tabs(work,spots);
+ $v('.question').textContent=l(spots[step].question);
  const img=new Image();
  img.setAttribute('data-flat-art',work);img.alt=l(ART[work].title);
  img.draggable=false;img.src=workSrc(work);
@@ -215,7 +216,7 @@ function spotInfo(id){
  const fallback=opening||title(lang);
  return {
    spot:'3/'+spot.x+'/'+spot.y,
-   detail:[opening||title(0)||fallback||'你选的点',opening||title(1)||fallback||'Your spot']
+   detail:[opening||title(0)||fallback||spot.label[0],opening||title(1)||fallback||spot.label[1]]
  };
 }
 function indicator(){
@@ -232,6 +233,16 @@ function hint(msg){
  const tip=$v('.view-nudge');tip.textContent=msg;tip.classList.add('visible');
  tipTimer=setTimeout(()=>tip.classList.remove('visible'),3300);
 }
+function stopReading(){
+ playback++;
+ clearTimeout(timer);
+ readAloud.cancel();
+}
+function covered(){
+ return document.hidden||blocked()||!!document.querySelector('#walk-tip:not([hidden])');
+}
+// Keep a single clock for the voices and camera. A stale audio completion
+// must never move a newly selected work or an open transcript.
 function voiceStatus(state, progress){
  const note=$v('.voice-status');
  if(!note)return;
@@ -263,30 +274,76 @@ function voiceStatus(state, progress){
 }
 function scheduleRead(){
  view?.querySelectorAll('.considering').forEach(el=>el.classList.remove('considering'));
- clearTimeout(timer);readAloud.cancel();
- if(!on||blocked()||paused||view.classList.contains('quiet')||!queue.length||!$v('.study').hidden)return;
- const message=queue[index];
+ stopReading();
+ if(!on||!view||covered()||paused||mode!=='detail'||view.classList.contains('quiet')||!$v('.study').hidden)return;
+ const message=queue[index],token=playback;
  if(!message)return;
+ const valid=()=>playback===token&&on&&!paused&&!covered();
  function advance(){
-  if(!on||paused)return;
+  if(!valid())return;
   if(index+1<queue.length){
     const actor=$v('[data-actor="'+queue[index+1].speaker+'"]');
     actor?.classList.add('considering');
-    timer=setTimeout(()=>{actor?.classList.remove('considering');index++;showMessage()},560);
-   }else waiting=true;
+    timer=setTimeout(()=>{
+     if(!valid())return;
+     actor?.classList.remove('considering');index++;showMessage();
+    },460);
+    return;
+  }
+  const th=getThread(work);
+  if(th.guideBusy?.[lang]||th.busy){waiting=true;return}
+  // A visitor's own question or inspection is a detour, not a tour stop.
+  if(step===3||th.lines.length){
+   paused=true;syncPlay();return;
+  }
+  const count=Math.min(3,ART[work].spots.length);
+  if(step+1<count)select(step+1,false,true);
+  else {
+   whole();
+   view.classList.add('tour-finished');
+  }
  }
- const duration=Math.min(36000,Math.max(4200,message.text.length*(lang?66:176)));
- if(listen){
-  readAloud.speak(message.text,lang,(error)=>{
+ function play(){
+  if(!valid())return;
+  const image=$v('[data-flat-art]');
+  if(!image.complete){timer=setTimeout(play,250);return}
+  if(!image.naturalWidth){pauseForInspection();return}
+  const duration=within(message.text.length*(lang?66:176),4100,36000);
+  if(!listen){timer=setTimeout(advance,duration);return}
+  // The reader handles model loading, cancellation and the playback deadline.
+  // Keep the visitor's listening preference even if one line fails.
+  readAloud.speak(message.text,lang,error=>{
+   if(!valid())return;
    if(error)hint(t('这句暂用字幕，下一句会继续朗读。','Captions for this line. Narration will resume.'));
    timer=setTimeout(advance,error?duration:680);
   },message.speaker,voiceStatus);
- }else timer=setTimeout(advance,duration);
+ }
+ timer=setTimeout(play,Math.max(0,settleAt-performance.now()));
+}
+function checkCover(){
+ if(!on)return;
+ const now=covered();
+ if(now===interrupted)return;
+ interrupted=now;
+ if(now)stopReading();else scheduleRead();
+}
+document.addEventListener('visibilitychange',checkCover);
+document.addEventListener('DOMContentLoaded',()=>{
+ const observer=new MutationObserver(checkCover);
+ for(const el of document.querySelectorAll('dialog,#walk-tip')){
+  observer.observe(el,{attributes:true,attributeFilter:['open','hidden']});
+ }
+});
+function pauseForInspection(){
+ if(paused||mode!=='detail')return;
+ paused=true;stopReading();syncPlay();
 }
 function syncPlay(){
  $v('[data-view=voice]').setAttribute('aria-pressed',String(listen));
  const b=$v('[data-view=pause]');b.innerHTML=g(paused?'play':'pause');
- b.title=b.ariaLabel=paused?t('继续','Continue'):t('暂停','Pause');
+ b.title=b.ariaLabel=paused?t('继续导赏','Resume tour'):t('暂停导赏','Pause tour');
+ const voice=$v('[data-view=voice]');
+ voice.title=voice.ariaLabel=listen?t('关闭朗读，保留字幕','Switch to captions'):t('朗读讲解','Read aloud');
 }
 function showMessage(){
  if(!view||!on)return;
@@ -295,8 +352,10 @@ function showMessage(){
  let speaker=msg?.speaker||th.guideBusy?.[lang]||th.busy||party(work)[0];
  $v('.explain').hidden=!msg;
  $v('.deeper').hidden=!msg||staticGallery;
- const offer=!!(msg&&publicGuide&&vision.permitted(work)&&!th.lines.length&&!th.guides?.[lang]);
- $v('.critique').hidden=!offer;
+ const offer=!!(msg&&(publicGuide||artistDialogue.pearlPair(work,step,party(work)))&&vision.permitted(work)&&!th.lines.length&&!th.guides?.[lang]);
+ const ai=$v('.critique');
+ ai.hidden=!offer;
+ if(offer)ai.textContent=step<2?t('AI 连讲','AI tour'):t('AI 带看','AI guide');
  $v('.reply-engine').hidden=offer;
  $v('.save-line').hidden=!msg;
  if(msg)window.quoteJournal?.mark($v('.save-line'),work,msg);
@@ -316,9 +375,20 @@ function showMessage(){
  $v('.reply-engine').textContent=!msg?'':msg.provider==='openai'?'OpenAI':msg.provider==='local'?t('本机 AI','Local AI'):t('预写','Written');
  $v('.voices').querySelectorAll('.standing').forEach(el=>el.classList.toggle('talking',el.dataset.actor===speaker));
  syncPlay();positionTail();
- const key=index+speaker+text;
- if(lastMessage!==key){
+ const key=seenKey+'/'+index+speaker+text;
+ if(lastMessage!==key||waiting&&!th.guideBusy?.[lang]&&!th.busy){
   waiting=false;lastMessage=key;
+  looking.present(view,work,step,msg);
+  if(mode==='detail'&&msg?.cue&&(index>0||view.classList.contains('look-pearl'))){
+   const target=focusOn(step);
+   if(['close','doubt','cover'].includes(msg.cue)){
+    const p=Math.min(maxScale(),Math.max(target.p,Math.min(W*.46,H*.28)/(.095*artW)));
+    target.p=p;target.x=-.125*artW*p;target.y=-.05*artH*p-H*.165;
+   }
+   glide(target,680);
+  }
+  view.classList.toggle('look-pearl',!!msg?.cue);
+
   if(!motion.matches)bubble.animate([{opacity:0,transform:'translateY(15px) scale(.91)'},{opacity:1,transform:'translateY(-2px) scale(1.015)',offset:.78},{opacity:1,transform:'none'}],{duration:390,easing:'ease-out'});
   scheduleRead();
  }
@@ -335,28 +405,37 @@ function chat(id){
  showMessage();
 }
 function begin(){
- hasStarted=true;seenKey='';lastMessage='';paused=motion.matches&&!listen;index=0;queue=[];
+ hasStarted=true;seenKey='';lastMessage='';paused=false;index=0;queue=[];
  beginGuide(work);chat(work);
 }
 function quiet(hide){
  view.classList.toggle('quiet',hide);
  $v('[data-view=clean]').setAttribute('aria-pressed',String(hide));
- if(hide){clearTimeout(timer);readAloud.cancel()}else{positionTail();scheduleRead()}
+ if(hide)stopReading();else{positionTail();scheduleRead()}
 }
 function showPanel(show){
  $v('.study').hidden=$v('.panel-shade').hidden=!show;
  if(show){
-  clearTimeout(timer);readAloud.cancel();const box=$v('.transcript');box.scrollTop=box.scrollHeight;
+  stopReading();const box=$v('.transcript');box.scrollTop=box.scrollHeight;
   (staticGallery?box:$v('input')).focus({preventScroll:true});
  }else{$v('.look').focus({preventScroll:true});scheduleRead()}
 }
 
-function select(n,instant=false){
- if(!on||!ART[work].spots[n])return;
- clearTimeout(tapTimer);step=n;mode='detail';
- const changed=point[work]!==step;
- if(changed){lastMessage='';paused=motion.matches&&!listen;detail(work,step)}
- quiet(false);indicator();glide(focusOn(n),instant?0:680);
+function select(n,instant=false,automatic=false){
+ if(!on||!view||!ART[work].spots[n])return;
+ stopReading();clearTimeout(tapTimer);
+ view.classList.remove('tour-finished','quiet');
+ $v('[data-view=clean]').setAttribute('aria-pressed','false');
+ const ms=instant?0:automatic?1150:680;
+ settleAt=performance.now()+(motion.matches?0:ms);
+ step=n;mode='detail';paused=false;
+ seenKey='';lastMessage='';
+ // Only carry AI forward from an active AI discussion. A written tour
+ // stays free, and a quota failure breaks the chain without retrying.
+ const followAI=automatic&&queue.some(line=>line.provider==='openai');
+ if(point[work]!==n||n===3)detail(work,n,automatic,followAI);
+ else chat(work);
+ indicator();glide(focusOn(n),ms);
 }
 function whole(){
  if(mode==='whole'){select(point[work]);return}
@@ -370,12 +449,12 @@ function inspect(x,y){
  if(x<b.left||x>b.right||y<b.top||y>b.bottom)return;
  let spot;
  try{spot=readingRoom.tap(a,img,100*(x-b.left)/b.width,100*(y-b.top)/b.height)}
- catch{hint(t('暂时无法查看这里','Cannot inspect this spot'));return}
+ catch{hint(t('这里暂时无法近看','Unable to inspect this spot'));return}
  // Preserve the three tour positions. The fourth tab follows the last tap.
  a.spots[3]=spot;
  $v('.marks').innerHTML=pins(work,a.spots);
  $v('.details').innerHTML=tabs(work,a.spots);
- if(point[work]===3)detail(work,3);
+
  select(3);
 }
 function lock(yes){
@@ -390,8 +469,9 @@ function lock(yes){
  }
 }
 function clean(){
- stop();clearTimeout(timer);clearTimeout(tipTimer);clearTimeout(tapTimer);
- readAloud.cancel();hasStarted=false;
+ looking.clear();
+ stop();stopReading();clearTimeout(tipTimer);clearTimeout(tapTimer);
+ hasStarted=false;settleAt=0;interrupted=false;queue=[];
  pointers.clear();total=0;
  if(!view)return;
  view.inert=true;view.className='visit-room';
@@ -400,24 +480,29 @@ function clean(){
  $v('.bubble').hidden=true;$v('.view-nudge').classList.remove('visible');
  view=null;
 }
-function enter(key){
+function enter(key,start=0){
  if(!Object.hasOwn(ART,key)||!document.getElementById('work-'+key))return;
- if(on&&key===work&&view?.isConnected){select(point[work]);return}
+ if(on&&key===work&&view?.isConnected){select(start);return}
  if(!on){
    if(typeof stopScroll==='function')stopScroll();
    origin=document.activeElement;
    lock(true);
  }
  clean();on=true;work=key;mode='detail';
- step=point[key]=within(point[key]||0,0,ART[key].spots.length-1);
+ listen=read('tourVoice',true);interrupted=covered();
+ step=point[key]=within(start,0,ART[key].spots.length-1);
  artistDialogue.visit(key);
+ if(looking.preview&&key==='vermeer')getThread(key,0).demo=artistDialogue.round(key);
+ else looking.finishPreview();
  curator.viewed(key);
  build();put(fit());
  const current=view;
  requestAnimationFrame(()=>{
    if(!on||current!==view)return;
-   glide(focusOn(step),790);view.classList.add('arrived');begin();
-   if(!motion.matches)hint(t('点选细节 · 拖动平移 · 滚动切换','Tap a detail · Drag to pan · Scroll to explore'));
+   const delay=step===0?1050:0;
+   settleAt=performance.now()+(motion.matches?0:delay+820);
+   glide(focusOn(step),820,delay);view.classList.add('arrived');begin();
+   if(!motion.matches)hint(t('自动导赏 · 可随时暂停或点选细节','Guided tour · Pause or pick a detail anytime'));
  });
  ignoreUntil=performance.now()+(motion.matches?0:340);
 }
@@ -439,7 +524,7 @@ function scaled(mult,x,y,dx=0,dy=0){
  const p=within(cam.p*mult,fit().p,maxScale()),k=p/cam.p;
  return flat(p,(cam.x+W/2-x)*k+x-W/2+dx,(cam.y+H/2-y)*k+y-H/2+dy);
 }
-function zoom(mult,x=W/2,y=H/2){glide(scaled(mult,x,y),230)}
+function zoom(mult,x=W/2,y=H/2){pauseForInspection();glide(scaled(mult,x,y),230)}
 function previous(){if(step===0)leave();else select(step-1)}
 function next(){if(step>=2)leave();else select(step+1)}
 async function adjacent(dir){
@@ -449,8 +534,8 @@ async function adjacent(dir){
  finally{swapping=false}
 }
 function peek(){
- clearTimeout(timer);readAloud.cancel();
- drawer.addEventListener('close',scheduleRead,{once:true});
+ stopReading();
+
  const art=ART[work],s=art.spots[point[work]];
  const record=readingRoom.source(art),info=record?null:museumNotes[work],maker=art.creator||work;
 
@@ -477,6 +562,7 @@ function peek(){
  ${!record&&!info&&art.description?.[lang]?`<p>${text(art.description)}</p>`:''}
  <small>${t('点选后放大细节，听同行者讨论。','Choose a detail to zoom in and hear your companions.')}</small>
  ${stops}
+ ${artistDialogue.pearlPair(work,0,party(work))&&!getThread(work,0).lines.length?btn('pearl',t('听珍珠的五句对话','Hear the five-turn pearl dialogue'),t('重听 · 珍珠为什么是圆的？','Replay · What makes the pearl round?'),'text-btn'):''}
  ${artistDialogue.references(work,point[work],party(work))}
  <button class="text-btn" data-expand="${esc(work)}">${t('查看原图','View original')}${icon('zoom')}</button>
  <h4>${t('同行者 · 虚构对谈','Companions · Imagined dialogue')}</h4>
@@ -485,7 +571,7 @@ function peek(){
  drawer.scrollTop=0;
  drawer.querySelectorAll('[data-look-at]').forEach(b=>b.onclick=()=>{
   drawer.close();const n=Number(b.dataset.lookAt);
-  select(n);index=0;paused=false;lastMessage='';chat(work);
+  select(n);
  });
 }
 function action(k){
@@ -498,10 +584,17 @@ function action(k){
   case 'chat':showPanel(true);break;
   case 'sentence':{
    if(!queue[index]||!window.quoteJournal)break;
-   clearTimeout(timer);readAloud.cancel();
+   stopReading();
    window.quoteJournal.pick(work,queue[index],getThread(work).lines);
-   drawer.addEventListener('close',scheduleRead,{once:true});
+
    break;
+  }
+  case 'pearl':{
+   drawer.close();
+   const th=getThread(work,0);
+   if(th.lines.length||th.guideBusy?.[lang])break;
+   th.demo=th.visit;
+   select(0);displayChat(work);break;
   }
   case 'critique':beginGuide(work,true);break;
   case 'deeper':
@@ -524,9 +617,10 @@ function action(k){
   case 'minus':zoom(.76);break;
 
   case 'fit':whole();break;
+  case 'replay':select(0);break;
   case 'back':previous();break;
   case 'forward':next();break;
-  case 'voice':listen=!listen;paused=false;syncPlay();scheduleRead();break;
+  case 'voice':listen=!listen;write('tourVoice',listen);paused=false;syncPlay();scheduleRead();break;
   case 'pause':paused=!paused;syncPlay();scheduleRead();break;
   case 'earlier':if(index>0){paused=true;index--;lastMessage='';showMessage()}break;
   case 'more':if(queue.length){if(index===queue.length-1)paused=false;index=(index+1)%queue.length;lastMessage='';showMessage()}break;
@@ -557,8 +651,8 @@ window.addEventListener('wheel',e=>{
  if(!on||blocked()||e.metaKey||!$v('.study').hidden||e.target.closest('.study,.bubble,.transcript'))return;
  const dy=e.deltaY*(e.deltaMode===1?18:e.deltaMode===2?H:1);
  if(e.cancelable)e.preventDefault();
- if(e.ctrlKey){stop();put(scaled(Math.exp(-dy*.008),e.clientX,e.clientY));return}
- if(Math.abs(e.deltaX)>Math.abs(dy)){stop();put(flat(cam.p,cam.x-e.deltaX,cam.y));return}
+ if(e.ctrlKey){pauseForInspection();stop();put(scaled(Math.exp(-dy*.008),e.clientX,e.clientY));return}
+ if(Math.abs(e.deltaX)>Math.abs(dy)){pauseForInspection();stop();put(flat(cam.p,cam.x-e.deltaX,cam.y));return}
  const now=performance.now(),gap=now-lastWheel;
  lastWheel=now;
  if(now<ignoreUntil)return;
@@ -587,11 +681,11 @@ document.addEventListener('pointermove',e=>{
  const dx=e.clientX-p.x,dy=e.clientY-p.y;
  p.x=e.clientX;p.y=e.clientY;
  if(multi){
-   const to=gesture();
+   pauseForInspection();const to=gesture();
    put(scaled(to.span/from.span,from.x,from.y,to.x-from.x,to.y-from.y));
  }else{
    if(!p.drag&&Math.hypot(p.x-p.startX,p.y-p.startY)<5)return;
-   p.drag=true;put(flat(cam.p,cam.x+dx,cam.y+dy));
+   pauseForInspection();p.drag=true;put(flat(cam.p,cam.x+dx,cam.y+dy));
  }
 });
 for(const ev of ['pointerup','pointercancel','lostpointercapture']){

@@ -270,6 +270,20 @@ html.in-gallery #header .brand{visibility:hidden}
 .museum-stop .stop-preview{display:block;overflow:hidden;width:56px;height:60px}
 .museum-stop .stop-preview img{transform:scale(2.65)}
 
+.visit-room .replay-tour{display:none}
+.visit-room.tour-finished .replay-tour{
+ display:flex;position:absolute;top:calc(var(--head) + 9px);left:50%;
+ transform:translateX(-50%);width:max-content;padding:0 18px;font-size:14px;
+ background:#141913cf;color:#fff9e8;z-index:2
+}
+.visit-room .replay-tour .ic{width:17px}
+.visit-room.tour-finished .foot-right{
+ visibility:visible;opacity:1;pointer-events:auto
+}
+@media(max-width:680px){
+ .visit-room.tour-finished .foot-right{bottom:calc(68px + env(safe-area-inset-bottom))}
+}
+
 /* Keep the narration meter inside the speech balloon. */
 .voice-status:not([hidden]){
   display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;

@@ -1,0 +1,646 @@
+{
+  "duchamp": [
+    {
+      "title": [
+        "下楼梯的裸女，第二号",
+        "Nude Descending a Staircase (No. 2)"
+      ],
+      "image": "https://iiif.micr.io/CjRvz/full/1200,/0/default.jpg",
+      "source": "https://www.philamuseum.org/objects/51449",
+      "credit": "Philadelphia Museum of Art · © Succession Marcel Duchamp",
+      "aliases": [
+        "下楼梯的裸女",
+        "下楼梯的裸女第二号",
+        "Nude Descending a Staircase",
+        "Nu descendant un escalier"
+      ],
+      "look": [
+        "挑一处像膝盖的折角，顺着下一处折角往下走，看看眼睛能把几步接成一个动作。",
+        "Pick a bend that looks like a knee and follow the next few bends down. How many steps can you join into a single movement?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "自行车轮",
+        "Bicycle Wheel"
+      ],
+      "image": "assets/library/dada_wheel.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File%3ABicycle_wheel_by_Marcel_Duchamp%2C_1913%2C_this_version_1964_-_Galleria_nazionale_d%27arte_moderna_-_Rome%2C_Italy_-_DSC05467.jpg",
+      "credit": "Galleria Nazionale, Rome · 1964 · Wikimedia Commons",
+      "aliases": [
+        "Roue de bicyclette",
+        "自行车轮子"
+      ],
+      "look": [
+        "沿轮轴往下找到凳面，想象拨动一下轮缘，哪一处能动，哪一处把它留在原地？",
+        "Trace the axle down to the seat. Imagine nudging the rim. What can move, and what keeps it in place?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "三个标准停止",
+        "3 Standard Stoppages"
+      ],
+      "image": "https://www.moma.org/media/W1siZiIsIjEzODY0NSJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=a8058525363fb28e",
+      "source": "https://www.moma.org/collection/works/78990",
+      "credit": "MoMA · © Succession Marcel Duchamp",
+      "aliases": [
+        "三个标准停顿",
+        "Three Standard Stoppages",
+        "3 Stoppages étalon"
+      ],
+      "look": [
+        "沿木尺起伏的边缘走一遍，再看下方那根弯线，一米长的线怎么变成了一把不直的尺？",
+        "Trace the undulating edge of the wooden ruler, then the thread below. How did a metre of thread give us a curved measure?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "在胳膊折断之前",
+        "In Advance of the Broken Arm"
+      ],
+      "image": "https://www.moma.org/media/W1siZiIsIjExMDI4MiJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=b9a3b9eb8e22a338",
+      "source": "https://www.moma.org/collection/works/105050",
+      "credit": "MoMA · © Succession Marcel Duchamp · 1964",
+      "aliases": [
+        "断臂之前",
+        "在手臂折断之前"
+      ],
+      "look": [
+        "从悬起的把手看到铲刃，读完标题再想一次，你伸手去握时会多犹豫一下吗？",
+        "Look from the hanging handle down to the blade. After reading the title, would you hesitate to grip it?"
+      ],
+      "related": false
+    }
+  ],
+  "warhol": [
+    {
+      "title": [
+        "法式风貌",
+        "The French Look"
+      ],
+      "image": "https://www.warhol.org/wp-content/uploads/2017/05/1998-1-1266_pub_01-Web-Ready-475px-longest-edge-Check-Copyright-Before-Using-on-Web.jpg",
+      "source": "https://www.warhol.org/lessons/andy-warhols-blotted-line/",
+      "credit": "The Andy Warhol Museum · © The Andy Warhol Foundation for the Visual Arts, Inc.",
+      "aliases": [
+        "法式造型"
+      ],
+      "look": [
+        "顺着鞋尖的墨线走，找出它突然变粗、又险些断开的地方，那里留下了转印时墨水的痕迹。",
+        "Trace the toe of the shoe. Where does a bead of ink swell and nearly break the transferred line?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "金宝汤罐头",
+        "Campbell’s Soup Cans"
+      ],
+      "image": "https://www.moma.org/media/W1siZiIsIjMxODI0MiJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=da9ed7773f4c0ff4",
+      "source": "https://www.moma.org/collection/works/79809",
+      "credit": "MoMA · © The Andy Warhol Foundation for the Visual Arts, Inc.",
+      "aliases": [
+        "金宝汤罐",
+        "坎贝尔汤罐头",
+        "Campbell's Soup Cans"
+      ],
+      "look": [
+        "先远看整排罐头，再挑两罐核对口味和下沿的小花，你在哪儿发现了重复里的偏差？",
+        "Scan the whole row, then compare the flavours and ornaments along the lower edges of two cans. Where does repetition slip?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "大电椅",
+        "Big Electric Chair"
+      ],
+      "image": "https://whitneymedia.org/assets/image/821807/large_E_2016_2347.jpg",
+      "source": "https://whitney.org/guides/46?language=en&open=true&stop=13706",
+      "credit": "Whitney Museum of American Art · 1967–68 · © The Andy Warhol Foundation for the Visual Arts, Inc.",
+      "aliases": [
+        "死亡与灾难",
+        "死亡和灾难",
+        "Death and Disaster",
+        "Death and Disasters"
+      ],
+      "look": [
+        "试着只看椅子，再看整间空屋，周围留下这么多空处，怎样改变了等待的感觉？",
+        "Look at the chair alone, then take in the empty room. What does all that space do to the feeling of waiting?"
+      ],
+      "related": true
+    },
+    {
+      "title": [
+        "试镜：简·霍尔泽",
+        "Screen Test: Jane Holzer"
+      ],
+      "image": "https://www.warhol.org/wp-content/uploads/2017/10/1997-4-113-141_pub_01-Web-Ready-475px-longest-edge-Check-Copyright-Before-Using-on-Web.jpg",
+      "source": "https://www.warhol.org/lessons/screen-tests/",
+      "credit": "The Andy Warhol Museum · © The Andy Warhol Foundation for the Visual Arts, Inc.",
+      "aliases": [
+        "试镜",
+        "银幕试镜",
+        "Screen Tests",
+        "Screen Test: Baby Jane Holzer"
+      ],
+      "look": [
+        "看看她的双眼离边框有多近，想象镜头持续几分钟不动，一次眨眼会有多显眼？",
+        "Notice how tightly the frame holds her gaze. If it stayed still for minutes, how noticeable would a blink become?"
+      ],
+      "related": true
+    }
+  ],
+  "hoch": [
+    {
+      "title": [
+        "达达评论",
+        "Dada Review"
+      ],
+      "image": "https://berlinischegalerie.de/assets/_processed_/9/a/csm_Moderne-Kunst-Berlin-Hannah-Hoech-Dada-Rundschau_0f0500fefa.jpg",
+      "source": "https://berlinischegalerie.de/en/collection/specialised-fields/prints-and-drawings/hannah-hoech/",
+      "credit": "Berlinische Galerie · © Estate of Hannah Höch",
+      "aliases": [
+        "达达评论报",
+        "Dada-Rundschau",
+        "Dada Rundschau"
+      ],
+      "look": [
+        "先看泳裤，再看脚下那双郑重的靴子，想想哪一处让总统的姿态突然变得滑稽。",
+        "Go from the swimming trunks down to the formal boots. At what point does the president’s pose turn comic?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "印度舞者",
+        "Indian Dancer: From an Ethnographic Museum"
+      ],
+      "image": "https://www.moma.org/media/W1siZiIsIjUxOTMwOCJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=80a09c3c148ee69e",
+      "source": "https://www.moma.org/collection/works/37360",
+      "credit": "MoMA · © Estate of Hannah Höch",
+      "aliases": [
+        "印度舞者：来自民族志博物馆",
+        "Indian Dancer",
+        "Indische Tänzerin"
+      ],
+      "look": [
+        "先辨认额头上方的刀叉，再回到被遮住的嘴，谁能戴上王冠，谁又能开口？",
+        "Identify the cutlery above the forehead, then return to the covered mouth. Who gets crowned, and who gets to speak?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "用菜刀切开",
+        "Cut with the Kitchen Knife Dada Through the Last Weimar Beer-Belly Cultural Epoch in Germany"
+      ],
+      "image": "https://uploads5.wikiart.org/images/hannah-hoch/cut-with-the-kitchen-knife-through-the-beer-belly-of-the-weimar-republic-1919.jpg",
+      "source": "https://search.smb.museum/en/object/obj-961048",
+      "credit": "Nationalgalerie, Staatliche Museen zu Berlin · WikiArt · © Estate of Hannah Höch",
+      "aliases": [
+        "用菜刀切开达达",
+        "Cut with the Kitchen Knife",
+        "Schnitt mit dem Küchenmesser"
+      ],
+      "look": [
+        "找一个紧靠齿轮的人身，先遮住机器再放开，身体的动作会不会跟着变得机械？",
+        "Find a body next to a gear. Cover the machinery, then reveal it. Does the movement of the body start to feel mechanical?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "月鱼",
+        "Moonfish"
+      ],
+      "image": "https://sammlung-online.berlinischegalerie.de/multimedia/3/multimedia-189523.large.jpg",
+      "source": "https://sammlung-online.berlinischegalerie.de/en/collection/item/1779/",
+      "credit": "Berlinische Galerie · BG-G 1718/79 · © VG Bild-Kunst, Bonn",
+      "aliases": [
+        "月亮鱼",
+        "Mondfisch",
+        "Moon Fish",
+        "Mondfische",
+        "Moon Fishes"
+      ],
+      "look": [
+        "在暗底里分辨出几条鱼以后，凑近看浅色的剪口，照片里原来的东西还认得出来吗？",
+        "After finding the fish against the dark ground, come closer to the pale cut edges. Can you still name the photographed objects?"
+      ],
+      "related": false
+    }
+  ],
+  "manray": [
+    {
+      "title": [
+        "雷影",
+        "Rayograph"
+      ],
+      "image": "https://www.moma.org/media/W1siZiIsIjIxMDMxOCJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=b831347951dba53e",
+      "source": "https://www.moma.org/collection/works/46483",
+      "credit": "MoMA · © Man Ray Trust · 1923",
+      "aliases": [
+        "雷影照片",
+        "Rayograph (1923)"
+      ],
+      "look": [
+        "沿着螺旋找胶片一圈圈重叠的地方，离感光纸远近不同，边缘还一样清楚吗？",
+        "Follow the spiral where the film overlaps itself. How sharp are the edges as the strip lifts away from the paper?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "礼物",
+        "Gift"
+      ],
+      "image": "assets/library/dada_cadeau.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File%3AGadeau_%28Gift%29%2C_gelatin_silver_print_by_Man_Ray%2C_1921%2C_private_collection.jpg",
+      "credit": "Man Ray · 1921 · Wikimedia Commons",
+      "aliases": [
+        "Cadeau",
+        "Le Cadeau"
+      ],
+      "look": [
+        "把目光沿钉尖滑一遍，想象这只熨斗在衬衫上推过去，手上熟悉的动作会留下什么？",
+        "Run your eye along the tacks. Imagine making one familiar ironing stroke across a shirt. What trace would it leave?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "不可毁灭之物",
+        "Indestructible Object"
+      ],
+      "image": "https://www.moma.org/media/W1siZiIsIjIxMDg3OSJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=499f8969e6c517df",
+      "source": "https://www.moma.org/collection/works/81209",
+      "credit": "MoMA · © Man Ray Trust · 1964",
+      "aliases": [
+        "不可毁坏的物体",
+        "待毁之物",
+        "Object to Be Destroyed",
+        "Indestructible Object (or Object to Be Destroyed)"
+      ],
+      "look": [
+        "想象摆杆往返一次，跟着那只眼睛走，再想想自己何时从看它变成了被它看。",
+        "Imagine one swing of the arm. Follow the eye back and forth. At what point do you feel watched?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "回归理性",
+        "Return to Reason"
+      ],
+      "image": "https://upload.wikimedia.org/wikipedia/en/b/b0/ManRayLe_Retour%C3%A0la_RaisonTexture.png",
+      "source": "https://en.wikipedia.org/wiki/Le_Retour_%C3%A0_la_raison",
+      "credit": "Man Ray · 1923 · Film still · Wikipedia",
+      "aliases": [
+        "回到理性",
+        "Le Retour à la raison"
+      ],
+      "look": [
+        "找出交叉的几道斜痕，想象放映时它们每一格都变换位置，眼睛能跟上哪一道？",
+        "Pick out the crossing diagonal marks. If each frame moved them into a new position, which trace could your eyes follow?"
+      ],
+      "related": false
+    }
+  ],
+  "klee": [
+    {
+      "title": [
+        "颤鸣机器",
+        "Twittering Machine"
+      ],
+      "image": "https://www.moma.org/media/W1siZiIsIjE2ODY4NCJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=ece9692aeaa90117",
+      "source": "https://www.moma.org/collection/works/37347",
+      "credit": "MoMA · Paul Klee · 1922",
+      "aliases": [
+        "鸣啭机器",
+        "唧唧喳喳的机器",
+        "Die Zwitscher-Maschine"
+      ],
+      "look": [
+        "从右边的摇柄沿横杆往回看，哪一只鸟的舌头让你几乎能听见它的叫声？",
+        "Trace the bar back from the crank at right. Which bird’s tongue almost lets you hear its call?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "哈马马特与清真寺",
+        "Hammamet with Its Mosque"
+      ],
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Hammamet_with_Its_Mosque%2C_1914_-_Paul_Klee%2C_MET_DP-815-001.jpg/960px-Hammamet_with_Its_Mosque%2C_1914_-_Paul_Klee%2C_MET_DP-815-001.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Hammamet_with_Its_Mosque_MET_DP-815-001.jpg",
+      "credit": "The Metropolitan Museum of Art · CC0 · Wikimedia Commons",
+      "aliases": [
+        "哈马马特的清真寺",
+        "Hammamet mit seiner Moschee"
+      ],
+      "look": [
+        "从上方的塔楼慢慢往下看，试着指出你最后还能叫得出名字的建筑，过了哪里就只剩一块块的形？",
+        "Look down from the tower. Where is the last building you can name before the town dissolves into patches?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "造型理论笔记",
+        "Contributions to the Theory of Pictorial Form"
+      ],
+      "image": "https://mtosmt.org/issues/mto.20.26.4/probst_ex02_small.png",
+      "source": "https://mtosmt.org/issues/mto.20.26.4/mto.20.26.4.probst.html",
+      "credit": "Zentrum Paul Klee · BF/55 · Music Theory Online 26.4, Example 2",
+      "aliases": [
+        "造型理论",
+        "Contributions to the Pictorial Theory of Form",
+        "Beiträge zur bildnerischen Formlehre"
+      ],
+      "look": [
+        "用手指沿图示匀速移动，哪些地方会让你下意识停一拍，哪些地方会想加快？",
+        "Follow the diagram with a finger at a steady pace. Where do you feel an urge to pause or to speed up?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "天使候选者",
+        "Angel Applicant"
+      ],
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Angel_Applicant%2C_1939_-_Paul_Klee%2C_MET_DT1775.jpg/500px-Angel_Applicant%2C_1939_-_Paul_Klee%2C_MET_DT1775.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Angel_Applicant_MET_DT1775.jpg",
+      "credit": "The Metropolitan Museum of Art · CC0 · Wikimedia Commons",
+      "aliases": [
+        "候选天使",
+        "Engel-Anwärter"
+      ],
+      "look": [
+        "用手指遮住脸上的一小段粗线，再移开，找出哪一笔最能改变天使的表情。",
+        "Cover one short length of dark line on the face, then uncover it. Which mark changes the angel’s expression most?"
+      ],
+      "related": false
+    }
+  ],
+  "okeeffe": [
+    {
+      "title": [
+        "特别之作第八号",
+        "No. 8 – Special"
+      ],
+      "image": "https://iiif.okeeffemuseum.org/image/iiif/2/858541/full/,175/0/default.jpg",
+      "source": "https://access-ok.okeeffemuseum.org/object/8300/",
+      "credit": "Georgia O’Keeffe Museum · Georgia O’Keeffe",
+      "aliases": [
+        "特别之作第8号",
+        "No. 8 Special",
+        "No. 8 - Special",
+        "Drawing No. 8"
+      ],
+      "look": [
+        "顺着炭笔旋转的方向找，哪里能看见手腕压下去的重线，哪里像用指腹轻轻揉过？",
+        "Trace the swirl. Where does the charcoal register the pressure of a wrist, and where does it seem rubbed soft?"
+      ],
+      "related": false,
+      "additional": [
+        {
+          "title": [
+            "蓝之一",
+            "Blue I"
+          ],
+          "image": "https://iiif.okeeffemuseum.org/image/iiif/2/713640/full/,175/0/default.jpg",
+          "source": "https://access-ok.okeeffemuseum.org/object/8301/",
+          "credit": "Georgia O’Keeffe Museum · Georgia O’Keeffe",
+          "aliases": [
+            "蓝一",
+            "蓝色之一",
+            "Blue 1"
+          ],
+          "look": [
+            "从蓝色最浓处移到水痕的边缘，哪一段转折看起来还在向外扩散？",
+            "Look from the densest blue to the edge of the wash. Which turn still seems to be spreading?"
+          ],
+          "related": false
+        }
+      ]
+    },
+    {
+      "title": [
+        "佩德纳尔山",
+        "Pedernal"
+      ],
+      "image": "https://iiif.okeeffemuseum.org/image/iiif/2/786566/full/,175/0/default.jpg",
+      "source": "https://access-ok.okeeffemuseum.org/object/122/",
+      "credit": "Georgia O’Keeffe Museum · Georgia O’Keeffe · 1945",
+      "aliases": [
+        "佩德纳尔",
+        "Cerro Pedernal",
+        "Ghost Ranch",
+        "幽灵牧场"
+      ],
+      "look": [
+        "先找到远山顶上的小起伏，再抬眼看上方那道大弧线，哪一道形更容易让你感到山有多远？",
+        "Find the slight rise of the distant summit, then the great arc above it. Which makes the mountain feel farther away?"
+      ],
+      "related": true
+    },
+    {
+      "title": [
+        "无题（庭院门）",
+        "Untitled (Patio Door)"
+      ],
+      "image": "https://iiif.okeeffemuseum.org/image/iiif/2/886120/full/,175/0/default.jpg",
+      "source": "https://access-ok.okeeffemuseum.org/object/10193/",
+      "credit": "Georgia O’Keeffe Museum · Georgia O’Keeffe",
+      "aliases": [
+        "庭院门",
+        "Patio Door",
+        "Untitled, Patio Door"
+      ],
+      "look": [
+        "数一数从第一道门框到最深处的黑块要穿过几层明暗，哪一层让你觉得房间突然深了？",
+        "Count the shifts from light to dark between the first doorway and the deepest patch of black. Which one opens up the room?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "素描之一",
+        "Drawing I"
+      ],
+      "image": "https://www.moma.org/d/assets/W1siZiIsIjIwMjMvMDMvMjMvMmZoZWVtNGQzNl80MDk2NV8wMS5qcGciXSxbInAiLCJjb252ZXJ0IiwiLXF1YWxpdHkgOTAgLXJlc2l6ZSAyMDAweDIwMDBcdTAwM2UiXV0/40965_01.jpg?sha=057c69f5cf95560e",
+      "source": "https://www.moma.org/audio/playlist/329/4358",
+      "credit": "Collection of Matthew Marks · Georgia O’Keeffe · MoMA",
+      "aliases": [
+        "素描一",
+        "素描第一号",
+        "Drawing 1"
+      ],
+      "look": [
+        "沿着炭线最松的一段走，试试把它当成从高空看见的地形，哪一道弯让你改变了尺度感？",
+        "Follow the loosest stretch of charcoal as if it were land seen from the air. Which bend changes your sense of scale?"
+      ],
+      "related": false
+    }
+  ],
+  "sottsass": [
+    {
+      "title": [
+        "Valentine 便携打字机",
+        "Valentine Portable Typewriter"
+      ],
+      "image": "https://www.moma.org/media/W1siZiIsIjIzMDAwNSJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=d059c42a606040b6",
+      "source": "https://www.moma.org/collection/works/4576",
+      "credit": "MoMA · Ettore Sottsass & Perry King · Olivetti",
+      "aliases": [
+        "Valentine",
+        "瓦伦丁打字机"
+      ],
+      "look": [
+        "先找提手，再看键盘，想象把机器提走再放下来打字，哪些部件得在两种用法间让步？",
+        "Find the handle, then the keyboard. Imagine carrying the machine and setting it down to type. How do those uses shape each other?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "超级柜",
+        "Superbox Cupboard"
+      ],
+      "image": "https://iiif.micr.io/XQVCJ/full/1200,/0/default.jpg",
+      "source": "https://www.philamuseum.org/objects/154012",
+      "credit": "Philadelphia Museum of Art · © Ettore Sottsass",
+      "aliases": [
+        "超级箱",
+        "Superbox",
+        "Superboxes"
+      ],
+      "look": [
+        "从柜底的台座看到柜顶，试着找门缝，得靠多近才看得出这座立柱能收东西？",
+        "Look up from the plinth and find the seam of the door. How close do you need to be to recognise storage in this column?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "环境",
+        "Environment"
+      ],
+      "image": "https://imgix-proxy.walkerart.org/wac_21463.tif?fm=jpg&w=1800&h=1800&fit=fit",
+      "source": "https://www.walkerart.org/collections/artwork/environment-for-italy-the-new-domestic-landscape/",
+      "credit": "Walker Art Center · © Ettore Sottsass · 1972",
+      "aliases": [
+        "Environment (1972)",
+        "The New Domestic Landscape",
+        "Environment for Italy: The New Domestic Landscape"
+      ],
+      "look": [
+        "看图里成排的柜子，想象把一只转过九十度，谁能看见里面的东西，谁的通路会被改变？",
+        "Find the rows of cabinets in the drawing. If you turned one a quarter turn, who could see inside and whose path would change?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "天狼星花瓶",
+        "Sirio"
+      ],
+      "image": "https://carnegie-museum-of-art-collection-images.s3.amazonaws.com/collection-production/1/089/sizes/CMA-1996-73-1680.jpg",
+      "source": "https://collection.carnegieart.org/objects/439edcec-e0b8-49eb-bef0-334c62a39f48",
+      "credit": "Carnegie Museum of Art · Memphis · © Ettore Sottsass · 1982",
+      "aliases": [
+        "Siro",
+        "Sirio Vase",
+        "孟菲斯玻璃器",
+        "Memphis glass"
+      ],
+      "look": [
+        "从底部往上逐段看，你在哪一处觉得花瓶已经收住了，却又接出另一段形体？",
+        "Read the vase upwards from its foot. Where does it seem complete, only for a new shape to start?"
+      ],
+      "related": true
+    }
+  ],
+  "kruger": [
+    {
+      "title": [
+        "我买故我在",
+        "I Shop Therefore I Am"
+      ],
+      "image": "https://www.moma.org/media/W1siZiIsIjIwNTk0MyJdLFsicCIsImNvbnZlcnQiLCItcXVhbGl0eSA5MCAtcmVzaXplIDIwMDB4MjAwMFx1MDAzZSJdXQ.jpg?sha=0a551f869d0b2651",
+      "source": "https://www.moma.org/collection/works/64897",
+      "credit": "MoMA · © Barbara Kruger · 1990",
+      "aliases": [
+        "我购物故我在",
+        "我消费故我在",
+        "Untitled (I shop therefore I am)",
+        "I Shop, Therefore I Am"
+      ],
+      "look": [
+        "想象自己的手提起这个购物袋，再看印在袋面上那只手，句子里的“我”落在谁身上？",
+        "Imagine holding this shopping bag, then look at the hand printed on it. Who does the word “I” belong to now?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "无题（你赋予杰作神圣性）",
+        "Untitled (You Invest in the Divinity of the Masterpiece)"
+      ],
+      "image": "https://www.moma.org/media/W1siZiIsIjUyMTQzMSJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=d62bebc70a23a98b",
+      "source": "https://www.moma.org/collection/works/79334",
+      "credit": "MoMA · © Barbara Kruger",
+      "aliases": [
+        "你赋予杰作神圣性",
+        "You Invest in the Divinity of the Masterpiece"
+      ],
+      "look": [
+        "在两根即将相碰的手指之间停一停，再读开头的“你”，这幅杰作的权威究竟由谁赋予？",
+        "Pause between the nearly touching fingers, then read the opening “you”. Who confers authority on this masterpiece?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "想着你。我是说我。我是说你。",
+        "Thinking of You. I Mean Me. I Mean You."
+      ],
+      "image": "https://www.artandobject.com/sites/default/files/styles/gallery_item/public/kruger-moma-1.jpg?itok=nXipoyoI",
+      "source": "https://www.artandobject.com/news/barbara-kruger-zwirner-and-moma-shows-speak-past-and-present",
+      "credit": "Emile Askey / MoMA · Art & Object · © Barbara Kruger · 2022",
+      "aliases": [
+        "纽约现代艺术博物馆的中庭装置",
+        "MoMA atrium",
+        "Thinking of You. I Mean Me. I Mean You"
+      ],
+      "look": [
+        "试着从地面读到高墙，读到哪几个词时，你得挪动脚步或仰起头？",
+        "Try to read from the floor up the wall. Which words would make you move your feet or tilt your head?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "无题（你们构造繁复的仪式……）",
+        "Untitled (You Construct Intricate Rituals Which Allow You to Touch the Skin of Other Men)"
+      ],
+      "image": "https://magazine.art21.org/wp-content/uploads/2018/01/kruger-artwork-001-intricaterituals-1980.jpg",
+      "source": "https://magazine.art21.org/2018/01/26/resisting-reductivism-breaking-the-bubble-an-interview-with-barbara-kruger/",
+      "credit": "Art21 · © Barbara Kruger · 1980",
+      "aliases": [
+        "你们构造繁复的仪式",
+        "You Construct Intricate Rituals",
+        "Untitled (You Construct Intricate Rituals)"
+      ],
+      "look": [
+        "先跟着交叠的手臂辨认谁在触碰谁，再读横过身体的字，哪些接触被当成了比赛的一部分？",
+        "Trace the overlapping arms to work out who touches whom. Read the text across them. Which gestures does sport make ordinary?"
+      ],
+      "related": false
+    }
+  ]
+}

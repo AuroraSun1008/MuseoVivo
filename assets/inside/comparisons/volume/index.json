@@ -1,0 +1,897 @@
+{
+  "munch": [
+    {
+      "title": [
+        "病孩 I（石版画）",
+        "The Sick Child I (lithograph)"
+      ],
+      "image": "assets/library/western-archive/aic_160144.jpg",
+      "source": "https://www.artic.edu/artworks/160144",
+      "credit": "Art Institute of Chicago · Public Domain",
+      "aliases": [
+        "病孩",
+        "生病的孩子",
+        "病童",
+        "The Sick Child",
+        "The Sick Child I"
+      ],
+      "look": [
+        "顺着发际看向孩子的鼻尖，枕头上的交叉线到了她脸前，哪里忽然松开了？",
+        "Follow the hairline to the tip of the child’s nose. Where does the crosshatching on the pillow ease up around her profile?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "呐喊（1893）",
+        "The Scream (1893)"
+      ],
+      "image": "assets/inside/comparisons/volume/scream.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Scream_-_NG.M.00939_-_National_Museum_of_Art,_Architecture_and_Design.jpg",
+      "credit": "Nasjonalmuseet · Børre Høstland, CC BY 4.0",
+      "aliases": [
+        "呐喊",
+        "尖叫",
+        "The Scream",
+        "Skrik"
+      ],
+      "look": [
+        "让眼睛沿着栏杆追上远处的两个人，再看近处捂耳的人，谁还跟得上这条直线的速度？",
+        "Follow the railing to the two people in the distance, then return to the figure covering its ears. Who keeps pace with that straight line?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "吸血鬼（1893）",
+        "Vampire (1893)"
+      ],
+      "image": "assets/inside/comparisons/volume/vampire.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Vampire_(1893),_Munchmuseet.jpg",
+      "credit": "MUNCH · Wikimedia Commons · Public Domain",
+      "aliases": [
+        "吸血鬼",
+        "爱之花",
+        "Vampire",
+        "The Vampire",
+        "Flower of Love",
+        "Vampyr"
+      ],
+      "look": [
+        "看垂下的红发怎样把两张脸围在一起，若把题名换成《爱之花》，你会怎样理解这个拥抱？",
+        "Notice how the falling red hair encloses both faces. How would you read this embrace if it were called Flower of Love?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "太阳（1911）",
+        "The Sun (1911)"
+      ],
+      "image": "assets/inside/comparisons/volume/sun.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Sun_(1911).jpg",
+      "credit": "Edvard Munch · Wikimedia Commons · Public Domain",
+      "aliases": [
+        "太阳",
+        "The Sun",
+        "Solen"
+      ],
+      "look": [
+        "从水面正中的一道反光往上看，光线到了两边的岩石上，还沿同一个方向走吗？",
+        "Start at the reflection in the middle of the water. Do the rays keep that direction as they cross the rocks on either side?"
+      ],
+      "related": false
+    }
+  ],
+  "matisse": [
+    {
+      "title": [
+        "游泳池",
+        "The Swimming Pool"
+      ],
+      "image": "https://www.moma.org/media/W1siZiIsIjI5MjQ1NiJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=00ca3848338da1de",
+      "source": "https://www.moma.org/collection/works/79462",
+      "credit": "MoMA · www.moma.org · © Succession H. Matisse",
+      "aliases": [
+        "游泳池剪纸",
+        "La Piscine"
+      ],
+      "look": [
+        "挑一条蓝色的手臂，沿着它往外走一圈，看看旁边那片白也被剪出了什么形状。",
+        "Trace the edge of one blue arm, then look at the shape it gives the patch of white beside it."
+      ],
+      "related": true
+    },
+    {
+      "title": [
+        "大洋洲的回忆",
+        "Memory of Oceania"
+      ],
+      "image": "https://www.moma.org/media/W1siZiIsIjI3OTI5MiJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=461a93c31f3adabb",
+      "source": "https://www.moma.org/collection/works/79187",
+      "credit": "MoMA · www.moma.org · © Succession H. Matisse",
+      "aliases": [
+        "大洋洲的记忆",
+        "Souvenir d’Océanie"
+      ],
+      "look": [
+        "找两块靠得很近的剪纸，想象把一块往旁边挪一点，那道白缝会先在哪里合上？",
+        "Choose two nearby cutouts. If you slid one sideways, where would the white gap between them close first?"
+      ],
+      "related": true
+    },
+    {
+      "title": [
+        "背 I",
+        "The Back (I)"
+      ],
+      "image": "https://www.moma.org/media/W1siZiIsIjE4NDI5OCJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=9dba69037cd99f19",
+      "source": "https://www.moma.org/collection/works/80762",
+      "credit": "MoMA · www.moma.org · © Succession H. Matisse",
+      "aliases": [
+        "背",
+        "背部",
+        "背 I",
+        "背部 I",
+        "The Back",
+        "The Back I",
+        "Back I",
+        "Le Dos"
+      ],
+      "look": [
+        "沿肩胛骨摸索到腰间，看看脊背两旁的起伏到了哪里才和底板连成一片。",
+        "Follow the shoulder blades down to the waist. Where do the forms on either side of the spine merge with the slab?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "舞蹈（巴恩斯壁画）",
+        "The Dance (Barnes mural)"
+      ],
+      "image": "https://d2r83x5xt28klo.cloudfront.net/6967_nL58k9aYdrlA2Hjj_n.jpg",
+      "source": "https://collection.barnesfoundation.org/objects/6967/The-Dance/",
+      "credit": "Barnes Foundation · © Succession H. Matisse",
+      "aliases": [
+        "舞蹈",
+        "The Dance",
+        "La Danse",
+        "Barnes mural"
+      ],
+      "look": [
+        "顺着三段拱顶看过去，舞者的手脚在哪里被墙沿截住，又在哪里接上了下一步？",
+        "Follow the three arches. Where does a limb stop at the edge of a wall, and where does another dancer carry the step on?"
+      ],
+      "related": false
+    }
+  ],
+  "rodin": [
+    {
+      "title": [
+        "行走的人",
+        "The Walking Man"
+      ],
+      "image": "assets/library/western-archive/aic_69852.jpg",
+      "source": "https://www.artic.edu/artworks/69852",
+      "credit": "Art Institute of Chicago · Public Domain",
+      "aliases": [
+        "行走者",
+        "行走的男人",
+        "L’Homme qui marche",
+        "Walking Man"
+      ],
+      "look": [
+        "先看两脚都踩着底座，再沿两条腿看到扭转的腰，究竟是哪一处让你觉得下一步要迈出来了？",
+        "Both feet rest on the base. Follow the legs up to the turning waist. Where does the next step seem to begin?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "大教堂（青铜版）",
+        "The Cathedral (bronze cast)"
+      ],
+      "image": "assets/inside/comparisons/volume/cathedral.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:85_La_catedral.jpg",
+      "credit": "Museo Soumaya · CC BY-SA 4.0",
+      "aliases": [
+        "教堂",
+        "La Cathédrale",
+        "大教堂",
+        "The Cathedral"
+      ],
+      "look": [
+        "沿两只右手的内侧从手腕看到指尖，中间的空隙像怎样的一道拱？",
+        "Trace the inside of the two right hands from wrist to fingertip. What sort of arch does the air between them make?"
+      ],
+      "related": true
+    },
+    {
+      "title": [
+        "地狱之门",
+        "The Gates of Hell"
+      ],
+      "image": "assets/inside/comparisons/volume/gates.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:La_puerta_del_Infierno_de_Rodin_del_museo_Soumaya_(con_fondo_negro).jpg",
+      "credit": "Jahuey · Museo Soumaya · CC BY-SA 4.0",
+      "aliases": [
+        "地狱门",
+        "La Porte de l’Enfer",
+        "Gates of Hell"
+      ],
+      "look": [
+        "从门顶低头的坐像往下找，哪几个人的身体几乎探出门板，哪几个还陷在门里？",
+        "Look down from the seated figure above the doors. Which bodies almost break free of the panels, and which still sink into them?"
+      ],
+      "related": false,
+      "additional": [
+        {
+          "title": [
+            "逝去的爱",
+            "Fugitive Love"
+          ],
+          "image": "https://collections-images.lacma.org/images/33423/33423-2-primary.webp",
+          "source": "https://collections.lacma.org/object/33423",
+          "credit": "Los Angeles County Museum of Art · Musée Rodin 10/12",
+          "aliases": [
+            "Fugit Amor",
+            "逃逸的爱",
+            "逃逝的爱"
+          ],
+          "look": [
+            "看伸到头后的手臂和贴在身下的另一具身体，哪一处还连着，哪一处已经往相反方向去了？",
+            "Follow the raised arm back over the head to the second body underneath. Where do they touch, and where do they pull apart?"
+          ],
+          "related": false
+        },
+        {
+          "title": [
+            "浪子",
+            "The Prodigal Son"
+          ],
+          "image": "assets/inside/comparisons/volume/prodigal.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Auguste_Rodin-The_Prodigal_Son-Legion_of_Honor-San_Francisco.jpg",
+          "credit": "Yair-haklai · Legion of Honor · CC BY-SA 3.0",
+          "aliases": [
+            "浪子回头",
+            "Prodigal Son",
+            "L’Enfant prodigue"
+          ],
+          "look": [
+            "顺着跪下的双膝看到举起的两臂，手里空无一物，这个姿势让你觉得他在向谁伸手？",
+            "Follow the bent knees up to the raised arms. With his hands empty, who do you imagine he is reaching for?"
+          ],
+          "related": false
+        }
+      ]
+    },
+    {
+      "title": [
+        "思想者",
+        "The Thinker"
+      ],
+      "image": "assets/inside/comparisons/volume/thinker.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Le_Penseur_by_Rodin_(Kunsthalle_Bielefeld)_2014-04-10.JPG",
+      "credit": "Kaisching · Kunsthalle Bielefeld · CC BY-SA 4.0",
+      "aliases": [
+        "沉思者",
+        "Le Penseur"
+      ],
+      "look": [
+        "沿着托住下颌的右臂找到左膝，看看身体为了把重量送到对侧，腰背拧了多远。",
+        "Trace the right arm from chin to left knee. How far must the back turn to carry weight across the body?"
+      ],
+      "related": false
+    }
+  ],
+  "claudel": [
+    {
+      "title": [
+        "华尔兹",
+        "The Waltz"
+      ],
+      "image": "assets/inside/comparisons/volume/waltz.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:La_Valse.jpg",
+      "credit": "Scott Lanphere · CC BY-SA 4.0",
+      "aliases": [
+        "华尔兹舞曲",
+        "La Valse",
+        "The Waltzers"
+      ],
+      "look": [
+        "从两人贴近的头部向下看，裙褶甩到髋部外面多远，才把身体将要倾倒的势头接住？",
+        "Look down from the dancers’ touching heads. How far does the skirt swing beyond the hip to catch their tilt?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "成熟的年龄（第二版）",
+        "The Age of Maturity (second version)"
+      ],
+      "image": "assets/inside/comparisons/volume/maturity.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:L%C3%A2ge_mur_(Mus%C3%A9e_Rodin)_(4921654776).jpg",
+      "credit": "Jean-Pierre Dalbéra · Musée Rodin · CC BY 2.0",
+      "aliases": [
+        "成熟的年龄",
+        "成熟的年代",
+        "成年",
+        "The Age of Maturity",
+        "The Mature Age",
+        "L’Âge mûr",
+        "L'Âge mûr"
+      ],
+      "look": [
+        "留意跪地女子的指尖和男人的手之间那点空隙，再看他另一边的肩已经被谁带走了。",
+        "Find the gap between the kneeling woman’s fingertips and the man’s hand. Who is already drawing his other shoulder away?"
+      ],
+      "related": false,
+      "additional": [
+        {
+          "title": [
+            "成熟的年龄（第一版）",
+            "The Age of Maturity (first version)"
+          ],
+          "image": "assets/inside/comparisons/volume/age-first.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Camille_Claudel.-_L%E2%80%99%C3%82ge_m%C3%BBr_ou_La_Destin%C3%A9e,_1899,_bronze_(2).jpg",
+          "credit": "La Piscine, Roubaix · Pierre André, CC BY-SA 4.0",
+          "aliases": [
+            "成熟的年龄第一版",
+            "第一版成熟的年龄",
+            "L’Âge mûr, première version",
+            "The Mature Age (first version)"
+          ],
+          "look": [
+            "从跪地女子抱紧的手往左看，一直看到男人搭在另一人肩上的手臂，这三个人在哪里连成了一体？",
+            "Trace the kneeling woman’s grip all the way to the man’s arm across the other figure’s shoulders. How do those two contacts bind the group?"
+          ],
+          "related": false
+        }
+      ]
+    },
+    {
+      "title": [
+        "闲谈",
+        "The Gossips"
+      ],
+      "image": "assets/inside/comparisons/volume/gossips.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Camille_Claudel,_Les_causeuses.jpg",
+      "credit": "Draganapopovic · Musée Rodin · CC0",
+      "aliases": [
+        "窃窃私语",
+        "闲聊",
+        "Les Causeuses",
+        "Les Bavardes",
+        "Women Chatting"
+      ],
+      "look": [
+        "从屏风敞开的这边看，顺着几个人前倾的方向找，谁在说，谁在听？",
+        "Look in from the open side of the screen. Follow the lean of each body. Who is speaking, and who is listening?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "浪",
+        "The Wave"
+      ],
+      "image": "assets/inside/comparisons/volume/wave.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:L62_-_Mus%C3%A9e_Rodin_-_Camile_Claudel_-_La_Vague.JPG",
+      "credit": "Lomita · Musée Rodin · CC BY-SA 3.0",
+      "aliases": [
+        "海浪",
+        "波浪",
+        "La Vague",
+        "The Bathers"
+      ],
+      "look": [
+        "从卷起的浪尖看到下方弯曲的膝盖，浪还悬着，身体已经在做什么准备？",
+        "Look from the curling crest to the bent knees below. What are the bodies preparing for while the wave still hangs overhead?"
+      ],
+      "related": false
+    }
+  ],
+  "moore": [
+    {
+      "title": [
+        "象头骨（第十九幅）",
+        "Elephant Skull, Plate XIX"
+      ],
+      "image": "",
+      "source": "https://collection.britishcouncil.org/document/elephant-skull-plate-xix/6495b28d49951dc1fb895107",
+      "credit": "British Council Collection · © The Henry Moore Foundation",
+      "aliases": [
+        "象头骨",
+        "象头骨组画",
+        "Elephant Skull",
+        "Elephant Skull Plate XIX"
+      ],
+      "look": [
+        "试着把象头骨的名字遮住，看交叠的细线在哪里围出深坑，又在哪里鼓成一道山脊。",
+        "Set the title aside. Where do the fine overlapping lines hollow out a pit, and where do they swell into a ridge?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "冬日避难所里的妇女",
+        "Women in Shelter in Winter"
+      ],
+      "image": "https://d1hhug17qm51in.cloudfront.net/www-media/2026/08/12210441/91.174_01_b02-web.jpg",
+      "source": "https://www.sfmoma.org/artwork/91.174/",
+      "credit": "SFMOMA · www.sfmoma.org · © The Henry Moore Foundation, DACS",
+      "aliases": [
+        "冬天避难所里的女人",
+        "Women in Shelter in Winter, 1941"
+      ],
+      "look": [
+        "先看两边膝头的褶皱怎样绕着腿转，再看两排膝盖之间的暗处，你觉得自己能从中间穿过去吗？",
+        "Follow the folds around the women’s knees. Look at the dark space between the two rows. Could you walk through it?"
+      ],
+      "related": true
+    },
+    {
+      "title": [
+        "家庭群像（1945）",
+        "Family Group (1945)"
+      ],
+      "image": "",
+      "source": "https://henry-moore.org/audio-descriptions/henry-moore-family-group-1945/",
+      "credit": "© The Henry Moore Foundation",
+      "aliases": [
+        "家庭群像",
+        "家庭组合",
+        "Family Group"
+      ],
+      "look": [
+        "把两位大人的胳膊连成一个圈，看看孩子的头和伸出去的小臂怎样打破了这个圈的对称。",
+        "Trace a ring around the adults’ arms. Where do the child’s head and outstretched arm upset the symmetry?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "斜倚的人体（林肯中心）",
+        "Reclining Figure (Lincoln Center)"
+      ],
+      "image": "assets/inside/comparisons/volume/reclining.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Reclining_Figure_(Lincoln_Center),_1.jpg",
+      "credit": "Yinglong999 · CC BY-SA 4.0",
+      "aliases": [
+        "斜倚的人体",
+        "斜倚人体",
+        "Reclining Figure",
+        "Reclining Figure: Lincoln Center",
+        "Reclining Figure Lincoln Center"
+      ],
+      "look": [
+        "让目光从右边斜撑的躯干跨到左边弯起的腿，水池和远处的建筑怎样填进两段之间？",
+        "Travel from the propped-up torso on the right to the bent legs on the left. How do the pool and the building fill the space between them?"
+      ],
+      "related": false
+    }
+  ],
+  "hamada": [
+    {
+      "title": [
+        "铁绘花瓶（益子陶艺美术馆藏）",
+        "Vase with Iron-Painted Decoration (Mashiko)"
+      ],
+      "image": "https://www.mashiko-museum.jp/exhibitions/collection/hamada/images/04.jpg",
+      "source": "https://www.mashiko-museum.jp/exhibitions/collection/hamada/04.html",
+      "credit": "Mashiko Museum of Ceramic Art · Shōji Hamada",
+      "aliases": [
+        "铁绘花瓶",
+        "鉄絵花瓶",
+        "Vase with Iron Painted Decoration"
+      ],
+      "look": [
+        "从瓶肩下方斜伸的一枝看起，沿茎追到叶尖，笔锋在哪几次转弯时抬了起来？",
+        "Start with the branch running diagonally below the shoulder. Follow it to the leaf tips. At which turns did the brush lift?"
+      ],
+      "related": true
+    },
+    {
+      "title": [
+        "青釉黑白流绘大钵",
+        "Large Bowl with Black and White Trails over Blue Glaze"
+      ],
+      "image": "https://www.mashiko-museum.jp/exhibitions/collection/hamada/images/07.jpg",
+      "source": "https://www.mashiko-museum.jp/exhibitions/collection/hamada/07.html",
+      "credit": "Mashiko Museum of Ceramic Art · Shōji Hamada",
+      "aliases": [
+        "青釉黒白流描大鉢",
+        "青釉黑白流挂纹大钵"
+      ],
+      "look": [
+        "从钵底两道交叉的白釉往外看，釉痕爬上弧壁时，哪一道收得细，哪一道在黑釉旁聚成了一小滩？",
+        "Follow the two pale trails out from the crossing in the bowl. Where does one narrow on the sloping wall, and where does the other pool against the darker glaze?"
+      ],
+      "related": true
+    },
+    {
+      "title": [
+        "赤绘圆纹方瓶",
+        "Square Bottle with Red Enameled Round Design"
+      ],
+      "image": "",
+      "source": "https://mingeikan.or.jp/collection/hamada_12/",
+      "credit": "The Japan Folk Crafts Museum · Shōji Hamada",
+      "aliases": [
+        "红色圆纹方瓶",
+        "红圆纹方瓶",
+        "赤绘丸纹方瓶",
+        "Square Bottle with Red Roundels",
+        "赤絵丸文角瓶"
+      ],
+      "look": [
+        "在方瓶的两面各找一个圆，看看它们和斜纹换了什么位置，折角又让你先看见哪一个。",
+        "Find a circle on each face of the bottle. Where do the circles trade places with stripes as your eye turns the corner?"
+      ],
+      "related": false,
+      "additional": [
+        {
+          "title": [
+            "赤绘圆纹茶壶",
+            "Teapot with Red Enameled Round Design"
+          ],
+          "image": "",
+          "source": "https://mingeikan.or.jp/collection_series/hamada_shoji/?lang=en#:~:text=Teapot%20with%20red%20enameled%20round%20design",
+          "credit": "The Japan Folk Crafts Museum · Shōji Hamada",
+          "aliases": [
+            "红色圆纹茶壶",
+            "红圆纹茶壶",
+            "赤绘丸纹茶壶",
+            "Teapot with Red Roundels",
+            "赤絵丸文急須"
+          ],
+          "look": [
+            "把壶嘴和侧柄当作两端，看看圆纹在它们之间占了多少地方，再和方瓶的转角比一比。",
+            "Take the spout and side handle as endpoints. How much room do they leave for the circle compared with the corners of the bottle?"
+          ],
+          "related": false
+        }
+      ]
+    },
+    {
+      "title": [
+        "花瓶（1923）",
+        "Vase (1923)"
+      ],
+      "image": "https://www.mashiko-museum.jp/en/exhibitions/ex200628/images/01.jpg",
+      "source": "https://www.mashiko-museum.jp/en/exhibitions/ex200628/index.html",
+      "credit": "Aberystwyth University, School of Art Museum and Galleries · Mashiko Museum of Ceramic Art",
+      "aliases": [
+        "英国时期花瓶",
+        "1923 Vase"
+      ],
+      "look": [
+        "这件英国时期的花瓶看不到底款，若只凭形状认它，你会记住小口、饱满的肩，还是收得很快的下腹？",
+        "The base of this early British vase is out of view. Would you recognise it by its narrow mouth, full shoulders or sharply tapering body?"
+      ],
+      "related": true
+    }
+  ],
+  "shenzhou": [
+    {
+      "title": [
+        "庐山高",
+        "Lofty Mount Lu"
+      ],
+      "image": "assets/inside/comparisons/volume/mount-lu.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Lofty_Mt.Lu_by_Shen_Zhou.jpg",
+      "credit": "國立故宮博物院，台北 · Wikimedia Commons · Public Domain",
+      "aliases": [
+        "庐山高图",
+        "廬山高",
+        "Lofty Mt. Lu",
+        "Mount Lu Rising High"
+      ],
+      "look": [
+        "沿瀑布往下找山脚的那个人，再以他的身高为尺，试着量回山顶。",
+        "Follow the falls down to the tiny figure at the foot of the mountain. Use his height to measure the climb back to the summit."
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "秋林闲钓图",
+        "Silent Fisherman in an Autumn Wood"
+      ],
+      "image": "assets/library/asian-archive/met_45682.jpg",
+      "source": "https://www.metmuseum.org/art/collection/search/45682",
+      "credit": "The Metropolitan Museum of Art · Open Access",
+      "aliases": [
+        "秋林闲钓",
+        "秋林閒釣圖",
+        "A Silent Fisherman in an Autumn Wood"
+      ],
+      "look": [
+        "跟着钓竿看到竿梢，往水里找一找，你的眼睛是不是替这个人补了一根线？",
+        "Trace the rod to its tip and look down into the water. Did your eye supply a fishing line?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "溪山秋色图（局部）",
+        "Autumn Colors among Streams and Mountains (detail)"
+      ],
+      "image": "assets/library/asian-archive/met_45683.jpg",
+      "source": "https://www.metmuseum.org/art/collection/search/45683",
+      "credit": "The Metropolitan Museum of Art · Open Access",
+      "aliases": [
+        "溪山秋色图",
+        "溪山秋色",
+        "Autumn Colors among Streams and Mountains",
+        "Autumn Colours among Streams and Mountains"
+      ],
+      "look": [
+        "在这一段山坡上选几笔，看看哪几笔折一下就停，哪几笔卷起来，和旁边的线缠在一起。",
+        "Choose a few marks on a slope in this section. Which turn once and stop, and which curl into the marks beside them?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "秋林闲钓图",
+        "Silent Fisherman in an Autumn Wood"
+      ],
+      "image": "assets/library/asian-archive/met_45682.jpg",
+      "source": "https://www.metmuseum.org/art/collection/search/45682",
+      "credit": "The Metropolitan Museum of Art · Open Access",
+      "aliases": [
+        "秋林闲钓",
+        "秋林閒釣圖",
+        "A Silent Fisherman in an Autumn Wood"
+      ],
+      "look": [
+        "试着从近处几棵树的缝隙往远处看，穿过哪一个空当，目光又会绕回钓鱼人身上？",
+        "Look for a view into the distance between the trunks. Which gap leads your eye back to the seated fisherman?"
+      ],
+      "related": false
+    }
+  ],
+  "shitao": [
+    {
+      "title": [
+        "山水扇页",
+        "Landscape (fan leaf)"
+      ],
+      "image": "assets/library/asian-archive/met_49175.jpg",
+      "source": "https://www.metmuseum.org/art/collection/search/49175",
+      "credit": "The Metropolitan Museum of Art · Open Access",
+      "aliases": [
+        "山水扇",
+        "山水图扇页",
+        "Landscape Fan",
+        "Landscape, fan"
+      ],
+      "look": [
+        "让视线沿扇面弧线走一遍，再跟着山脊起伏走一遍，哪几处像是一口气带过去的？",
+        "Follow the curve of the fan, then the rise and fall of the ridge. Which stretches feel like a single sweep?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "寻僊山水图（册页）",
+        "Landscapes (album leaf)"
+      ],
+      "image": "assets/library/asian-archive/met_49179.jpg",
+      "source": "https://www.metmuseum.org/art/collection/search/49179",
+      "credit": "The Metropolitan Museum of Art · Open Access",
+      "aliases": [
+        "寻僊山水图",
+        "寻仙山水图",
+        "寻仙山水图册",
+        "寻僊山水图册",
+        "Landscapes"
+      ],
+      "look": [
+        "从水上的小舟望向岸边屋舍，若要上岸住一晚，你会把船停在哪里？",
+        "Look from the small boats to the houses on shore. Where would you moor if you were spending the night?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "归棹（兰花与题诗）",
+        "Returning Home (orchids and poem)"
+      ],
+      "image": "assets/inside/comparisons/volume/returning-home.jpg",
+      "source": "https://www.metmuseum.org/art/collection/search/49173",
+      "credit": "The Metropolitan Museum of Art · Open Access",
+      "aliases": [
+        "归棹",
+        "归棹图",
+        "歸棹",
+        "Returning Home"
+      ],
+      "look": [
+        "先看左页题诗里的「蘭」字，再看右边兰花的尖瓣，笔锋是怎样从重按到轻轻提起的？",
+        "Find the character 蘭 for orchid in the rightmost column of the poem. Where do the strokes taper like the tips of petals on the facing page?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "山水人物图",
+        "Landscape with Solitary Figure"
+      ],
+      "image": "assets/library/asian-archive/met_49171.jpg",
+      "source": "https://www.metmuseum.org/art/collection/search/49171",
+      "credit": "The Metropolitan Museum of Art · Open Access",
+      "aliases": [
+        "山水人物",
+        "Landscape with a Solitary Figure"
+      ],
+      "look": [
+        "找到背身的小人，再贴着他的肩去看旁边山石，原先细利的一根线在哪里变得毛涩？",
+        "Find the figure facing away. Move from the shoulder to the rock beside it. Where does the fine edge give way to the drag of a dry brush?"
+      ],
+      "related": false
+    }
+  ],
+  "badashanren": [
+    {
+      "title": [
+        "鱼石图",
+        "Fish and Rocks"
+      ],
+      "image": "assets/library/asian-archive/met_41491.jpg",
+      "source": "https://www.metmuseum.org/art/collection/search/41491",
+      "credit": "The Metropolitan Museum of Art · Open Access",
+      "aliases": [
+        "鱼石",
+        "魚石圖",
+        "Fish and Rock"
+      ],
+      "look": [
+        "先用手挡住小鱼，看看两块石头之间还像不像水，再松开手看水往哪里流。",
+        "Cover the fish. Does the gap between the rocks still look like water? Uncover them and see which way it flows."
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "莲塘戏禽图（手卷）",
+        "Birds in a Lotus Pond (handscroll)"
+      ],
+      "image": "assets/inside/comparisons/volume/lotus-scroll.jpg",
+      "source": "https://www.metmuseum.org/art/collection/search/49143",
+      "credit": "The Metropolitan Museum of Art · Open Access",
+      "aliases": [
+        "莲塘戏禽图",
+        "莲塘戏禽",
+        "蓮塘戲禽圖",
+        "Birds in a Lotus Pond"
+      ],
+      "look": [
+        "比一比浓墨的残荷和只勾出边的大石，假如把它们搁在秤上，你觉得哪一头会沉下去？",
+        "Weigh the dark lotus leaves against the outlined rock in your mind. Which end of the scale would drop?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "莲塘戏禽图（局部）",
+        "Birds in a Lotus Pond (detail)"
+      ],
+      "image": "assets/library/asian-archive/met_49143.jpg",
+      "source": "https://www.metmuseum.org/art/collection/search/49143",
+      "credit": "The Metropolitan Museum of Art · Open Access",
+      "aliases": [
+        "莲塘戏禽图",
+        "莲塘戏禽",
+        "蓮塘戲禽圖",
+        "Birds in a Lotus Pond"
+      ],
+      "look": [
+        "找那只仰倒的小鸟，先看张开的嘴，再看它身旁的鸟，哪一个细节让你改变了猜想？",
+        "Find the bird tipped onto its back. Look at its open beak, then at the bird nearby. Which detail changes your guess about what happened?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "山水图（册页）",
+        "Landscape Album (leaf)"
+      ],
+      "image": "assets/library/asian-archive/met_49145.jpg",
+      "source": "https://www.metmuseum.org/art/collection/search/49145",
+      "credit": "The Metropolitan Museum of Art · Open Access",
+      "aliases": [
+        "山水图",
+        "山水图册",
+        "山水册",
+        "Landscape Album"
+      ],
+      "look": [
+        "从近处往远处数一数那些浑圆的石块，哪两块只靠一点遮挡就分出了前后？",
+        "Count the rounded rocks from front to back. Which two need just a sliver of overlap to suggest depth?"
+      ],
+      "related": false
+    }
+  ],
+  "dongqichang": [
+    {
+      "title": [
+        "仿倪瓒山水图",
+        "Landscape with Trees in the Manner of Ni Zan"
+      ],
+      "image": "assets/library/asian-archive/met_48953.jpg",
+      "source": "https://www.metmuseum.org/art/collection/search/48953",
+      "credit": "The Metropolitan Museum of Art · Open Access",
+      "aliases": [
+        "仿倪瓒山水",
+        "仿倪山水图",
+        "Landscape in the Manner of Ni Zan"
+      ],
+      "look": [
+        "先看树丛和远山之间有多空，再靠近看坡上的细线怎样一绺绺垂下，像拆开的麻绳。",
+        "Take in the open space between the trees and distant hills, then notice how the slope breaks into fine strands like loosened hemp."
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "荆溪招隐图",
+        "Invitation to Reclusion at Jingxi"
+      ],
+      "image": "assets/library/asian-archive/met_41479.jpg",
+      "source": "https://www.metmuseum.org/art/collection/search/41479",
+      "credit": "The Metropolitan Museum of Art · Open Access",
+      "aliases": [
+        "荆溪招隐",
+        "荊溪招隱圖",
+        "Invitation to Reclusion in Jingxi"
+      ],
+      "look": [
+        "沿右边层层接上的坡脚往左追，哪一处忽然接不上了，让你得重新判断屋子有多远？",
+        "Follow the linked slopes from right to left. Where does the ground break off and make you judge the distance to the houses again?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "山水诗画（册页）",
+        "Landscapes and Poems (album leaf)"
+      ],
+      "image": "assets/library/asian-archive/met_41480.jpg",
+      "source": "https://www.metmuseum.org/art/collection/search/41480",
+      "credit": "The Metropolitan Museum of Art · Open Access",
+      "aliases": [
+        "山水诗画",
+        "山水诗画册",
+        "山水诗画图册",
+        "Landscapes and Poems"
+      ],
+      "look": [
+        "在山石边找一小块没落墨的纸，再看远处的水面，纸本身的暖意留在了哪里？",
+        "Find a patch of untouched paper beside the rocks, then look at the distant water. Where does the warmth of the paper come through?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "山水图（册页）",
+        "Landscapes after Old Masters (album leaf)"
+      ],
+      "image": "assets/library/asian-archive/met_48950.jpg",
+      "source": "https://www.metmuseum.org/art/collection/search/48950",
+      "credit": "The Metropolitan Museum of Art · Open Access",
+      "aliases": [
+        "山水图",
+        "山水图册",
+        "仿古山水册",
+        "Landscapes after Old Masters"
+      ],
+      "look": [
+        "循着坡石的外沿，看笔锋在哪里平着走，在哪里像折起一条带子那样突然拐弯。",
+        "Trace the rock edges. Where does the brush travel level, and where does it turn as sharply as a folded ribbon?"
+      ],
+      "related": false
+    }
+  ]
+}

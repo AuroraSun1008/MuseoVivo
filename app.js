@@ -74,7 +74,10 @@ function restore(kind,base,max){
 }
 const groups={walk:restore('walk',['vangogh','kusama'],5),table:restore('table',['cassatt','monet'],3)};
 let chosen=groups.walk;
-function party(id){return id==='salon'?groups.table:groups.walk}
+function party(id){
+ if(id==='vermeer'&&looking.preview)return ['vangogh','kusama'];
+ return id==='salon'?groups.table:groups.walk;
+}
 let tourLog=new Map(),rosterReturn='',sketched=false,served=false,lockEffect=false;
 const selectedCount=()=>experience==='walk'?5:3;
 
@@ -288,8 +291,8 @@ function render(){
  salon();refreshChats();recap();measure();inside.reconnect();
 }
 function keyOf(id,n=point[id]??0){const spot=n===3?ART[id]?.spots[3]:null;return [id,n,...(spot?[spot.x,spot.y]:[]),...party(id)].join('/')}
-function getThread(id){
- const k=keyOf(id);
+function getThread(id,n=point[id]??0){
+ const k=keyOf(id,n);
  if(!threads.has(k)) threads.set(k,{lines:[],busy:false,draft:'',error:''});
  const th=threads.get(k),visit=artistDialogue.round(id);
  // Preserve a visitor's actual conversation, including its original opening.
@@ -308,16 +311,21 @@ function initialLines(id){
  if(id==='salon') return [];
  const th=getThread(id);
  if(th.opening&&th.lines.length)return th.opening;
+ if(th.demo!==undefined&&th.demo===th.visit&&artistDialogue.pearlPair(id,point[id],party(id)))return artistDialogue.pearlLines(0);
  if(th.guides?.[lang])return th.guides[lang];
  const s=ART[id].spots[point[id]];
+ const discussion=looking.conversation(id,point[id],party(id));
+ if(discussion)return discussion;
  if(ART[id].objectKind)return objectVoices.exchange(id,s,point[id],party(id));
- return artistDialogue.tour(id,s,point[id],party(id),speaker=>remark(id,s,point[id],speaker));
+ const guests=party(id);
+ const rows=artistDialogue.tour(id,s,point[id],guests,speaker=>remark(id,s,point[id],speaker));
+ return looking.written(id,point[id],guests,rows);
 }
-function lineHtml(line,idx){
+function lineHtml(line,idx,id){
  const user=line.speaker==='user';
  return `<div class="line ${user?'user':''}" style="--i:${idx}">${user?'':face(line.speaker)}
  <div>${user?(line.to?`<b>${t('问','To')} ${l(PEOPLE[line.to].name)}</b>`:''):`<div class="line-by"><b>${l(PEOPLE[line.speaker].name)}</b>${sentenceButton(idx)}</div>`}
- <p>${esc(line.text)}</p></div></div>`;
+ <p>${esc(line.text)}</p>${looking.inline(line,id,point[id]??0)}</div></div>`;
 }
 function mode(){
  $$('[data-chat]').forEach(box=>{
@@ -338,7 +346,7 @@ function displayChat(id,scrollEnd=false){
  if(id!=='salon')$('.question',box.closest('.study')).textContent=detailPrompt(id);
  $('.notice',box).textContent=vision.statusText(id,th);
  const empty=`<div class="empty">${icon('star')}<p>${t('同行者都已入座。','Everyone is here.')}</p>${t('从桌上挑一件东西，开启谈话。','Choose something on the table to start a conversation.')}</div>`;
- log.innerHTML=(lines.length ? lines.map(lineHtml).join('') : (id==='salon'?empty:''))
+ log.innerHTML=(lines.length ? lines.map((line,i)=>lineHtml(line,i,id)).join('') : (id==='salon'?empty:''))
   +(th.busy||waiting?`<div class="typing">${l(PEOPLE[th.busy||waiting].name)} ${t('正在想','is thinking')}<span>···</span></div>`:'')
   +(th.error?`<p class="error">${esc(th.error)}</p>`:'');
  for(const b of $$('[data-sentence]',log))window.quoteJournal?.mark(b,id,lines[+b.dataset.sentence]);
@@ -366,15 +374,15 @@ async function status(){
  await vision.ready;mode();startNear();
 }
 
-function detail(id,n){
+function detail(id,n,automatic=false,followAI=false){
  const study=$('#work-'+id);point[id]=n;
- if(inside.active&&inside.id===id){curator.viewed(id);window.renderClueShelf()}
+ if(!automatic&&inside.active&&inside.id===id){curator.viewed(id);window.renderClueShelf()}
  const s=ART[id].spots[n];$('.question',study).textContent=l(s.question);
  $$('[data-detail]',study).forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.n===n)));
- displayChat(id);beginGuide(id);
+ displayChat(id);
+ if(!automatic||followAI)beginGuide(id,followAI);
 }
 
-let topicTimer;
 function topic(n){
  const th=getThread('salon');
  if(th.busy){toast(t('等对方说完再问吧。','Please wait for the reply.'));return}
@@ -473,13 +481,14 @@ function panel(title,html){
  if(!drawer.open)drawer.showModal();
 }
 function journal(tab){
- const entries=notes.length?
+ if(!tab&&looking.journal())tab="entries";
+ const entries=looking.journal()+(notes.length?
  `<p>${t('仅保存在当前浏览器。','Saved only in this browser.')} ${t('对白均为虚构。','Conversations are fictional.')}</p><button class="text-btn export">${t('下载全部对话','Download conversations')}${icon('down')}</button>`+
  notes.map((n,i)=>`<details class="entry" ${i===0?'open':''}>
  <summary><img src="${esc(n.id==='salon'?'assets/scene/salon.webp':window.workshelf?.thumb(n.id)||'assets/scene/emblem.svg')}" alt=""><span>${esc(n.title)}<small>${esc(n.question||n.lines[0].text)}</small></span></summary>
  ${n.lines.map(m=>`<p><b>${esc(m.name)}</b> ${esc(m.text)}</p>`).join('')}
  <button class="sub-btn" data-remove="${i}">${t('移除这条手记','Remove entry')}</button></details>`).join('')
- :`<div class="empty">${icon('save')}<p>${t('还没有保存整段对话。','No saved conversations yet.')}</p>${t('在作品或会客厅旁点书签，就能留下那段对话。','Select a bookmark beside a work or in the salon to keep a conversation.')}</div>${goBtn('collection',t('去看展','Visit the gallery')+arrow,'ts-button')}`;
+ :`<div class="empty">${icon('save')}<p>${t('还没有保存整段对话。','No saved conversations yet.')}</p>${t('在作品或会客厅旁点书签，就能留下那段对话。','Select a bookmark beside a work or in the salon to keep a conversation.')}</div>${goBtn('collection',t('去看展','Visit the gallery')+arrow,'ts-button')}`);
  if(window.quoteJournal)return window.quoteJournal.open(tab,entries);
  panel(t('漫游手记','My journal'),entries);
 }
@@ -735,7 +744,7 @@ function showProfile(id,fromRoster){
  <h4>${t('角色口吻示例 · 虚构','An imagined voice')}</h4><p>${l(b.reading)}</p></div>
  <button class="ts-button" id="invite">${!fromRoster||chosen.includes(id)?t('已邀请，返回','Back to the group'):t('邀请同行','Invite to the tour')}${arrow}</button>`);
  const section=$('#artist-study');
- artistDialogue.ready.then(()=>{
+ Promise.all([artistDialogue.ready,looking.ready]).then(()=>{
   const html=artistDialogue.profile(id);
   if(section.isConnected&&html)section.innerHTML=html;
  });
@@ -746,7 +755,8 @@ function startNear(){
  if((live||vision.configured)&&inside.active)beginGuide(inside.id);
 }
 async function beginGuide(id,manual=false){
- if(publicGuide&&!manual)return;
+ if(!manual&&(publicGuide||artistDialogue.pearlPair(id,point[id],party(id))))return;
+ if(manual)delete getThread(id).demo;
  await vision.ready;
  if(!ART[id]||!inside.active||inside.id!==id)return;
  const th=getThread(id),lng=lang,key=keyOf(id),speakers=party(id).slice(),s=ART[id].spots[point[id]];

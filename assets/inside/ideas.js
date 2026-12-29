@@ -105,7 +105,8 @@
      result.textContent=i?t('1917 年，独立艺术家协会也没有展出《泉》。随后《盲人》刊登了这张照片。杂志能成为另一种展厅吗？','The Society of Independent Artists also kept Fountain off view in 1917. The Blind Man printed this photograph. Can a magazine be a gallery?'):
        t('1917 年，独立艺术家协会没有展出《泉》。你愿意展出的是瓷器本身、杜尚的选择，还是两者之间的争论？','The Society of Independent Artists kept Fountain off view in 1917. What would you exhibit today — the object, the choice or the dispute?');
    };
-   card.refreshDecision();
+   if(typeof curator==='undefined')document.addEventListener('DOMContentLoaded',card.refreshDecision,{once:true});
+   else card.refreshDecision();
    choices.forEach((button,i)=>button.onclick=()=>{
      curator.choose('dada_fountain',!i);
      if(!motion.matches)stamp.animate([{opacity:0,transform:'rotate(-19deg) scale(2.5)'},{opacity:1,transform:'rotate(-11deg) scale(.87)',offset:.74},{transform:'rotate(-11deg) scale(1)'}],{duration:320});

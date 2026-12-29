@@ -592,7 +592,9 @@ window.workshelf={personalReady,badges,get,catalog:()=>catalog,library:()=>catal
  anchor:()=>active==='collection'?byId(activeZone):null,
  resume:()=>{if(!bookmark)return false;const key=bookmark;bookmark='';jumpTo(key);return true},
  thumb:id=>get(id)?.thumb||(/^(aic|met)_\d+$/.test(id)?'/api/collection-image?size=thumb&id='+id:'')};
-catalog.then(()=>{
+// A deep link can arrive before the later deferred scripts (including curator).
+const interfaceReady=new Promise(done=>document.addEventListener('DOMContentLoaded',done,{once:true}));
+Promise.all([catalog,interfaceReady]).then(()=>{
  render();measure();
  const query=new URLSearchParams(location.search);
  const hash=location.hash.slice(1);

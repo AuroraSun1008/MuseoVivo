@@ -74,7 +74,7 @@ const vision=(()=>{
    if(!permitted(id))throw Error('private');
    const drawing=id!=='salon',a=ART[id],spot=drawing?a.spots[point[id]]:null;
    const body={speakers,variation:drawing?(getThread(id).visit??artistDialogue.round(id)):artistDialogue.variation(id,!!question),lang:language?'en':'zh',kind:!drawing?'salon':personal(id)?'personal':'art',work:id,
-     permission:personal(id)&&grants.has(id),intro:!question,exchange:!question&&drawing&&speakers.length>1,question,history:history.slice(-14).map(({speaker,text})=>({speaker,text}))};
+     permission:personal(id)&&grants.has(id),intro:!question,duet:true,exchange:!question&&drawing&&speakers.length>1,question,history:history.slice(-14).map(({speaker,text})=>({speaker,text}))};
    const prior=drawing&&!question?priorStops(id,language,speakers):[];
    if(drawing&&!question){
      const previous=getThread(id).previous?.[language]||[];
@@ -132,7 +132,8 @@ const vision=(()=>{
    if(!response.ok||data.provider!=='openai'||!Array.isArray(data.lines))throw Error(data.problem||'network');
    if(body.route?.objectKind&&body.intro&&[data.caption,...data.lines.map(row=>row.text)].some(value=>
      /画面|色块|画布|笔触|色面|浅蓝|灰调|配色|色彩对比|\b(?:brushstrokes?|palette|canvas|color fields?|pale blue|tonal contrast)\b/i.test(value||'')))throw Error('object');
-   const order=body.exchange&&data.lines.length===speakers.length+1?[...speakers,speakers[0]]:speakers;
+   const order=body.exchange&&speakers.length===2&&data.lines.length===5?[...speakers,...speakers,speakers[0]]:
+     body.exchange&&data.lines.length===speakers.length+1?[...speakers,speakers[0]]:speakers;
    if(data.lines.length!==order.length||data.lines.some((r,i)=>r.speaker!==order[i]||typeof r.text!=='string'||!r.text))throw Error('incomplete');
    // Do not pay for another attempt or let a repeated opening displace the
    // written stop. The caller falls back to the point-specific dialogue.

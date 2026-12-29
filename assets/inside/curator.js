@@ -174,7 +174,7 @@ const curator=(()=>{
     return `<button data-clue="${esc(a.id)}" title="${title(m)}"><span>${cluePicture(m)}</span><div><b>${title(m)}</b><small>${detail}</small></div></button>`;
    }).join('')}</div>
    ${rows.length>2?`<button data-page="1" aria-label="${t('下一组作品','Next works')}">→</button>`:''}</div>`:''}
-  <p aria-live="polite"></p>`;
+  ${looking.salon()}<p aria-live="polite"></p>`;
   const rail=slot.querySelector('.clue-rail');
   if(rail&&!reset)rail.scrollLeft=offset;
   updateSelectionHint();

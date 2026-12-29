@@ -1,0 +1,894 @@
+{
+  "vangogh": [
+    {
+      "title": [
+        "织机前的织工",
+        "Loom with Weaver"
+      ],
+      "image": "assets/library/vangogh/vg30.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Weber_am_Webstuhl_%28von_vorn%29.jpeg",
+      "credit": "Kröller-Müller Museum · Public domain",
+      "aliases": [
+        "织工",
+        "织布机前的织工",
+        "Weaver at the Loom",
+        "Weaver Facing Front"
+      ],
+      "look": [
+        "先找出织工的头，再沿木架比一比，他伸手能碰到整部织机的哪些地方？",
+        "Find the weaver’s head among the beams. Trace how far his hands could reach across the loom."
+      ],
+      "related": true,
+      "additional": [
+        {
+          "title": [
+            "掘地的农人",
+            "Peasant Digging"
+          ],
+          "aliases": [
+            "挖地的农夫",
+            "掘地的农夫",
+            "Digging over Peasant"
+          ],
+          "image": "assets/library/vangogh/vg166.jpg",
+          "credit": "Kröller-Müller Museum · Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Bauer_beim_Umgraben1.jpeg",
+          "look": [
+            "顺着锹柄从他的一只手移到另一只手，想象握得再近一些，他还能这么用力地翻土吗？",
+            "Trace the handle from one hand to the other. If his hands moved closer together, how much earth could he turn?"
+          ],
+          "related": true
+        }
+      ]
+    },
+    {
+      "title": [
+        "卧室",
+        "The Bedroom"
+      ],
+      "image": "assets/library/vangogh/vg482.jpg",
+      "source": "https://www.vangoghmuseum.nl/en/collection/s0047V1962",
+      "credit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · Public domain",
+      "aliases": [
+        "在阿尔的卧室",
+        "阿尔勒的卧室",
+        "阿尔的卧室",
+        "梵高的卧室",
+        "Bedroom in Arles",
+        "Van Gogh’s Bedroom in Arles"
+      ],
+      "look": [
+        "看床脚和旁边的椅腿，地板上几乎没有投影，你还觉得它们隔得很远吗？",
+        "Compare the foot of the bed with the chair legs. With so little shadow on the floor, how far apart do they seem?"
+      ],
+      "related": false,
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_De_slaapkamer_-_Google_Art_Project.jpg"
+    },
+    {
+      "title": [
+        "播种者",
+        "The Sower"
+      ],
+      "image": "assets/library/vangogh/vg451.jpg",
+      "source": "https://www.vangoghmuseum.nl/en/collection/s0029V1962",
+      "credit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · Public domain",
+      "aliases": [
+        "播种人",
+        "撒种者",
+        "阿尔的播种者",
+        "Sower",
+        "Sower at Arles"
+      ],
+      "look": [
+        "遮住播种人头顶那轮大太阳，再松开手，他低着头向前走的姿势有什么变化？",
+        "Cover the great sun above the sower’s head, then uncover it. How does that change the way you read his bowed head and stride?"
+      ],
+      "related": false,
+      "imageSource": "https://commons.wikimedia.org/wiki/File:De_zaaier_-_s0029V1962_-_Van_Gogh_Museum.jpg"
+    },
+    {
+      "title": [
+        "夕阳下的播种者",
+        "Sower at Sunset"
+      ],
+      "image": "assets/library/vangogh/vg422.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Sower_at_Sunset_-_Vincent_Van_Gogh.jpg",
+      "credit": "Kröller-Müller Museum · Photo by GoldenArtists / Wikimedia Commons · CC BY-SA 4.0",
+      "aliases": [
+        "落日下的播种者",
+        "夕阳下的播种人",
+        "The Sower at Sunset"
+      ],
+      "look": [
+        "从近处的土块一路看到右上方迈步的人，脚下这片地让他的步子显得轻快，还是吃力？",
+        "Travel from the clods of earth up to the striding figure on the right. How hard does the ground make each step feel?"
+      ],
+      "related": true,
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ],
+  "monet": [
+    {
+      "title": [
+        "麦垛（夏末）",
+        "Stacks of Wheat (End of Summer)"
+      ],
+      "image": "assets/library/western-archive/aic_64818.jpg",
+      "source": "https://www.artic.edu/artworks/64818",
+      "credit": "Art Institute of Chicago · CC0",
+      "aliases": [
+        "麦垛",
+        "干草堆",
+        "麦垛系列",
+        "谷堆",
+        "Stacks of Wheat",
+        "Haystacks",
+        "Grainstacks"
+      ],
+      "look": [
+        "比较两座麦垛的尖顶和铺在地上的影子，哪一处最能告诉你太阳的方向？",
+        "Compare the peaks of the two stacks with the shadows spreading across the ground. Which tells you more about the sun’s direction?"
+      ],
+      "related": true,
+      "additional": [
+        {
+          "title": [
+            "麦垛（雪中夕阳）",
+            "Stacks of Wheat (Sunset, Snow Effect)"
+          ],
+          "aliases": [
+            "雪中麦垛",
+            "麦垛（落日与雪）",
+            "Haystacks in the Snow"
+          ],
+          "image": "assets/library/western-archive/aic_81545.jpg",
+          "source": "https://www.artic.edu/artworks/81545",
+          "credit": "Art Institute of Chicago · CC0",
+          "related": true,
+          "look": [
+            "沿着近处的麦垛从尖顶看到底部，雪地和麦垛的分界从哪里开始模糊了？",
+            "Follow the nearer stack from its peak to its base. Where does the line between wheat and snow start to blur?"
+          ]
+        }
+      ]
+    },
+    {
+      "title": [
+        "睡莲池上的桥",
+        "Bridge over a Pond of Water Lilies"
+      ],
+      "image": "assets/inside/comparisons/west/monet-bridge.jpg",
+      "source": "https://www.metmuseum.org/art/collection/search/437127",
+      "credit": "The Metropolitan Museum of Art · Public domain",
+      "aliases": [
+        "睡莲池上的日本桥",
+        "日本桥",
+        "池上的木桥",
+        "Japanese Footbridge",
+        "The Japanese Bridge"
+      ],
+      "look": [
+        "顺着桥下横铺的睡莲望过去，哪里露出了一道向下延伸的树影？",
+        "Follow the pads across the water beneath the bridge. Where can you see a tree’s reflection plunging between them?"
+      ],
+      "related": false,
+      "imageSource": "https://commons.wikimedia.org/wiki/File:The_Water-Lily_Pond_1899_Claude_Monet_Metropolitan.jpg"
+    },
+    {
+      "title": [
+        "睡莲池",
+        "Water Lily Pond"
+      ],
+      "image": "assets/library/western-archive/aic_87088.jpg",
+      "source": "https://www.artic.edu/artworks/87088",
+      "credit": "Art Institute of Chicago · CC0",
+      "aliases": [
+        "吉维尼的睡莲池",
+        "The Water Lily Pond",
+        "Water-Lily Pond"
+      ],
+      "look": [
+        "沿着两片睡莲之间露出的水面往里看，哪一簇叶子让你的视线绕了个弯？",
+        "Look into the gap between two groups of lilies. Which cluster of pads sends your eye on a detour?"
+      ],
+      "related": true
+    },
+    {
+      "title": [
+        "睡莲（橘园美术馆展厅）",
+        "Water Lilies (Orangerie installation)"
+      ],
+      "image": "assets/inside/comparisons/west/monet-room.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_de_L%27Orangerie_Water_Lilies_Room.jpg",
+      "credit": "Musée de l’Orangerie · Photo by Brady Brenot / Wikimedia Commons · CC BY-SA 4.0",
+      "aliases": [
+        "睡莲",
+        "橘园的睡莲",
+        "睡莲组画",
+        "Water Lilies",
+        "Les Nymphéas",
+        "Nymphéas"
+      ],
+      "look": [
+        "想象自己坐在长凳上，目光沿着弧形的墙走，看到哪里就得转头了？",
+        "Imagine sitting on the bench. As you follow the curve of the wall, where would you need to turn your head?"
+      ],
+      "related": false,
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ],
+  "cassatt": [
+    {
+      "title": [
+        "包厢里",
+        "In the Loge"
+      ],
+      "image": "assets/inside/comparisons/west/cassatt-loge.jpg",
+      "source": "https://collections.mfa.org/objects/31365/in-the-loge",
+      "credit": "Museum of Fine Arts, Boston · Public domain",
+      "aliases": [
+        "在包厢里",
+        "包厢中",
+        "剧院包厢",
+        "In the Box"
+      ],
+      "look": [
+        "沿着女子的望远镜向左看，再找远处的第二副望远镜，谁正在看她？",
+        "Follow the woman’s opera glasses to the left, then find the second pair across the theatre. Who is watching her?"
+      ],
+      "related": false,
+      "imageSource": "https://commons.wikimedia.org/wiki/File:In_the_Loge.jpg"
+    },
+    {
+      "title": [
+        "孩子的沐浴",
+        "The Child’s Bath"
+      ],
+      "image": "assets/library/western-archive/aic_111442.jpg",
+      "source": "https://www.artic.edu/artworks/111442",
+      "credit": "Art Institute of Chicago · CC0",
+      "aliases": [
+        "给孩子洗澡",
+        "儿童浴",
+        "小孩洗澡",
+        "The Child's Bath"
+      ],
+      "look": [
+        "看水盆露出了多少内壁，再找那只扶稳孩子的手，你觉得自己离她们有多近？",
+        "Notice how much of the basin you can see into. Now find the hand steadying the child. How close do you feel to them?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "信",
+        "The Letter"
+      ],
+      "image": "assets/library/western-archive/aic_13508.jpg",
+      "source": "https://www.artic.edu/artworks/13508",
+      "credit": "Art Institute of Chicago · CC0",
+      "aliases": [
+        "书信",
+        "信件",
+        "封信"
+      ],
+      "look": [
+        "看她的嘴唇、指尖和信封尖角挨得多近，试着想象下一秒哪一处会先松开。",
+        "See how closely the lips, fingertips and envelope flap meet. Which will move away first?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "公共马车上",
+        "In the Omnibus"
+      ],
+      "image": "assets/library/western-archive/aic_13534.jpg",
+      "source": "https://www.artic.edu/artworks/13534",
+      "credit": "Art Institute of Chicago · CC0",
+      "aliases": [
+        "在公共马车上",
+        "在公共马车里",
+        "公共马车"
+      ],
+      "look": [
+        "把两张低头的脸和窗外的亮处比一比，纸张本身的浅色让你先注意到哪一处轮廓？",
+        "Compare the two bowed faces with the pale view through the window. Which contour does the light paper help you see first?"
+      ],
+      "related": false
+    }
+  ],
+  "leonardo": [
+    {
+      "title": [
+        "岩间圣母（伦敦版）",
+        "The Virgin of the Rocks (London)"
+      ],
+      "image": "assets/inside/comparisons/west/leonardo-rocks.jpg",
+      "source": "https://www.nationalgallery.org.uk/exhibitions/past/leonardo-experience-a-masterpiece/leonardo-and-the-virgin-of-the-rocks",
+      "credit": "National Gallery, London · Public domain",
+      "aliases": [
+        "岩间圣母",
+        "岩石圣母",
+        "伦敦版岩间圣母",
+        "Virgin of the Rocks",
+        "Madonna of the Rocks"
+      ],
+      "look": [
+        "从圣母伸向左边孩子的手出发，跟着孩子合拢的双手向右看，谁用手势回应了他？",
+        "Start with the Madonna’s hand on the left. Follow the child’s clasped hands to the right. Who answers with a gesture?"
+      ],
+      "related": false,
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_Vergine_delle_Rocce_%28National_Gallery_London%29.jpg"
+    },
+    {
+      "title": [
+        "岩间圣母（伦敦版）",
+        "The Virgin of the Rocks (London)"
+      ],
+      "image": "assets/inside/comparisons/west/leonardo-rocks.jpg",
+      "source": "https://www.nationalgallery.org.uk/exhibitions/past/leonardo-experience-a-masterpiece/leonardo-and-the-virgin-of-the-rocks",
+      "credit": "National Gallery, London · Public domain",
+      "aliases": [
+        "岩间圣母",
+        "岩石圣母",
+        "伦敦版岩间圣母",
+        "Virgin of the Rocks",
+        "Madonna of the Rocks"
+      ],
+      "look": [
+        "先沿脚边的石头描出一条边，再试着描出洞口外的山，描到哪儿开始拿不准了？",
+        "Trace the rocks at the figures’ feet, then try the peaks beyond the opening. Where does the outline become hard to pin down?"
+      ],
+      "related": false,
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_Vergine_delle_Rocce_%28National_Gallery_London%29.jpg"
+    },
+    {
+      "title": [
+        "剖开的头骨",
+        "The Skull Sectioned"
+      ],
+      "image": "assets/inside/comparisons/west/leonardo-skull.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_919057%2C_Recto_The_skull_sectioned.jpg",
+      "credit": "Royal Collection · Public domain / Wikimedia Commons",
+      "aliases": [
+        "头骨剖面",
+        "头骨解剖图",
+        "头骨剖面研究",
+        "The Cranium Sectioned",
+        "Skull Studies"
+      ],
+      "look": [
+        "先在上面的图中找出眼眶，再看下方的剖面，眼睛后面还藏着多少空隙？",
+        "Find the eye socket in the upper study and compare it with the section below. How much space is hidden behind the eye?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "水流研究",
+        "Studies of Water"
+      ],
+      "image": "assets/inside/comparisons/west/leonardo-water.jpg",
+      "source": "https://www.rct.uk/collection/912662/studies-of-water",
+      "credit": "Royal Collection · Public domain / Wikimedia Commons",
+      "aliases": [
+        "水流习作",
+        "水流素描",
+        "水的研究",
+        "Study of Water"
+      ],
+      "look": [
+        "跟着下落的水一直画到水面，手指在哪里不得不转一圈再向上走？",
+        "Trace the falling water to the surface. Where does your finger have to curl around and rise again?"
+      ],
+      "related": false,
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912662%2C_Studies_of_water_c.1510-12.jpg"
+    }
+  ],
+  "vermeer": [
+    {
+      "title": [
+        "戴珍珠耳环的少女",
+        "Girl with a Pearl Earring"
+      ],
+      "image": "assets/art/vermeer.jpg",
+      "source": "https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring",
+      "credit": "Mauritshuis, The Hague · Public domain",
+      "aliases": [
+        "戴珍珠耳环的女孩",
+        "珍珠少女",
+        "Girl with Pearl Earring"
+      ],
+      "look": [
+        "从耳坠上方的小亮点看到下沿那片柔光，你能沿着白色画出一整个圆吗？",
+        "Follow the bright spot at the top of the earring to the soft glow below. Can you trace a whole circle using only the white?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "倒牛奶的女仆",
+        "The Milkmaid"
+      ],
+      "image": "assets/inside/comparisons/west/vermeer-milkmaid.jpg",
+      "source": "https://www.rijksmuseum.nl/nl/story/milkmaid-high-resolution",
+      "credit": "Rijksmuseum · Public domain",
+      "aliases": [
+        "倒牛奶的女子",
+        "挤奶女工",
+        "倒奶的女仆",
+        "Milkmaid"
+      ],
+      "look": [
+        "把壶口下的那缕细流遮住再放开，你还觉得她能一直保持这个姿势吗？",
+        "Cover the thin stream below the jug, then uncover it. How long do you imagine she can hold that pose?"
+      ],
+      "related": false,
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Vermeer_Melkmeid.jpg"
+    },
+    {
+      "title": [
+        "持天平的女子",
+        "Woman Holding a Balance"
+      ],
+      "image": "assets/library/western-archive/arc_nga1236.jpg",
+      "source": "https://www.nga.gov/artworks/1236-woman-holding-balance",
+      "credit": "National Gallery of Art, Washington · Public domain",
+      "aliases": [
+        "持秤的女人",
+        "持天平的女人",
+        "A Woman Holding a Balance"
+      ],
+      "look": [
+        "先看她指尖悬着的秤，再往上看墙上的审判图，这两种衡量有什么不同？",
+        "Look from the balance hanging from her fingertips to the scene of judgement behind her. What is being weighed in each?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "戴珍珠耳环的少女",
+        "Girl with a Pearl Earring"
+      ],
+      "image": "assets/art/vermeer.jpg",
+      "source": "https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring",
+      "credit": "Mauritshuis, The Hague · Public domain",
+      "aliases": [
+        "戴珍珠耳环的女孩",
+        "珍珠少女",
+        "Girl with Pearl Earring"
+      ],
+      "look": [
+        "留意耳坠、衣领和头巾之间的暗隙，想象耳坠再靠近领口一点，转头的角度还一样吗？",
+        "Notice the dark gaps between the earring, collar and scarf. If the earring sat nearer the collar, would her head seem turned as far?"
+      ],
+      "related": false
+    }
+  ],
+  "hokusai": [
+    {
+      "title": [
+        "神奈川冲浪里",
+        "Under the Wave off Kanagawa"
+      ],
+      "image": "assets/art/hokusai.jpg",
+      "source": "https://www.metmuseum.org/art/collection/search/45434",
+      "credit": "The Metropolitan Museum of Art · Public domain",
+      "aliases": [
+        "神奈川沖浪裏",
+        "神奈川大浪",
+        "巨浪",
+        "The Great Wave off Kanagawa",
+        "The Great Wave",
+        "Great Wave"
+      ],
+      "look": [
+        "先找出浪谷里白顶的富士山，再看近处尖尖的浪峰，哪一个更像一座山？",
+        "Find snow-capped Fuji in the trough, then the pointed crest close to you. Which looks more like a mountain?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "诸国泷廻·木曾路深处阿弥陀瀑布",
+        "Amida Falls in the Far Reaches of the Kisokaido"
+      ],
+      "image": "assets/library/asian-archive/aic_25201.jpg",
+      "source": "https://www.artic.edu/artworks/25201",
+      "credit": "Art Institute of Chicago · CC0",
+      "aliases": [
+        "诸国泷廻",
+        "诸国泷回",
+        "诸国瀑布巡游",
+        "阿弥陀瀑布",
+        "Amida Falls",
+        "A Tour of Waterfalls in Various Provinces"
+      ],
+      "look": [
+        "从上方圆形的水口往下追，水流在哪里聚成一束，又在哪里散成一条条细线？",
+        "Start at the round pool above. Where does the water gather into one rush, and where does it divide into slender strands?"
+      ],
+      "related": true
+    },
+    {
+      "title": [
+        "北斋漫画（第四编）",
+        "Hokusai Manga, Volume 4"
+      ],
+      "aliases": [
+        "北斋漫画",
+        "北斎漫画",
+        "Hokusai Manga",
+        "Sketches by Hokusai"
+      ],
+      "look": [
+        "看右页一连串屈膝、低头、伸腿的姿势，如果把它们连起来，哪一刻最像马上就要入水？",
+        "On the right page, look at the bent knees, lowered heads and outstretched legs. Which pose brings you closest to the instant of hitting the water?"
+      ],
+      "credit": "Katsushika Hokusai · Wikimedia Commons · Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Hokusai-MangaBathingPeople.jpg",
+      "image": "assets/inside/comparisons/west/hokusai-manga.jpg",
+      "related": false
+    },
+    {
+      "title": [
+        "神奈川冲浪里",
+        "Under the Wave off Kanagawa"
+      ],
+      "image": "assets/art/hokusai.jpg",
+      "source": "https://www.metmuseum.org/art/collection/search/45434",
+      "credit": "The Metropolitan Museum of Art · Public domain",
+      "aliases": [
+        "神奈川沖浪裏",
+        "神奈川大浪",
+        "巨浪",
+        "The Great Wave off Kanagawa",
+        "The Great Wave",
+        "Great Wave"
+      ],
+      "look": [
+        "从浪底最深的蓝色沿弧线向上追，靠近浪尖时，有多少道浅色的水纹把它分开了？",
+        "Follow the deepest blue up from the foot of the wave. How many paler streaks split it as you approach the crest?"
+      ],
+      "related": false
+    }
+  ],
+  "kusama": [
+    {
+      "title": [
+        "积聚第一号",
+        "Accumulation No. 1"
+      ],
+      "image": "https://www.moma.org/media/W1siZiIsIjYwMDM0MyJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=32c8fb38568453f4",
+      "source": "https://www.moma.org/collection/works/163826",
+      "credit": "MoMA · © Yayoi Kusama",
+      "aliases": [
+        "积聚一号",
+        "积累第一号",
+        "积累一号",
+        "积聚第1号",
+        "Accumulation No.1",
+        "Accumulation #1"
+      ],
+      "look": [
+        "从椅脚往上找扶手和座面，想象自己正要坐下，哪一处让你迟疑了？",
+        "Start at the chair legs and trace the arms and seat. Imagine sitting down. What stops you first?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "积聚第十四号a",
+        "Accumulation No.14a"
+      ],
+      "image": "https://res.cloudinary.com/mplustms/image/upload/w_1000/v1639772833/v2/prod/small/004001_004500/004010_004.jpg",
+      "source": "https://www.mplus.org.hk/en/collection/objects/accumulation-no14a-2014117/",
+      "credit": "M+, Hong Kong · © Yayoi Kusama",
+      "aliases": [
+        "积聚第十四号A",
+        "积聚第14号a",
+        "积聚14a",
+        "积聚十四号a",
+        "积聚第十四号 a",
+        "积累第十四号a",
+        "Accumulation No. 14a",
+        "Accumulation No. 14A",
+        "Accumulation 14a"
+      ],
+      "look": [
+        "盯住一枚航空邮签，再把目光放宽，哪几排开始连成一条起伏的线？",
+        "Pick out a single airmail label, then widen your gaze. Which rows begin to join into a rippling line?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "无限镜屋——生命的礼赞",
+        "Infinity Mirrored Room – Hymn of Life"
+      ],
+      "image": "https://www.modernamuseet.se/app/uploads/stockholm/2016/05/Kusama-Yayoi_Infinity-Mirrored-Room-Hymn-of-Life_2015_1500x1000.jpg",
+      "source": "https://www.modernamuseet.se/en/stockholm/exhibitions/yayoi-kusama/about-the-artworks/",
+      "credit": "Moderna Museet · © Yayoi Kusama · Courtesy Ota Fine Arts, Victoria Miro and David Zwirner · Photo by Vegard Kleven/HOK",
+      "aliases": [
+        "无限镜屋",
+        "无限镜室",
+        "生命的礼赞",
+        "无限镜屋：生命的礼赞",
+        "Hymn of Life",
+        "Infinity Mirrored Room",
+        "Infinity Mirrored Room - Hymn of Life"
+      ],
+      "look": [
+        "选一个发光的圆球，找出它在脚下和远处的倒影，你会把房间的尽头放在哪里？",
+        "Pick one glowing sphere and look for its reflections below and beyond it. Where would you put the end of the room?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "自恋庭园",
+        "Narcissus Garden"
+      ],
+      "image": "https://www.modernamuseet.se/app/uploads/stockholm/2016/05/Kusama-Yayoi_Kusama-in-Narcissus-Garden_1966_1500x996.jpg",
+      "source": "https://www.modernamuseet.se/en/stockholm/exhibitions/yayoi-kusama/about-the-artworks/",
+      "credit": "Moderna Museet · © Yayoi Kusama · Courtesy Ota Fine Arts, Victoria Miro and David Zwirner · Venice, 1966",
+      "aliases": [
+        "自恋花园",
+        "自恋庭院",
+        "自恋之园"
+      ],
+      "look": [
+        "先看红衣人伸开的手臂，再沿着镜球找一圈，在哪儿能看到一小片弯曲的红色？",
+        "Start at the outstretched arm of the woman in red. Search the spheres around her. Where can you find a curved sliver of red?"
+      ],
+      "related": false
+    }
+  ],
+  "klimt": [
+    {
+      "title": [
+        "池畔清晨",
+        "A Morning by the Pond"
+      ],
+      "image": "https://www.klimt-database.com/assets/entitaet/bild/gemaelde/ein-morgen-am-teiche-191/bilder/Ein-Morgen-am-Teiche__ScaleMaxWidthWzYwMF0.jpg?s=574eae4e2d&i=vejfgrdvuna25e6a4hnytb3nom&h=a93c585fc2",
+      "source": "https://www.klimt-database.com/en/klimts-artworks/1898-1900/cradle-of-modernism/",
+      "credit": "Leopold Museum, Vienna · Klimt Database",
+      "aliases": [
+        "清晨的池塘",
+        "池塘边的早晨",
+        "Ein Morgen am Teiche",
+        "A Morning at the Pond",
+        "Morning by the Pond"
+      ],
+      "look": [
+        "把方框的下沿往上挪一点，水中的倒影和岸上的树，哪一个更先失去分量？",
+        "Imagine lifting the lower edge of the square a little. Which loses more presence, the trees on the bank or their reflections?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "吻",
+        "The Kiss"
+      ],
+      "image": "assets/inside/comparisons/west/klimt-kiss.jpg",
+      "source": "https://www.belvedere.at/en/stories/why-did-gustav-klimt-use-gold",
+      "credit": "Belvedere, Vienna · Public domain",
+      "aliases": [
+        "亲吻",
+        "金色的吻",
+        "Der Kuss"
+      ],
+      "look": [
+        "先在金色里找长方块和圆形花纹的分界，再退开看，哪里又把两个人连成了一体？",
+        "Find the seam between rectangles and circular patterns in the gold. Step back. Where do the two figures merge again?"
+      ],
+      "related": false,
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Gustav_Klimt_017.jpg"
+    },
+    {
+      "title": [
+        "贝多芬饰带（局部）",
+        "Beethoven Frieze (detail)"
+      ],
+      "image": "assets/inside/comparisons/west/klimt-frieze.jpg",
+      "source": "https://secession.at/en/beethovenfrieze",
+      "credit": "Secession, Vienna · Public domain",
+      "aliases": [
+        "贝多芬饰带",
+        "贝多芬壁画",
+        "Beethoven Frieze",
+        "Beethovenfries"
+      ],
+      "look": [
+        "从一排整齐的面孔看到最右端相拥的两人，哪一个姿势让你放慢了脚步？",
+        "Move from the row of faces to the embracing pair at the right. Which gesture slows you down?"
+      ],
+      "related": false,
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Klimt_-_Beethovenfries.jpg"
+    },
+    {
+      "title": [
+        "向日葵",
+        "The Sunflower"
+      ],
+      "image": "assets/inside/comparisons/west/klimt-sunflower.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Gustav_Klimt_-_Sonnenblume_-_10500_-_%C3%96sterreichische_Galerie_Belvedere.jpg",
+      "credit": "Belvedere, Vienna · Photo by Johannes Stoll / Wikimedia Commons",
+      "aliases": [
+        "葵花",
+        "向日葵花",
+        "Sunflower",
+        "Sonnenblume"
+      ],
+      "look": [
+        "把层层垂下的叶子想成一件长披风，花盘朝哪一侧微微低下了头？",
+        "Imagine the tiers of hanging leaves as a long cloak. Which way does the sunflower incline its head?"
+      ],
+      "related": false
+    }
+  ],
+  "kahlo": [
+    {
+      "title": [
+        "剪发自画像",
+        "Self-Portrait with Cropped Hair"
+      ],
+      "image": "https://www.moma.org/media/W1siZiIsIjQ5NDA4NSJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=ad6709f30ad309d1",
+      "source": "https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/frida-kahlo-self-portrait-with-cropped-hair-1940/",
+      "credit": "MoMA · © Banco de México Diego Rivera Frida Kahlo Museums Trust / ARS",
+      "aliases": [
+        "剪发后的自画像",
+        "剪去头发的自画像",
+        "Self Portrait with Cropped Hair"
+      ],
+      "look": [
+        "从宽大的西装肩线看到露在袖口外的手，这套衣服让你先注意到她身体的哪一部分？",
+        "Follow the broad shoulders of the suit down to the hands emerging from the cuffs. What does the fit make you notice?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "剪发自画像",
+        "Self-Portrait with Cropped Hair"
+      ],
+      "image": "https://www.moma.org/media/W1siZiIsIjQ5NDA4NSJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=ad6709f30ad309d1",
+      "source": "https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/frida-kahlo-self-portrait-with-cropped-hair-1940/",
+      "credit": "MoMA · © Banco de México Diego Rivera Frida Kahlo Museums Trust / ARS",
+      "aliases": [
+        "剪发后的自画像",
+        "剪去头发的自画像",
+        "Self Portrait with Cropped Hair"
+      ],
+      "look": [
+        "从膝上的剪刀看到椅脚旁散落的发绺，哪一处让你觉得剪发的动作刚刚结束？",
+        "Look from the scissors in her lap to the locks around the chair legs. What makes the haircut feel so recent?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "我的祖父母、父母和我",
+        "My Grandparents, My Parents, and I (Family Tree)"
+      ],
+      "image": "https://www.moma.org/media/W1siZiIsIjQ3NTU1MiJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=ec510f0cceacae32",
+      "source": "https://www.moma.org/collection/works/78784",
+      "credit": "MoMA · © Banco de México Diego Rivera Frida Kahlo Museums Trust / ARS",
+      "aliases": [
+        "我的祖父母、我的父母和我",
+        "家谱",
+        "My Grandparents, My Parents, and I",
+        "Family Tree"
+      ],
+      "look": [
+        "从小女孩手中的红带向两侧追，哪两个相隔最远的人被这条线连在了一起？",
+        "Follow the ribbon both ways from the child’s hand. Which two far-apart figures does it bring together?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "我的祖父母、父母和我",
+        "My Grandparents, My Parents, and I (Family Tree)"
+      ],
+      "image": "https://www.moma.org/media/W1siZiIsIjQ3NTU1MiJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=ec510f0cceacae32",
+      "source": "https://www.moma.org/collection/works/78784",
+      "credit": "MoMA · © Banco de México Diego Rivera Frida Kahlo Museums Trust / ARS",
+      "aliases": [
+        "我的祖父母、我的父母和我",
+        "家谱",
+        "My Grandparents, My Parents, and I",
+        "Family Tree"
+      ],
+      "look": [
+        "先找院子里的女孩，再看母亲身前的胎儿，你会按什么顺序讲这两个时刻？",
+        "Find the child in the courtyard, then the foetus in front of the mother. In what order would you tell their stories?"
+      ],
+      "related": false
+    }
+  ],
+  "mondrian": [
+    {
+      "title": [
+        "码头与海洋 5",
+        "Pier and Ocean 5 (Sea and Starry Sky)"
+      ],
+      "image": "https://www.moma.org/media/W1siZiIsIjI0MjMyMiJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=c959ba142cae6358",
+      "source": "https://www.moma.org/collection/works/33419",
+      "credit": "MoMA · Piet Mondrian",
+      "aliases": [
+        "码头与海洋5",
+        "码头与大海5",
+        "Pier and Ocean 5",
+        "Sea and Starry Sky"
+      ],
+      "look": [
+        "先看下方几道竖线如何伸进密密的短横线里，试着找出脚下的码头到哪儿为止。",
+        "Follow the upright marks at the bottom into the field of short horizontal strokes. Where does the pier end?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "构图一号，四线菱形",
+        "Composition No. 1, Lozenge with Four Lines"
+      ],
+      "image": "assets/inside/comparisons/west/mondrian-lines.jpg",
+      "source": "https://www.guggenheim.org/artwork/3052",
+      "credit": "Solomon R. Guggenheim Museum · Public domain",
+      "aliases": [
+        "构图一号",
+        "四线菱形",
+        "构图一号：四线菱形",
+        "Lozenge with Four Lines",
+        "Composition No. 1 Lozenge with Four Lines"
+      ],
+      "look": [
+        "顺着上方黑线往右走，想象它继续延伸到画布外，在哪里会碰见右边的竖线？",
+        "Follow the upper line to the right. Extend it beyond the canvas. Where would it meet the vertical on the right?"
+      ],
+      "related": false,
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Mondrian_-_Composition_No._1_Lozenge_with_Four_Lines.jpg"
+    },
+    {
+      "title": [
+        "百老汇爵士乐",
+        "Broadway Boogie Woogie"
+      ],
+      "image": "https://www.moma.org/media/W1siZiIsIjY0NDI3OSJdLFsicCIsImNvbnZlcnQiLCItcmVzaXplIDEwMjR4MTAyNFx1MDAzZSJdXQ.jpg?sha=6c1949411098884d",
+      "source": "https://www.moma.org/collection/works/78682",
+      "credit": "MoMA · Piet Mondrian",
+      "aliases": [
+        "百老汇布吉伍吉",
+        "百老汇 boogie woogie",
+        "Broadway Boogie-Woogie"
+      ],
+      "look": [
+        "沿一条黄带轻敲手指，每遇到一格红或蓝就敲一下，哪一段忽然挤出了两个快拍？",
+        "Follow one yellow band and tap at each red or blue block. Where do two quick beats suddenly crowd together?"
+      ],
+      "related": false
+    },
+    {
+      "title": [
+        "胜利爵士乐",
+        "Victory Boogie Woogie"
+      ],
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Piet_Mondriaan_Victory_Boogie_Woogie.jpg/1280px-Piet_Mondriaan_Victory_Boogie_Woogie.jpg",
+      "source": "https://www.kunstmuseum.nl/en/collection/victory-boogie-woogie",
+      "credit": "Kunstmuseum Den Haag · Wikimedia Commons",
+      "aliases": [
+        "胜利布吉伍吉",
+        "Victory Boogie-Woogie"
+      ],
+      "look": [
+        "挑一块小红格用手指挡住，再去看斜对角，哪里突然显得更重了？",
+        "Cover a small red square and look across the diagonal. What suddenly feels heavier?"
+      ],
+      "related": false,
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Piet_Mondriaan_Victory_Boogie_Woogie.jpg"
+    }
+  ]
+}
