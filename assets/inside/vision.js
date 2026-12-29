@@ -65,18 +65,32 @@ const vision=(()=>{
    });
  }
  const normalize=text=>text.toLowerCase().replace(/[\s\p{P}]/gu,'');
+ function repeated(before,after){
+   const a=normalize(before),b=normalize(after);
+   const length=/[一-龥]/.test(a)?9:30;
+   return a===b||(a.length>=length&&a.slice(0,length)===b.slice(0,length));
+ }
  async function lines(id,speakers,language,question='',history=[]){
    if(!permitted(id))throw Error('private');
    const drawing=id!=='salon',a=ART[id],spot=drawing?a.spots[point[id]]:null;
-   const body={speakers,lang:language?'en':'zh',kind:!drawing?'salon':personal(id)?'personal':'art',work:id,
+   const body={speakers,variation:artistDialogue.variation(id,!!question),lang:language?'en':'zh',kind:!drawing?'salon':personal(id)?'personal':'art',work:id,
      permission:personal(id)&&grants.has(id),intro:!question,exchange:!question&&drawing&&speakers.length>1,question,history:history.slice(-14).map(({speaker,text})=>({speaker,text}))};
    const prior=drawing&&!question?priorStops(id,language,speakers):[];
+   if(drawing&&!question){
+     const previous=getThread(id).previous?.[language]||[];
+     prior.unshift(...previous.slice(0,speakers.length).filter(row=>speakers.includes(row.speaker)));
+     prior.splice(speakers.length*3);
+   }
    if(drawing){
      body.free_point=point[id]===3;
      const objectKind=readingRoom.objectKind(a);
      body.route={stop:point[id],objectKind,
-       focus:body.free_point?'':(spot.question?.[language]||'').slice(0,160),
+       focus:body.free_point?'':((body.variation?spot.label:spot.question)?.[language]||'').slice(0,160),
        earlier:prior.map(({speaker,text})=>({speaker,text:text.slice(0,language?100:48)}))};
+     if(body.intro&&body.variation&&!body.free_point){
+       const compare=artistDialogue.contrast(a,point[id],body.variation,language);
+       if(compare)body.route.compare=compare;
+     }
      if(!objectKind&&body.free_point&&spot.sampleHex)body.sample_srgb=spot.sampleHex;
      body.label={title:a.title[language],artist:a.full[language],museum:a.museum[language],date:a.date[language],
         medium:a.medium||'',note:museumNotes[id]?.[language]||a.description?.[language]||'',detail:spot.label[language]};
@@ -99,6 +113,11 @@ const vision=(()=>{
          'Use the object record as context. Relate the selected feature to the whole physical work, its use, structure or space. Each guest should explain why it matters. Omit photographic color and background.':
          '依据这件作品的资料，从所选部位回到整个立体作品。结合各自的创作方法，解释结构、用途或空间关系为什么值得看。区分事实与解读，略过照片颜色和展墙。';
      }
+     if(body.route.compare){
+       body.question=language?
+        'We already looked closely at “'+spot.label[language]+'”. Connect it to this other part in the overview: '+body.route.compare+' How does the relationship change our reading? Begin with the second part. No recap.':
+        '我们已经看过「'+spot.label[language]+'」了。请从全幅里的另一处说起：“'+body.route.compare+'” 这两处有什么联系？它改变了你对作品的什么看法？不要复述上次的讲解。';
+     }
      Object.assign(body,await images(id,spot,objectKind));
    }
    if(publicGuide){
@@ -115,7 +134,7 @@ const vision=(()=>{
    // Do not pay for another attempt or let a repeated opening displace the
    // written stop. The caller falls back to the point-specific dialogue.
    if(data.lines.slice(0,speakers.length).some(line=>prior.some(previous=>
-      previous.speaker===line.speaker&&normalize(previous.text)===normalize(line.text))))throw Error('repeated');
+      previous.speaker===line.speaker&&repeated(previous.text,line.text))))throw Error('repeated');
    return data.lines.map(line=>({...line,provider:'openai',caption:data.caption||''}));
  }
  function disclosure(id){

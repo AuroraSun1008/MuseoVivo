@@ -196,27 +196,28 @@ const curator=(()=>{
  window.renderClueShelf=shelf;
  function respond(a,who){
   const m=get(a.id),spot=a.n===3?null:ART[a.id]?.spots[a.n||0];
+  const pass=getThread('salon').lines.filter(row=>row.clueId===a.id&&row.speaker===who).length;
   const name=t(m.titleZh||m.title,m.title);
   // Rebuild a saved clue from the current route. Old saves can contain a photograph's sampled color.
   if(readingRoom.objectKind(m)){
    const spots=readingRoom.prepare(m),n=a.n||0;
    const spot=n===3?readingRoom.tap({...m,spots},null,a.x,a.cy):spots[n];
-   if(spot)return t('《'+name+'》','“'+name+'” ')+objectVoices.line(a.id,spot,n,who);
+   if(spot)return t('《'+name+'》','“'+name+'” ')+objectVoices.line(a.id,spot,n,who,true,pass);
   }
-  if(m.archive)return t('打开馆方档案，对照《'+name+'》看。','Open the museum record for “'+name+'”. ')+l(window.galleryStudies[who]||PEOPLE[who].reading);
   const detail=a.label?l(a.label):'';
   const intro=t('《'+name+'》','“'+name+'” ')+(detail?t('里的'+detail,' · '+detail):'');
-  const reference=spot?.voices?.[who];
-  const evidence=a.observation?l(a.observation):lookingNotes[a.id]?l(lookingNotes[a.id]):'';
-  const lens=reference||window.galleryStudies[who]||PEOPLE[who].reading;
-  return intro+t('。','. ')+(reference?'':evidence+t('',' '))+l(lens);
+  const original=!m.archive&&spot&&pass%4===0&&remark(a.id,spot,a.n||0,who);
+  const evidence=a.observation?l(a.observation):spot?.observation?l(spot.observation):'';
+  const prompt=artistDialogue.move(a.id,who,a.n||0,pass)||l(window.galleryStudies[who]||PEOPLE[who].reading);
+  const cue=m.archive?t('打开馆方档案，对照','Check the museum record for '):'';
+  return cue+intro+t('。','. ')+(original||[evidence,prompt].filter(Boolean).join(t('',' ')));
  }
  function deliver(id,who){
   const a=clue(id),th=getThread('salon');
   if(!a||!groups.table.includes(who))return;
   if(th.busy){toast(t('等同行者说完再递线索。','Please wait for the reply.'));return}
   th.to=who;th.error='';
-  th.lines.push({speaker:who,text:respond(a,who),provider:'written'});
+  th.lines.push({speaker:who,text:respond(a,who),provider:'written',clueId:id});
   armed='';focus=id;updateSelectionHint();displayChat('salon',true);markSpeaker('salon',who);
  }
  document.addEventListener('click',e=>{
@@ -255,7 +256,7 @@ const curator=(()=>{
   if(th.busy){toast(t('请稍等，同行者还在回答。','Please wait for the reply.'));return}
   const name=t(m.titleZh||m.title,m.title);
   const last=th.lines.at(-1);
-  if(last?.speaker!==guest||last.text!==respond(a,guest))deliver(focus,guest);
+  if(last?.speaker!==guest||last.clueId!==a.id)deliver(focus,guest);
   th.to=guest;
   if(!th.draft||th.draft===th.clueDraft)th.draft=th.clueDraft=chosen(focus)?t('我想展出《'+name+'》。','I want to show “'+name+'”. ')+(a.label?t('我选的细节是','My detail is ')+l(a.label)+t('。','. '):'')+t('从你的角度，旁边适合放怎样的作品？为什么？','What would you hang beside it, and why?'):
    t('再看《'+name+'》，你会带我留意哪一处？为什么？','What would you look at next in “'+name+'”, and why?');

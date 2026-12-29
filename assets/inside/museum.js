@@ -123,28 +123,9 @@ cma_143278:['这一大块红怎么没把画面拉到左边去？','Why doesn’t
 dada_fountain:['我差点把这当成一尊雕像。那一道阴影把白瓷托得多庄重。','That shadow makes the porcelain look almost monumental.','你说的是照片里的光吧？要是换个角度拍，它还这么庄重吗？','You mean the light in the photograph? What if the camera moved?','这倒有意思。我们在评杜尚选的东西，也在评摄影师让它怎么被看见。','Interesting. We’re judging both Duchamp’s choice and the photographer’s way of showing it.'],
 pm_carlton:['那两道斜线真像举起来的胳膊。','Those diagonals look like raised arms.','再加上顶端的方脑袋，我都忘了要往哪里放书。','Add the square head and I forget where the books go.','我也差点忘了。等书摆上去，这个姿势还看得出来吗？','Me too. Would the pose survive a shelf full of books?']
 };
-function exchange(id,spot,turns){
+function remark(id,spot,n,speaker){
  const pair=openingTalk[id];
- if(pair&&point[id]===0&&turns.length===2&&turns[0].speaker==='vangogh'&&turns[1].speaker==='kusama'){
-  return [0,1,0].map((n,i)=>({speaker:turns[n].speaker,text:pair[2*i+lang]}));
- }
- const n=point[id];
- const takeaway=readingRoom.insight(id,ART[id],n);
- if(turns.length===1)return turns;
- const start=turns[0].speaker;
- const lead=l(spot.observation);
- const themes={
-  vangogh:['视线的走向','movement'],monet:['边缘的虚实','soft edges'],kusama:['重复的节奏','repetition'],vermeer:['明暗','light'],leonardo:['体积','volume'],cassatt:['观看距离','viewpoint'],hokusai:['轮廓','contour'],matisse:['邻近色','neighboring colors'],mondrian:['平衡','balance'],duchamp:['命名','naming'],warhol:['复制','reproduction'],rodin:['面的转折','turning planes'],moore:['空隙','the gap'],kahlo:['并置','juxtaposition'],klimt:['表面与深度','surface and depth'],munch:['张力','tension'],claudel:['牵引力','opposing forces'],shenzhou:['疏密','density'],shitao:['笔势','continuity'],badashanren:['留白','empty space'],dongqichang:['停顿','pauses'],hamada:['弧度','curvature'],hoch:['拼接','seams'],manray:['光影','shadow'],klee:['间隔','intervals'],okeeffe:['尺度','scale'],sottsass:['分界','divisions'],kruger:['注意力','attention']
- };
- const lines=turns.map(({speaker,text},i)=>{
-  if(!i)return {speaker,text};
-  const reply=lead&&text.startsWith(lead)?text.slice(lead.length).trim():text;
-  const prev=turns[i-1].speaker;
-  const name=l(PEOPLE[prev].name),topic=l(themes[prev]||PEOPLE[prev].lens);
-  const link=i%2?t(name+'，你说到'+topic+'，我倒想换个办法看。',name+', on '+topic+', try this. '):t('刚才说的'+topic+'，在这里还有个线索。','Another clue about '+topic+' is right here. ');
-  return {speaker,text:link+reply};
- });
- const repeated=turns.some(row=>row.text===takeaway);
- lines.push({speaker:start,text:repeated&&lookingNotes[id]?l(lookingNotes[id]):takeaway});
- return lines;
+ if(speaker==='kusama'&&n===0&&pair)return t(pair[2],pair[3]);
+ if(n<3&&speaker===id&&closeStudies[id]?.[n])return l(closeStudies[id][n]);
+ return spot.voices?.[speaker]?l(spot.voices[speaker]):'';
 }

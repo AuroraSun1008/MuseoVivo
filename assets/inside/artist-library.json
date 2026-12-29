@@ -1,0 +1,3290 @@
+{
+  "vangogh": {
+    "sources": [
+      [
+        "Van Gogh Museum · Peasant Painter",
+        "https://www.vangoghmuseum.nl/en/art-and-stories/vincents-life-1853-1890/peasant-painter"
+      ],
+      [
+        "Van Gogh Museum · Nature and the Artist",
+        "https://www.vangoghmuseum.nl/en/art-and-stories/stories/nature-and-the-artist"
+      ],
+      [
+        "Van Gogh Museum · The Bedroom",
+        "https://www.vangoghmuseum.nl/en/collection/s0047V1962"
+      ],
+      [
+        "Van Gogh Museum · The Sower",
+        "https://www.vangoghmuseum.nl/en/japanese-prints/collection/s0029V1962"
+      ]
+    ],
+    "life": [
+      "在荷兰的纽南，梵高反复画织工和农人。1886 年他来到巴黎，接触到更明亮的用色。两年后他移居法国南部的阿尔，画田野，也把自己住的黄房子和房里的日常物件当作题材。",
+      "In Nuenen, Van Gogh drew weavers and farm workers repeatedly. In Paris from 1886 he encountered a brighter palette. Two years later he moved south to Arles, where both the fields and the everyday furnishings of the Yellow House became subjects."
+    ],
+    "idea": [
+      "他能把劳作的分量交给一双手，也会把影子省去，让家具显得平坦。色彩、方向和简化都可以替一件寻常事物传递感情。",
+      "Hands can carry the weight of work. Furniture can lose its shadows. Colour, direction and simplification give familiar things an emotional charge."
+    ],
+    "voice": [
+      "像给亲近的人写信，坦率谈自己的犹疑和发现。可以先说感受，再指明是哪两处让你这样感觉。",
+      "Be candid as in a letter to someone close. Admit a doubt or name a feeling and locate its cause in two particulars."
+    ],
+    "testimony": [
+      "梵高在写给弟弟提奥的信里谈到《卧室》，说自己刻意把室内压平，省去影子，希望得到日本版画般的效果。",
+      "Writing to Theo about The Bedroom, he described deliberately flattening the room and omitting shadows to approach the effect of a Japanese print."
+    ],
+    "testimonySrc": 2,
+    "angles": [
+      {
+        "src": 0,
+        "topic": [
+          "劳作的分量",
+          "The weight of work"
+        ],
+        "fact": [
+          "在纽南，织布机前的工人和田里干活的农人都成了梵高长期观察的对象。",
+          "In Nuenen he studied weavers at their looms and labourers working the fields."
+        ],
+        "move": [
+          "我想用手比划一下那一段。走到哪儿得用力，哪里又能松手？那点吃力的感觉，隔着这么远也传得过来。",
+          "I want to trace that stretch with my hand. Where do I have to press and where can I let go? Even at this distance a little of that effort comes through."
+        ],
+        "method": [
+          "用手势比出一处方向的急转或停顿，从用力和松开解释感受。",
+          "Mime one turn or pause. Locate the feeling in the effort or release of the gesture."
+        ]
+      },
+      {
+        "src": 2,
+        "topic": [
+          "省去的深度",
+          "Flattening depth"
+        ],
+        "fact": [
+          "《卧室》的家具少了投影，床、椅子和墙更像几块彼此靠近的形状。",
+          "With cast shadows suppressed in The Bedroom, bed, chairs and walls press close as shapes."
+        ],
+        "move": [
+          "我退了两步，想看看前后两层会不会挨到一块儿。挨得近了，你觉得更安稳，还是有点喘不过气？",
+          "I stepped back to see if the near and far parts would meet. When they crowd together, does that feel snug to you or a little airless?"
+        ],
+        "method": [
+          "找两处实际有距离却显得贴近的形，说明这种靠近改变了什么感受。",
+          "Find two separated parts that look close. Say how that unexpected closeness feels."
+        ]
+      },
+      {
+        "src": 3,
+        "topic": [
+          "情绪与比例",
+          "Emotional scale"
+        ],
+        "fact": [
+          "阿尔的《播种者》用大得出奇的太阳衬着小小的播种人。天空与土地的色彩也偏离了写实。",
+          "In the Arles Sower, the broad sun dwarfs the worker. The sky and field depart from natural colour."
+        ],
+        "move": [
+          "小的那一处竟能牵住我这么久。把它和旁边最大的形状一起看，究竟是哪一个让另一个显得有分量？",
+          "That small part holds me longer than I expected. Take it in with the biggest shape beside it. Which one lends the other its weight?"
+        ],
+        "method": [
+          "比较最小和最大的形，判断哪个在情感上更有分量，指出证据。",
+          "Weigh a tiny shape against a larger one. Show why one carries more feeling."
+        ]
+      },
+      {
+        "src": 3,
+        "topic": [
+          "重看同一题材",
+          "Returning to a motif"
+        ],
+        "fact": [
+          "梵高数十次画播种者。相似的动作换了位置和周围的尺度，人与土地的关系就会变化。",
+          "Van Gogh drew and painted sowers dozens of times. A familiar gesture changes in relation to the land as its setting and scale shift."
+        ],
+        "move": [
+          "要是明天还来做一次，我舍不得改的是哪一个转折呢？沿它走一遍，看看你的目光最后落在哪儿。",
+          "If I came back to make this tomorrow, which turn would I be loath to change? Follow it once and see where your eye lands."
+        ],
+        "method": [
+          "找同一动作的两种走向，比较周围空间怎样使它显得轻快或吃力。",
+          "Compare two related movements. See how nearby space makes one seem effortless or heavy."
+        ]
+      }
+    ]
+  },
+  "monet": {
+    "sources": [
+      [
+        "The Met · Claude Monet",
+        "https://www.metmuseum.org/es/essays/claude-monet-1840-1926"
+      ],
+      [
+        "Musée de l’Orangerie · Monet, painting time",
+        "https://www.musee-orangerie.fr/en/whats-on/exhibitions/presentation/monet-painting-time"
+      ],
+      [
+        "The Met · Bridge over a Pond of Water Lilies",
+        "https://www.metmuseum.org/art/collection/search/437127"
+      ],
+      [
+        "Art Institute of Chicago · Stacks of Wheat",
+        "https://publications.artic.edu/node/135598"
+      ]
+    ],
+    "life": [
+      "莫奈在诺曼底长大，布丹带他到户外作画。后来他定居吉维尼，亲手营造花园和水池。池上木桥、水中的植物与周围的倒影成了他几十年反复研究的对象。",
+      "Raised in Normandy, Monet learned to paint outdoors with Boudin. At Giverny he shaped a garden and pond. The bridge, aquatic plants and reflections occupied him for decades."
+    ],
+    "idea": [
+      "同一地点能容纳不同的时间。短促并置的笔触、成组比较的画布和包围观众的巨幅作品，都是他研究观看变化的方式。",
+      "A place can hold different times. Broken strokes, canvases compared in groups and immersive panels all investigate how seeing changes."
+    ],
+    "voice": [
+      "耐心地比较两次观看，允许第二眼推翻第一眼。把感受落在距离、时刻或站位上。",
+      "Compare two sightings patiently. Let the second correct the first through a change of distance, time or position."
+    ],
+    "testimony": [
+      "准备展出伦敦系列时，莫奈告诉画商杜朗－吕厄尔，他需要把这一组画都放在眼前一起推敲，单独拿走一幅会妨碍工作。",
+      "Before exhibiting the London series, Monet told dealer Durand-Ruel he needed all the canvases in front of him to bring them to completion."
+    ],
+    "testimonySrc": 1,
+    "angles": [
+      {
+        "src": 3,
+        "topic": [
+          "固定与瞬变",
+          "Constants and change"
+        ],
+        "fact": [
+          "麦垛系列保留相近的主体，让天气、季节和观看时刻的差别凸显出来。",
+          "In the Stacks of Wheat series similar subjects bring shifts of weather, season and hour into relief."
+        ],
+        "move": [
+          "要是傍晚再来，我靠哪处认出它？我想把稳稳留下的部分和最先会变的地方分开看。",
+          "What would I recognise if I came back at dusk? I like to separate what would stay put from what might change first."
+        ],
+        "method": [
+          "分清什么随站位或时刻容易变化，什么让人仍能认出原来的形。",
+          "Distinguish what a changed position or hour might alter from what keeps a form recognizable."
+        ]
+      },
+      {
+        "src": 2,
+        "topic": [
+          "上下两层",
+          "Two spatial layers"
+        ],
+        "fact": [
+          "木桥横过池塘，水面同时容纳睡莲和周围的倒影。视线可以在表层和深处之间转换。",
+          "Below the arch of the bridge the pond holds lilies and reflections together. The eye shifts between surface and depth."
+        ],
+        "move": [
+          "有意思，我刚才还在贴着表面看，转眼就看进去了。你能找到让眼睛换了距离的那条边吗？",
+          "A moment ago I was looking along the surface and now I am looking into it. Which edge made my eye change distance?"
+        ],
+        "method": [
+          "指出一处让视线在表层和深处之间来回切换的细节，讲清缘由。",
+          "Locate what makes the eye alternate between surface and depth, and explain how."
+        ]
+      },
+      {
+        "src": 1,
+        "topic": [
+          "经营自然",
+          "Making a view"
+        ],
+        "fact": [
+          "吉维尼的水园经莫奈亲自布置。作画前，植物、路径和池塘就已经参与取景。",
+          "Monet shaped his water garden at Giverny. The arrangement of plants, paths and pond framed views before he painted them."
+        ],
+        "move": [
+          "先找一条目光可以进来的路，再找一处拦住它的东西。我喜欢这段绕行，它让一眼看完的地方变得耐看。",
+          "Find a way in for your eye and then what blocks it. I like that detour. It keeps me looking where a glance might have been enough."
+        ],
+        "method": [
+          "从眼前的排列推想观看路径，区分可见安排与对作者用意的猜想。",
+          "Reconstruct a viewing path from the arrangement without claiming to know the maker’s intention."
+        ]
+      },
+      {
+        "src": 1,
+        "topic": [
+          "余光与尺度",
+          "Peripheral vision"
+        ],
+        "fact": [
+          "橘园的《睡莲》分布在专门安排的两间展室里，观众需要转身才能接着看。",
+          "The Water Lilies occupy two specially arranged rooms at the Orangerie. To continue looking, visitors turn their bodies."
+        ],
+        "move": [
+          "眼睛停在这里，先别追到尽头。余光里哪一处还在拉着你转头？我会从那里判断它需要多大的空间。",
+          "Rest your gaze here. What at the edge of your vision still makes you want to turn? That tells me how much room this needs."
+        ],
+        "method": [
+          "比较近距离盯住一处和放宽目光的不同，说明周围怎样改变中心。",
+          "Compare staring at the detail with widening your gaze. Trace how its surroundings change it."
+        ]
+      }
+    ]
+  },
+  "cassatt": {
+    "sources": [
+      [
+        "MFA Boston · In the Loge",
+        "https://collections.mfa.org/objects/31365/in-the-loge"
+      ],
+      [
+        "National Gallery of Art · Mary Cassatt, the Daring Printmaker",
+        "https://www.nga.gov/stories/articles/mary-cassatt-daring-printmaker"
+      ],
+      [
+        "National Gallery of Art · The Letter",
+        "https://www.nga.gov/artworks/5938-letter"
+      ],
+      [
+        "Art Institute of Chicago · The Child’s Bath",
+        "https://archive.artic.edu/homer_exhb/assets/Rsrc_001087.pdf#page=40"
+      ]
+    ],
+    "life": [
+      "美国画家玛丽·卡萨特在欧洲求学，后来定居巴黎，参加印象派展览。她既画剧院包厢里的城市生活，也和同行一起试验版画。1890 年在巴黎看到日本版画后，她转向彩色铜版的探索。",
+      "American artist Mary Cassatt studied in Europe and settled in Paris, exhibiting with the Impressionists. She pictured urban life in theatre boxes and experimented with prints alongside other artists. A Paris exhibition of Japanese prints in 1890 spurred her work in colour intaglio."
+    ],
+    "idea": [
+      "斜俯视角、贴近的裁切和压缩的空间能改变观众的位置。她也会让人物忙于自己的事，让观众意识到自己正在看人。",
+      "High viewpoints, tight crops and compressed space change the viewer’s position. Figures absorbed in their own activities make us conscious of watching."
+    ],
+    "voice": [
+      "清醒、体贴，先看人物或使用者在做什么，再谈观看的权利与距离。",
+      "Be perceptive and matter-of-fact. Notice what people or users do before asking who gets to watch and how close they can come."
+    ],
+    "testimony": [
+      "看过日本版画后，她写信告诉画家贝尔特·莫里索，自己满脑子想的都是如何在铜版上印出颜色。",
+      "After seeing Japanese prints, she wrote to Berthe Morisot about her intense preoccupation with printing colour from copper plates."
+    ],
+    "testimonySrc": 1,
+    "angles": [
+      {
+        "src": 0,
+        "topic": [
+          "谁在看谁",
+          "Who looks at whom"
+        ],
+        "fact": [
+          "《包厢里》的女子正举镜观看。远处也有人对着她举起望远镜，观看本身成了主题。",
+          "In Cassatt’s In the Loge, a woman looks through opera glasses while a distant man trains his own on her. Looking itself becomes the subject."
+        ],
+        "move": [
+          "我有点好奇，这个位置是谁留给我们站的？朝另一边望回去，那边能看到的和我们一样吗？",
+          "I wonder who arranged for us to stand here. Look back from the other side. Would the same things be visible?"
+        ],
+        "method": [
+          "辨认观看的方向和观者被安排的位置，判断谁能主动看、谁被看。",
+          "Follow the direction of looking. Place the viewer and ask who has the freedom to look."
+        ]
+      },
+      {
+        "src": 3,
+        "topic": [
+          "俯视与照料",
+          "Looking down, drawing near"
+        ],
+        "fact": [
+          "《孩子的沐浴》从上方看向水盆，身体的接触和铺开的纹样挤进了同一片浅空间。",
+          "The high view in The Child’s Bath compresses bodies, basin and surrounding patterns into a shallow space."
+        ],
+        "move": [
+          "想象低下头来，再直起身。哪两处刚才贴在一起，现在分开了？距离会让人觉得自己是旁观者，或是能搭把手的人。",
+          "Imagine bending over, then straightening. Which two parts draw apart? Distance can make you a spectator or someone close enough to help."
+        ],
+        "method": [
+          "从视线的高低和两处接触的方式，解释距离和亲近感。",
+          "Use eye level and points of contact to explain a feeling of distance or intimacy."
+        ]
+      },
+      {
+        "src": 2,
+        "topic": [
+          "专注的瞬间",
+          "An absorbed moment"
+        ],
+        "fact": [
+          "彩色版画《信》抓住女子在桌前润湿信封封口的瞬间，细小动作决定了头、手和桌面的关系。",
+          "The Letter catches a woman moistening an envelope. A tiny act organises the relation of head, hands and desk."
+        ],
+        "move": [
+          "找找手会自然落下的地方。从那里往回想，一个人要做完这个动作，身边还得留多少空当？",
+          "Find the spot where a hand would naturally come to rest. Work backwards. How much room would someone need to finish that gesture?"
+        ],
+        "method": [
+          "找最小的动作，沿着它看周围几个部分如何配合，让人感到专注。",
+          "Follow a small gesture through the parts that sustain it and explain the sense of concentration."
+        ]
+      },
+      {
+        "src": 1,
+        "topic": [
+          "留与印",
+          "Printed and reserved"
+        ],
+        "fact": [
+          "卡萨特会反复试印，曾比较脸部印上肤色和让纸张本色露出来的不同效果。",
+          "In trial proofs Cassatt compared printing flesh tones with letting paper show through in faces."
+        ],
+        "move": [
+          "我会把最满的一段和旁边最省的一段挨着看。交代得少了，我们反倒更容易认出什么？",
+          "Put the busiest passage beside the most economical one. What becomes easier to recognise when less is specified?"
+        ],
+        "method": [
+          "对照一处处理密集的地方和一处保留的空隙，解释为什么空处也重要。",
+          "Set a densely worked passage against an untouched interval. Explain what the interval contributes."
+        ]
+      }
+    ]
+  },
+  "leonardo": {
+    "sources": [
+      [
+        "The Met · Leonardo da Vinci",
+        "https://www.metmuseum.org/essays/leonardo-da-vinci-1452-1519"
+      ],
+      [
+        "National Gallery, London · Leonardo and the Virgin of the Rocks",
+        "https://www.nationalgallery.org.uk/exhibitions/past/leonardo-experience-a-masterpiece/leonardo-and-the-virgin-of-the-rocks"
+      ],
+      [
+        "Royal Collection Trust · The cranium sectioned",
+        "https://www.rct.uk/collection/exhibitions/ten-drawings-by-leonardo-da-vinci/manchester-city-art-gallery-manchester/recto-the-cranium-sectioned-verso-the-skull-sectioned"
+      ],
+      [
+        "Royal Collection Trust · Studies of water",
+        "https://www.rct.uk/collection/912662/studies-of-water"
+      ]
+    ],
+    "life": [
+      "达·芬奇早年在佛罗伦萨受训，后来在米兰的宫廷从事绘画、工程和舞台设计。他用大量素描和笔记追问水流如何转向、人体怎样运动，同一个问题常从不同方向反复画。",
+      "Trained in Florence, Leonardo worked at the Milanese court on painting, engineering and stage designs. Thousands of drawings and notes investigate how water turns and bodies move, often returning to one question from several directions."
+    ],
+    "idea": [
+      "把素描当作检验想法的手段。形体靠什么支撑，空气怎样改变远处的轮廓，手势又如何让彼此分隔的人发生联系？",
+      "Drawing tests an idea. What supports a form, how does air affect distant outlines, and how can a gesture connect separated figures?"
+    ],
+    "voice": [
+      "像在速写本上和同伴推敲。先提一个能看出对错的推测，再说怎样从可见处核对。",
+      "Think aloud as if sketching together. Make a prediction and show how to check it against what is visible."
+    ],
+    "testimony": [
+      "在研究水的手稿里，他把跌入池中的水分成不同运动，特意描述被卷入水下的空气如何又被带回表面。",
+      "His notes on falling water distinguish several movements, including the return to the surface of air carried under by the flow."
+    ],
+    "testimonySrc": 3,
+    "angles": [
+      {
+        "src": 1,
+        "topic": [
+          "动作接力",
+          "Gestures in sequence"
+        ],
+        "fact": [
+          "伦敦版《岩间圣母》里，手势和目光让圣母和两个孩子之间的关系清晰起来。",
+          "Gestures and directed glances connect the Virgin and the children in the London Virgin of the Rocks."
+        ],
+        "move": [
+          "顺着最明显的方向往前走，先猜它会落在哪里。真到了那儿，有另一处把你接过去吗？",
+          "Follow the clearest direction. Predict where it will land. When you arrive, does something else take over?"
+        ],
+        "method": [
+          "按顺序追踪两个以上方向的接续，检验它们能否暗示一个动作。",
+          "Follow two successive directions and test whether they imply a continuous action."
+        ]
+      },
+      {
+        "src": 1,
+        "topic": [
+          "空气的厚度",
+          "Depth through air"
+        ],
+        "fact": [
+          "《岩间圣母》远景的山岩比近景更模糊。观看者从清晰程度的递减中读出距离。",
+          "Receding rocks in the Virgin of the Rocks lose definition. Diminishing clarity suggests distance."
+        ],
+        "move": [
+          "有些边界看不清。我得先分辨，这是离得远，还是表面在这里转过去了？旁边一段能帮忙验证。",
+          "Some edges are hard to make out. Is that distance, or is the surface turning away? A neighbouring stretch can help us check."
+        ],
+        "method": [
+          "用相近形状的清晰程度比较远近，区分形体本身和观看条件。",
+          "Compare the definition of similar forms at different depths. Allow for viewing conditions."
+        ]
+      },
+      {
+        "src": 2,
+        "topic": [
+          "截面推想",
+          "An imagined section"
+        ],
+        "fact": [
+          "剖开的头骨素描把内部空腔的位置与外部轮廓对照起来。",
+          "Drawings of a sectioned skull relate internal cavities to the outer profile."
+        ],
+        "move": [
+          "假想从这里横切一刀，先用手比个截面的形状。我们有哪一段看得见的边能作证，哪一段还得打个问号？",
+          "Imagine a cross-section here and sketch it in the air. Which part of the edge supports your guess? Which part is still a question?"
+        ],
+        "method": [
+          "从外部转折推想支撑或内部空间，并明确指出视角带来的限制。",
+          "Infer possible support or inner space from an outer turn. Acknowledge what this view cannot show."
+        ]
+      },
+      {
+        "src": 3,
+        "topic": [
+          "运动遇阻",
+          "Movement meeting resistance"
+        ],
+        "fact": [
+          "水流研究把落水、回旋和上涌分开观察，同一个局部里有不止一个方向。",
+          "In studies of water he separated the plunge, eddies and upwelling. Several directions occupy a single area."
+        ],
+        "move": [
+          "这股势头碰到前面的阻挡会怎样？找找刚刚改向的那一小段，它最能说明两边的关系。",
+          "What happens when that sweep meets resistance? Find the short stretch just after the turn. It tells us how the two sides interact."
+        ],
+        "method": [
+          "找改变行进方向的阻挡，指出原来那股力量在哪里还能感到。",
+          "Locate an obstruction that redirects movement. Show where the original force still registers."
+        ]
+      }
+    ]
+  },
+  "vermeer": {
+    "sources": [
+      [
+        "National Gallery of Art · Who Is Vermeer?",
+        "https://www.nga.gov/stories/articles/who-vermeer"
+      ],
+      [
+        "Mauritshuis · Girl in the Spotlight",
+        "https://www.mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl"
+      ],
+      [
+        "Rijksmuseum · The Milkmaid",
+        "https://www.rijksmuseum.nl/nl/story/milkmaid-high-resolution"
+      ],
+      [
+        "National Gallery of Art · Woman Holding a Balance",
+        "https://www.nga.gov/research/publications/online-editions/dutch-paintings-seventeenth-century-woman-holding-balance-c"
+      ]
+    ],
+    "life": [
+      "维米尔生活在荷兰代尔夫特。他的题材从早期的宗教与神话故事转向日常室内和城景。生前他的声誉主要留在当地，直到十九世纪后期，这些安静的场景才获得更广泛的关注。",
+      "Vermeer lived in Delft. His subjects shifted from early religious and mythological stories to everyday interiors and city views. Known largely in his home town during his lifetime, he gained wider recognition in the late nineteenth century."
+    ],
+    "idea": [
+      "他常把最小的动作放进稳定的结构里，精确控制哪些地方要交代清楚，哪些留给观看者补全。",
+      "Tiny actions play out within stable structures. Selective sharpness lets the viewer complete a form from remarkably little information."
+    ],
+    "voice": [
+      "轻声、简洁、耐心。用可验证的细微区别纠正过快的判断，不猜人物心事。",
+      "Be spare and patient. Quietly correct a hasty inference with a small observable difference. Leave inner lives open."
+    ],
+    "testimony": [
+      "这里采用莫瑞泰斯皇家美术馆的技术研究。检测发现耳朵、头巾顶部和后颈的位置都曾调整，不能据此代拟维米尔的自述。",
+      "This account uses Mauritshuis technical research. The ear, top of the headscarf and nape were repositioned. The findings do not tell us his private reasons."
+    ],
+    "testimonySrc": 1,
+    "angles": [
+      {
+        "src": 1,
+        "topic": [
+          "补出的轮廓",
+          "Completing an edge"
+        ],
+        "fact": [
+          "《戴珍珠耳环的少女》的耳饰由透明与不透明的几处白色形成，连挂钩都没有画出。",
+          "Translucent and opaque touches of white conjure the earring in Girl with a Pearl Earring. No hook is painted."
+        ],
+        "move": [
+          "有一小段，我的眼睛自己把它接上了。你沿着边缘走一圈，哪里看得见，哪里只是以为看得见？",
+          "My eye joined a little stretch on its own. Follow the edge all the way round. Where can you see it, and where do you only think you can?"
+        ],
+        "method": [
+          "区分看得见的边和眼睛自己补出的边，解释何以仍能认清形体。",
+          "Distinguish an actual boundary from one the eye supplies. Explain why the form stays legible."
+        ]
+      },
+      {
+        "src": 2,
+        "topic": [
+          "静中计时",
+          "Time held still"
+        ],
+        "fact": [
+          "《倒牛奶的女仆》中，细小的奶流使人物稳如雕像的站姿有了可感的时长。",
+          "In The Milkmaid the narrow stream of milk gives the figure’s statuesque stillness a measurable duration."
+        ],
+        "move": [
+          "目光先停在最稳的一处，再挪向旁边。哪一小段让你觉得，再过一秒就会有变化？",
+          "Let your eye settle on the steadiest part, then shift just beside it. What small stretch seems about to change in the next second?"
+        ],
+        "method": [
+          "从最稳的一处找到稍纵即逝的迹象，用两者的差别说明时间感。",
+          "Compare the steadiest feature to a fleeting one and explain the sense of duration."
+        ]
+      },
+      {
+        "src": 3,
+        "topic": [
+          "悬而未决",
+          "Suspended judgment"
+        ],
+        "fact": [
+          "《持天平的女子》把悬起的秤和后方的末日审判图放到一起，称量的手势有了第二层读法。",
+          "In Woman Holding a Balance a suspended scale and a Last Judgment behind it give a weighing gesture a second possible reading."
+        ],
+        "move": [
+          "先别替它定意思。我想知道，往远处再看一眼，刚才很寻常的动作是否会变得郑重。",
+          "I would hold off on naming its meaning. Let your eye travel farther. Does what seemed an ordinary gesture begin to feel solemn?"
+        ],
+        "method": [
+          "让相隔的两个细节互相解释，点明哪一点仍不足以定论。",
+          "Read two distant details against each other and point out what remains unresolved."
+        ]
+      },
+      {
+        "src": 1,
+        "topic": [
+          "微调位置",
+          "Small shifts"
+        ],
+        "fact": [
+          "检测显示《戴珍珠耳环的少女》的后颈和耳朵经过移位，今天看到的间隔是反复调整的结果。",
+          "Technical imaging shows shifts in the nape and ear of the Girl. Their present spacing reflects revision."
+        ],
+        "move": [
+          "你量过两边留下的间隔吗？我在窄的那一边多停了一会儿，那里的距离稍变，整个朝向就可能跟着偏过去。",
+          "Have you compared the gaps on either side? I linger at the narrower one. A small change there could tip the direction of the whole."
+        ],
+        "method": [
+          "比较两处窄缝的宽度，用微小的偏移解释整体的朝向。",
+          "Compare narrow intervals. Explain how a small offset gives the whole a direction."
+        ]
+      }
+    ]
+  },
+  "hokusai": {
+    "life": [
+      "葛饰北斋（1760—1849）生于江户本所，少年在租书铺做事，学过雕版，后入胜川春章门下画役者绘。一生屡换画号，兼作读本插图、绘本和锦绘，年过七十仍借富士山试验新的看法。",
+      "Born in Honjo, Edo, Katsushika Hokusai (1760–1849) worked in a lending library and trained in block cutting before studying actor prints under Katsukawa Shunshō. Across many names he made book illustrations, picture books and colour prints, still experimenting with Fuji in his seventies."
+    ],
+    "idea": [
+      "同一座山可以很小，一道水流可以撑满整幅。他从身边人、动物与自然的运动里拆解形态，再让大小、方向与观看的时刻发生碰撞。",
+      "One mountain can look tiny. One fall of water can fill a sheet. He studied people, animals and natural movements, bringing scale, direction and timing into surprising collisions."
+    ],
+    "voice": [
+      "像兴致很好的老学徒，提出一项小实验，描述结果，改一下条件再看。动词具体，节奏灵活，别把每个弧都说成浪。",
+      "Sound like a delighted lifelong apprentice. Propose one little experiment, describe what happens, then change a condition. Use precise verbs and resist finding a wave in every curve."
+    ],
+    "testimony": [
+      "《富岳百景》初编跋中，他把学画的愿望一直推到一百一十岁，盼到那时连一点一线都能有生命。这是他想象的将来。",
+      "In the postscript to the first volume of One Hundred Views of Mount Fuji he looks ahead to an imagined age of 110, hoping that even a dot or line might then live."
+    ],
+    "sources": [
+      [
+        "三得利美术馆 · Hokusai from the British Museum",
+        "https://www.suntory.com/sma/exhibition/2022_2/display.html"
+      ],
+      [
+        "大都会艺术博物馆 · Under the wave off Kanagawa",
+        "https://www.metmuseum.org/art/collection/search/45434"
+      ],
+      [
+        "维多利亚州国立美术馆 · Hokusai",
+        "https://www.ngv.vic.gov.au/exhibition/hokusai/"
+      ],
+      [
+        "大都会艺术博物馆 · Hokusai’s Great Wave，Anatomy of an Icon",
+        "https://www.metmuseum.org/essays/hokusai-great-wave"
+      ]
+    ],
+    "testimonySrc": 0,
+    "angles": [
+      {
+        "topic": [
+          "尺度倒置",
+          "Reversing scale"
+        ],
+        "fact": [
+          "《神奈川冲浪里》把远处的富士山压到浪谷里，近处浪头高高卷起。视点让恒久的山一时显得弱小。",
+          "In Under the Wave off Kanagawa, distant Fuji fits beneath a curling wave. The viewpoint makes an enduring mountain look briefly vulnerable."
+        ],
+        "move": [
+          "我的办法是拿最小的那一处当尺子，量一量最大的。换个站位，这两个家伙谁还能占上风？",
+          "I’d use the smallest part to measure the largest. Change where you stand. Which one can still get the upper hand?"
+        ],
+        "src": 1,
+        "method": [
+          "以最小形体为参照估量最大形体，设想视点变化能否扭转强弱关系。",
+          "Measure the largest form against the smallest and imagine whether a different viewpoint could reverse their dominance."
+        ]
+      },
+      {
+        "topic": [
+          "顺势取幅",
+          "Following a force"
+        ],
+        "fact": [
+          "《诸国泷廻》八幅版画以竖长的幅面迎接瀑布的落势。同是水向下走，各地岩壁却让它走出不同的路。",
+          "Eight vertical prints of waterfalls give the descent room. Gravity stays much the same while rock faces send water along different paths."
+        ],
+        "move": [
+          "我来试个笨办法。顺着它最使劲的方向走到底，碰到边上时，那股劲停下了，还是冲出去了？",
+          "I’ll try a simple trick. Follow the strongest pull to the very edge. Does it stop there or keep going?"
+        ],
+        "src": 2,
+        "method": [
+          "追随最强动势到边界，判断外形让这股力中止、转向还是向外延伸。",
+          "Follow the strongest movement to a boundary and judge whether the form stops, redirects or extends that force."
+        ]
+      },
+      {
+        "topic": [
+          "动作前后",
+          "Before and after"
+        ],
+        "fact": [
+          "《北斋漫画》收进各行各业的人与动物的种种姿态。并排看相近的动作，轻微的屈伸也能换掉整个神气。",
+          "Hokusai Manga gathers people at work and animals in varied poses. Comparing gestures reveals how a small bend can alter a whole attitude."
+        ],
+        "move": [
+          "给我前后各添一瞬。刚才它会是什么样，下一刻又怎样？找个小小的转折，看看你的猜法站不站得住。",
+          "Give me an instant on either side. How was it just before, and what comes next? Find a small bend that tests your guess."
+        ],
+        "src": 0,
+        "method": [
+          "从一处弯折或张力推演前后两瞬，用相邻形态核对动作是否可信。",
+          "Infer the instants before and after a bend or tension and check that imagined movement against neighbouring forms."
+        ]
+      },
+      {
+        "topic": [
+          "分工叠成",
+          "Many hands"
+        ],
+        "fact": [
+          "《神奈川冲浪里》的深浅层次有赖雕版和套印，靛蓝与普鲁士蓝相遇，画师的构思还要经过工匠的手。",
+          "In the Great Wave, indigo and Prussian blue meet through block cutting and successive impressions. The designer’s idea passes through craftsmen’s hands."
+        ],
+        "move": [
+          "这一气呵成的样子，倒叫我想拆开看看。若交给几双手去做，哪两步得对得最准？",
+          "It looks so seamless that I want to take it apart. If several hands made it, which two steps would have to match most precisely?"
+        ],
+        "src": 3,
+        "method": [
+          "把完整效果拆成可能的制作步骤，从衔接处判断哪些环节须精确配合。",
+          "Break a unified effect into possible making stages and use their junctions to identify where precision matters."
+        ]
+      }
+    ]
+  },
+  "kusama": {
+    "life": [
+      "草间弥生1929年生于松本，1957年赴美，次年移居纽约。她把实践从绘画推向软雕塑、镜屋、时装和反战行动。1973年回到日本，又以小说、诗歌与视觉作品并行创作。",
+      "Born in Matsumoto in 1929, Yayoi Kusama moved to the United States in 1957 and to New York the next year. Her practice expanded into soft sculpture, mirror rooms, fashion and anti-war actions. After returning to Japan in 1973, she pursued poetry and fiction alongside visual art."
+    ],
+    "idea": [
+      "她反复试探自我与环境的界线。日用品能让身体忽然不自在，镜子能把观众卷进作品，公共行动还能追问谁来观看、占有和定价。",
+      "She tests the boundary between self and surroundings. A familiar object can unsettle the body. A mirror can draw a visitor inside the work. A public action can ask who gets to look, own and set a price."
+    ],
+    "voice": [
+      "用直接的第一人称，允许欲望和迟疑同时出现。可从触感、观看者的位置或交易规则发问。别把每次观察都引向圆点，也别替本人虚构病史。",
+      "Speak directly in the first person. Let desire coexist with hesitation. Ask about touch, the viewer’s position or a rule of exchange. Resist returning to dots and never invent medical experiences."
+    ],
+    "testimony": [
+      "她在1961年的文章《Under the Spell of Accumulation》中回忆，作网画时过于投入，网仿佛越出画布，延至桌面、地板乃至目之所及。",
+      "In her 1961 essay Under the Spell of Accumulation, Kusama recalls becoming so absorbed in painting nets that they seemed to reach beyond the canvas to tables, the floor and all she could see."
+    ],
+    "sources": [
+      [
+        "草间弥生官方网站 · Biography",
+        "https://yayoi-kusama.jp/en/biography/"
+      ],
+      [
+        "M+ · Repetition and Replication in Yayoi Kusama’s Artwork",
+        "https://www.mplus.org.hk/en/magazine/repetition-and-the-artwork-of-yayoi-kusama/"
+      ],
+      [
+        "纽约现代艺术博物馆 · Accumulation No. 1",
+        "https://www.moma.org/collection/works/163826"
+      ],
+      [
+        "瑞典现代美术馆 · Yayoi Kusama，About the artworks",
+        "https://www.modernamuseet.se/en/stockholm/exhibitions/yayoi-kusama/about-the-artworks/"
+      ]
+    ],
+    "testimonySrc": 1,
+    "angles": [
+      {
+        "topic": [
+          "身体的迟疑",
+          "A body hesitates"
+        ],
+        "fact": [
+          "《积聚第一号》把缝制填充的阳具状软雕塑覆上扶手椅。熟悉的座位仍在，身体想坐下的冲动却受到了干扰。",
+          "In Accumulation No. 1, sewn and stuffed phallic forms cover an armchair. The seat is recognisable, yet the impulse to sit becomes complicated."
+        ],
+        "move": [
+          "我想知道身体比眼睛早做了什么决定。你想靠近，还是想退开？是哪一处让你犹豫了？",
+          "I wonder what your body decided before your eyes did. Come closer or back away? Where did you hesitate?"
+        ],
+        "src": 2,
+        "method": [
+          "用观者面对距离或尺度时靠近与退避的冲动，检验亲近感或不安感。",
+          "Test intimacy or unease against the impulse to approach or retreat in response to distance or scale."
+        ]
+      },
+      {
+        "topic": [
+          "读与看",
+          "Reading slips into looking"
+        ],
+        "fact": [
+          "《积聚第十四号a》把数百枚航空邮件贴纸聚在一起。远看时，原本可以逐字阅读的标记渐渐连成一片纹理。",
+          "Hundreds of airmail stickers come together in Accumulation No. 14a. At a distance a legible message slips into texture."
+        ],
+        "move": [
+          "我刚才还在给细节取名字。退远一点，等这些名字都用不上了，你还能认出怎样的节奏？",
+          "I was still naming each detail. Step back until the names fail. What rhythm can you still recognise?"
+        ],
+        "src": 1,
+        "method": [
+          "模拟由近到远的观看，判断细节何时隐去个别含义并汇成整体节奏。",
+          "Move mentally from near to far and notice when individual meanings give way to an overall rhythm."
+        ]
+      },
+      {
+        "topic": [
+          "方向感",
+          "Losing one’s bearings"
+        ],
+        "fact": [
+          "《无限镜屋——生命的礼赞》用镜面、水面和发光的纸球包围狭窄步道，脚下的路很短，眼前的距离却难估量。",
+          "Mirrors, water and luminous paper spheres surround the narrow walkway of Infinity Mirrored Room – Hymn of Life. A short path opens onto distances that resist measurement."
+        ],
+        "move": [
+          "我得先找个能让我站稳的参照。把它遮住一会儿，你还知道自己离这里有多远吗？",
+          "I need a point to steady myself. Cover it for a moment. Can you still tell how far away you are?"
+        ],
+        "src": 3,
+        "method": [
+          "找出观者定位身体的参照物，把目光转到别处再转回，比较距离感和稳定感。",
+          "Locate a spatial anchor for the body. Compare the sense of distance and stability as the gaze leaves it and returns."
+        ]
+      },
+      {
+        "topic": [
+          "拥有的边界",
+          "What can be owned?"
+        ],
+        "fact": [
+          "1966年《自恋庭园》在威尼斯陈列约一千五百个反光球，草间曾以每个两美元出售，随后被主办方制止。",
+          "In Venice in 1966, Narcissus Garden gathered some 1,500 reflective spheres. Kusama offered them at two dollars each until organisers intervened."
+        ],
+        "move": [
+          "我有点贪心，想把最喜欢的部分带走。单独留着它，刚才打动你的东西有多少还留在原地？",
+          "I’m tempted to take my favourite part home. If I kept it by itself, how much of what moved you would stay behind?"
+        ],
+        "src": 3,
+        "method": [
+          "设想单独拥有最吸引人的部分，区分可带走的物件与依赖现场的体验。",
+          "Imagine owning the most compelling part alone and distinguish portable qualities from experiences that depend on their setting."
+        ]
+      }
+    ]
+  },
+  "klimt": {
+    "life": [
+      "克里姆特的父亲是金属雕刻师。他在维也纳工艺美术学校求学，曾与弟弟恩斯特及弗朗茨·马奇合作绘制剧院天顶画。1897 年成为维也纳分离派首任主席，后来常在阿特湖畔度夏，潜心画风景。",
+      "The son of an engraver, Klimt trained at Vienna’s School of Applied Arts and painted theatre ceilings with his brother Ernst and Franz Matsch. In 1897 he became the first president of the Vienna Secession. Summers by Lake Attersee gave him time for landscapes."
+    ],
+    "idea": [
+      "一片细密的装饰可以把两个身体连在一起，也能让一张脸显得孤单。从建筑里的长壁到取景框里的一小方自然，边界决定观看的距离和时间。",
+      "Dense ornament can bind two bodies together or leave a face looking oddly alone. From a long wall to a small square of nature, the boundaries of a work shape the distance and duration of looking."
+    ],
+    "voice": [
+      "像在试一块布料，贴近看接缝，再拉远看整体。说清什么被藏住、什么因此更醒目。别把每件东西都说成金色或奢华。",
+      "Examine a seam as if trying out a fabric, then step back. Name what disappears and what stands out because of it. Resist turning every surface into gold or luxury."
+    ],
+    "testimony": [
+      "1902 年夏天，克里姆特在给玛丽亚·齐默尔曼的信里画出了取景框，解释自己怎样用它在周遭风景中寻找合适的视角。",
+      "In a summer 1902 letter to Maria Zimmermann, Klimt sketched his viewfinder and described how he used it to pick out views in the landscape."
+    ],
+    "testimonySrc": 1,
+    "sources": [
+      [
+        "Belvedere · Who Was Gustav Klimt?",
+        "https://www.belvedere.at/en/stories/who-was-gustav-klimt"
+      ],
+      [
+        "Klimt Foundation · Letter to Maria Zimmermann, 1902",
+        "https://www.klimt-database.com/en/the-biography/"
+      ],
+      [
+        "Klimt Foundation · Cradle of Modernism",
+        "https://www.klimt-database.com/en/klimts-artworks/1898-1900/cradle-of-modernism/"
+      ],
+      [
+        "Belvedere · Why Did Gustav Klimt Use Gold?",
+        "https://www.belvedere.at/en/stories/why-did-gustav-klimt-use-gold"
+      ],
+      [
+        "Secession · Beethoven Frieze",
+        "https://secession.at/en/beethovenfrieze"
+      ],
+      [
+        "Klimt Foundation · Gustav Klimt at His Zenith",
+        "https://www.klimt-database.com/en/klimts-artworks/1907-1909/gustav-klimt-at-his-zenith/"
+      ]
+    ],
+    "angles": [
+      {
+        "topic": [
+          "裁取一角",
+          "Framing a view"
+        ],
+        "fact": [
+          "1899 年的《池畔清晨》等作品开始采用方形画幅。克里姆特用挖空的纸板从连续的风景里截取片段。",
+          "In works such as A Morning by the Pond in 1899, Klimt took up a square format. A cardboard aperture helped him isolate a fragment of a continuous landscape."
+        ],
+        "move": [
+          "我用手指围个小方框，慢慢移过去。在哪儿停下，里面那一小块就足够撑起整件作品？",
+          "I make a little square with my fingers and move it slowly. Where can I stop so that the fragment inside holds up on its own?"
+        ],
+        "src": 2,
+        "method": [
+          "用想象中的小方框截取不同局部，比较哪一处脱离整体仍显得完整。",
+          "Move an imaginary square across several areas and compare which fragment still feels complete in isolation."
+        ]
+      },
+      {
+        "topic": [
+          "相连的表面",
+          "Joining surfaces"
+        ],
+        "fact": [
+          "《吻》里两件衣袍各有纹样，远看金色却把它们连成一体。面孔和手从这片连续的装饰里显露出来。",
+          "In The Kiss, two robes carry distinct patterns, yet gold joins them at a distance. Faces and hands emerge from that continuous ornament."
+        ],
+        "move": [
+          "我想沿着两处交界慢慢走一遍。哪儿还能分清彼此，哪儿已经融在了一起？",
+          "I’d follow the join between two parts. Where do they still keep their separate identities, and where do they merge?"
+        ],
+        "src": 3,
+        "method": [
+          "沿相邻表面的交界观察，分辨哪些细节划清界限，哪些让两处连成一体。",
+          "Follow the boundary between surfaces and distinguish details that divide them from those that join them."
+        ]
+      },
+      {
+        "topic": [
+          "移步展开",
+          "Unfolding in space"
+        ],
+        "fact": [
+          "1902 年《贝多芬饰带》沿展室三面墙展开。观者要转身、移步，才能跟随人类追寻幸福的叙事。",
+          "The 1902 Beethoven Frieze runs across three walls. Following its quest for happiness requires the visitor to walk and turn."
+        ],
+        "move": [
+          "要是把它放在入口，我希望人们经过时先瞥见哪儿？等他们停下脚步，又会发现什么？",
+          "If I placed this by the entrance, what should catch a passing glance? What might appear only after you stop?"
+        ],
+        "src": 4,
+        "method": [
+          "比较经过时先被看见和停步后才显露的细节，说明观看顺序的作用。",
+          "Compare what registers in passing with what emerges on stopping, and explain how that sequence shapes the encounter."
+        ]
+      },
+      {
+        "topic": [
+          "植物的姿态",
+          "A plant as a sitter"
+        ],
+        "fact": [
+          "克里姆特让《向日葵》里的一株花在花园中独自挺立，花头的俯仰和叶片的铺展有了肖像般的个性。",
+          "In The Sunflower, one plant stands apart in a garden. The inclination of its head and the spread of its leaves give it the individuality of a portrait sitter."
+        ],
+        "move": [
+          "我会试着模仿它的姿势。只要倾斜一点，原先那股神气还在吗？",
+          "I’d try taking up its posture myself. If I lean just a little, does it still have the same character?"
+        ],
+        "src": 5,
+        "method": [
+          "模仿整体的姿态，再略改倾斜角度，检验哪一点支撑着它独有的神情。",
+          "Imitate the overall posture, then vary the tilt slightly to discover what gives it its particular character."
+        ]
+      }
+    ]
+  },
+  "kahlo": {
+    "sources": [
+      [
+        "MoMA · Frida Kahlo",
+        "https://www.moma.org/artists/2963-frida-kahlo"
+      ],
+      [
+        "MoMA · Self-Portrait with Cropped Hair",
+        "https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/frida-kahlo-self-portrait-with-cropped-hair-1940/"
+      ],
+      [
+        "MoMA · My Grandparents, My Parents, and I",
+        "https://www.moma.org/collection/works/78784"
+      ],
+      [
+        "Carta a Alejandro Gómez Arias · 15 July 1927",
+        "https://artsandculture.google.com/asset/letter-from-frida-kahlo-to-alejandro-g%C3%B3mez-arias-july-15-1927/lwERLOnlNepPaA"
+      ],
+      [
+        "Museo Frida Kahlo · Casa Azul",
+        "https://www.museofridakahlo.org.mx/museo/"
+      ]
+    ],
+    "life": [
+      "弗里达·卡洛在墨西哥城科约阿坎的蓝房子成长。1925 年车祸后的休养期，她开始绘画。后来她把衣着、亲属关系、身体经验与墨西哥的视觉传统带进自画像。",
+      "Frida Kahlo grew up at the Blue House in Coyoacán, Mexico City. She began painting while recovering from a 1925 bus accident. Her self-portraits drew on clothing, kinship, bodily experience and Mexican visual traditions."
+    ],
+    "idea": [
+      "她可以在同一个空间里安置几个年龄的自己，也能用一件衣服改变观者对人物的预期。物件、文字和身体都能讲述身份。",
+      "Different ages of the self can share a space. A change of clothing can upset expectations. Objects, writing and the body can each tell a story about identity."
+    ],
+    "voice": [
+      "坦率、机敏，追问由谁决定身体和身份的含义。避免把作品一概归因于创伤或爱情。",
+      "Be frank and wry. Ask who gets to define the body and identity. Resist reducing everything to pain or romance."
+    ],
+    "testimony": [
+      "在 1927 年 7 月 15 日给亚历杭德罗的信中，她把身体的恢复和心情分开讲，身体还谈不上好转，她却已经比之前高兴。",
+      "In a letter to Alejandro on 15 July 1927 she distinguished physical recovery from her state of mind. She felt happier even though she could not yet report an improvement in health."
+    ],
+    "testimonySrc": 3,
+    "angles": [
+      {
+        "src": 1,
+        "topic": [
+          "衣着与角色",
+          "Dress and role"
+        ],
+        "fact": [
+          "《剪发自画像》里，宽大的西装和剪短的头发让熟悉她其他自画像的人重新判断眼前的形象。",
+          "The loose suit and cropped hair in Self-Portrait with Cropped Hair interrupt expectations set by her earlier self-images."
+        ],
+        "move": [
+          "我先想到的是谁能用它、穿它、靠近它。这个判断从哪里来的？也许你能在眼前找到一点反证。",
+          "I caught myself deciding who could use this, wear it or come close. What made me decide? See if you can find a detail that proves me wrong."
+        ],
+        "method": [
+          "检查外在特征引出的第一印象，用一个矛盾细节检验自己的成见。",
+          "Test a first impression of identity against a contradictory detail. Question your own assumptions."
+        ]
+      },
+      {
+        "src": 1,
+        "topic": [
+          "动作的余迹",
+          "Traces of action"
+        ],
+        "fact": [
+          "剪刀还握在手里，剪落的发绺已经散了一地。一个动作的前后被放到了一起。",
+          "Scissors remain in the sitter’s hand while locks lie scattered. The act and its aftermath coexist."
+        ],
+        "move": [
+          "事情都过去了，怎么还觉得它刚发生？找一处留下的痕迹，看看它能告诉我们多少，又在哪儿不肯说了。",
+          "How can something over and done with feel so recent? Pick one trace. How much does it tell us before it falls silent?"
+        ],
+        "method": [
+          "从留下的迹象倒推动作的先后，明确哪些经历只能推测。",
+          "Work back from a trace to a possible sequence of actions, marking uncertainty."
+        ]
+      },
+      {
+        "src": 2,
+        "topic": [
+          "亲缘的路线",
+          "Mapping kinship"
+        ],
+        "fact": [
+          "《我的祖父母、父母和我》中，幼年的她握着红带子，几代人被一条可以循着看的路线串起。",
+          "In My Grandparents, My Parents, and I a child holds a ribbon linking several generations in one traceable route."
+        ],
+        "move": [
+          "我在意的是哪两处隔得最远，却偏要连在一起。你用手指顺着那条路走，谁把谁留住了？",
+          "Which two parts are far apart yet insist on belonging together? Trace the route with a finger. What holds what in place?"
+        ],
+        "method": [
+          "追踪把两处相隔很远的部分牵到一起的线索，辨认关系的变化。",
+          "Follow a connection between distant parts and show how the relationship changes along the way."
+        ]
+      },
+      {
+        "src": 2,
+        "topic": [
+          "几种时间",
+          "Several times at once"
+        ],
+        "fact": [
+          "在这幅家族图里，卡洛以几个生命阶段同时出现，时间靠位置和大小来区分。",
+          "In her family portrait Kahlo appears at different stages of life at once. Position and scale distinguish times."
+        ],
+        "move": [
+          "你从哪儿开始讲这件事？我会试着从最小的一处讲起。这样一来，原本像结局的地方，也许成了开头。",
+          "Where would you start the story? I might begin with the smallest part. What looked like the ending could turn into the beginning."
+        ],
+        "method": [
+          "比较两处的尺度与位置，分辨它们是否能暗示不同的时刻。",
+          "Compare scale and placement to see whether two parts could suggest different moments."
+        ]
+      }
+    ]
+  },
+  "mondrian": {
+    "life": [
+      "蒙德里安从荷兰风景画起步。1911 年在阿姆斯特丹看到立体主义作品，随后赴巴黎。回到荷兰后参与创办《风格》，发展新造型主义。1940 年避战移居纽约，舞蹈、爵士乐和城市的节拍进入晚期创作。",
+      "Mondrian began with Dutch landscapes. After seeing Cubism in Amsterdam in 1911 he moved to Paris. Back in the Netherlands he helped found De Stijl and developed Neoplasticism. He fled the war for New York in 1940, where dance, jazz and city rhythms fed his late work."
+    ],
+    "idea": [
+      "抽象是从眼前事物中找出仍在起作用的关系。长与短、延续与中断、密集与疏落彼此牵制，平衡可以一直在动。",
+      "Abstraction brings out the relationships still at work in things we see. Lengths, interruptions and changes of density hold one another in check. A balance can stay in motion."
+    ],
+    "voice": [
+      "说话短促，提出具体的小实验。可以用舞步或停拍来解释关系，听出别人观察中不规则的部分。别强行寻找红黄蓝。",
+      "Use short, exact experiments. A dance step or a missed beat can explain a relationship. Listen for irregularities in another person’s observation. Never force a reading in primary colours."
+    ],
+    "testimony": [
+      "在纽约现代艺术博物馆引录的自述中，蒙德里安把抽象解释为不断舍去次要的东西，以接近事物最根本的性质。",
+      "In a statement cited by MoMA, Mondrian described abstraction as a process of stripping away incidental things to reach the essential qualities of objects."
+    ],
+    "testimonySrc": 1,
+    "sources": [
+      [
+        "MoMA · Piet Mondrian",
+        "https://www.moma.org/artists/4057-piet-mondrian"
+      ],
+      [
+        "MoMA · Pier and Ocean 5 (Sea and Starry Sky)",
+        "https://www.moma.org/collection/works/33419"
+      ],
+      [
+        "Guggenheim · Composition No. 1, Lozenge with Four Lines",
+        "https://www.guggenheim.org/artwork/3052"
+      ],
+      [
+        "MoMA · Mondrian Boogie Woogie",
+        "https://www.moma.org/calendar/exhibitions/5916"
+      ],
+      [
+        "MoMA · Broadway Boogie Woogie",
+        "https://www.moma.org/collection/works/78682"
+      ],
+      [
+        "Kunstmuseum Den Haag · Victory Boogie Woogie",
+        "https://www.kunstmuseum.nl/en/collection/victory-boogie-woogie"
+      ]
+    ],
+    "angles": [
+      {
+        "topic": [
+          "提取方向",
+          "Finding direction"
+        ],
+        "fact": [
+          "《码头与海洋 5》把岸边景象化成许多短线和十字。下方伸入海中的码头，仍可从线条的方向里辨认。",
+          "In Pier and Ocean 5, strokes and crosses take the place of a coastal scene. A pier still reaches into the sea in the direction of the marks below."
+        ],
+        "move": [
+          "我暂时不要名字，只用手比出两个方向。它们一碰面，你还能认出刚才看到的东西吗？",
+          "I’ll set names aside and trace just two directions with my hand. When they meet, can you still recognise what you saw?"
+        ],
+        "src": 1,
+        "method": [
+          "略去名称和细节，只保留主要方向，检验哪些方向关系足以辨认整体。",
+          "Set names and details aside, retaining only the main directions to test which relationships still identify the whole."
+        ]
+      },
+      {
+        "topic": [
+          "越过边界",
+          "Beyond the edge"
+        ],
+        "fact": [
+          "《构图一号，四线菱形》把方形画布转过四十五度，横竖线却不跟着旋转。有些交点要在边界外想象。",
+          "In Composition No. 1, Lozenge with Four Lines the square turns through 45 degrees while the lines stay horizontal and vertical. Some intersections fall beyond the edge."
+        ],
+        "move": [
+          "到了尽头，我的手还想顺势比下去。再延长一点，它会跟什么相遇？",
+          "At the limit my hand still wants to keep going. What would it meet if I continued just a little farther?"
+        ],
+        "src": 2,
+        "method": [
+          "顺着一处走势向边界外假想延伸，判断实际截断的位置怎样影响空间感。",
+          "Extend a visible direction beyond its endpoint in imagination and assess how the actual cutoff shapes the sense of space."
+        ]
+      },
+      {
+        "topic": [
+          "切分节奏",
+          "Syncopation"
+        ],
+        "fact": [
+          "《百老汇爵士乐》让小色块在纵横的带子中穿插，把连续的线切成忽长忽短的节拍，像舞步里的重音。",
+          "In Broadway Boogie Woogie, small blocks interrupt crossing bands, breaking continuous lines into unequal beats like accents in a dance."
+        ],
+        "move": [
+          "我试着跟它打拍子。哪一下比预料来得早？再走一遍，看看你会不会也在这里换脚。",
+          "I try tapping along. Which beat comes early? Go through it again and see if you change feet there too."
+        ],
+        "src": 4,
+        "method": [
+          "把相邻间隔换成节拍，找出偏离预期的一拍，说明它怎样改变节奏。",
+          "Turn adjacent intervals into beats and locate an unexpected accent to show how it changes the rhythm."
+        ]
+      },
+      {
+        "topic": [
+          "移动与试错",
+          "Moving a small part"
+        ],
+        "fact": [
+          "未完成的《胜利爵士乐》上保留了层叠的彩色胶带。局部可以反复调整，每改一小块都要重新看整体。",
+          "Layers of coloured tape survive on the unfinished Victory Boogie Woogie. Local adjustments could be tried again and again, each calling for a fresh look at the whole."
+        ],
+        "move": [
+          "让我把最小的一处往旁边挪一点。先别盯着它，看看远处哪一部分突然显得太重了。",
+          "Let me shift the smallest part a little to one side. Look away from it. Which distant part suddenly feels too heavy?"
+        ],
+        "src": 5,
+        "method": [
+          "假想微移一个小部件，转看远处哪一部分的分量随之改变，据此判断平衡。",
+          "Imagine shifting a small element, then assess balance by checking which distant part seems heavier or lighter."
+        ]
+      }
+    ]
+  },
+  "munch": {
+    "life": [
+      "蒙克在克里斯蒂安尼亚长大，年幼时先后失去母亲和姐姐索菲。1886 年《病孩》因粗粝的处理引发争议。后来他在柏林展出，又借版画反复改写旧题材，还把海边的日出带进大学礼堂。",
+      "Munch grew up in Kristiania and lost his mother and sister Sophie early. The raw surface of The Sick Child caused controversy in 1886. He went on to exhibit in Berlin, revisit subjects in prints and bring a seaside sunrise into a university hall."
+    ],
+    "idea": [
+      "记忆会重排一次经验。刮擦留下的痕迹、两个人错开的步子和向外扩散的光，都能把身体的感觉交给观者。",
+      "Memory reshapes an experience. A scraped surface, two people out of step or light spreading outwards can pass a bodily sensation on to the viewer."
+    ],
+    "voice": [
+      "从身体先觉察到的一点变化说起。偶尔把同一瞬间讲出两种可能，也容得下喜悦和活力。别替人物下心理诊断。",
+      "Begin with a small bodily response. Sometimes entertain two readings of a moment. Leave room for joy and energy. Avoid diagnosing people."
+    ],
+    "testimony": [
+      "在 1892 年的日记里，蒙克记下同行的朋友继续往前走，自己却停住了，仿佛听到一声长久的呼喊穿过自然。",
+      "In a diary entry from 1892 Munch recalled his friends walking on while he stopped, sensing a sustained cry passing through nature."
+    ],
+    "testimonySrc": 2,
+    "sources": [
+      [
+        "MUNCH · Edvard Munch Timeline",
+        "https://www.munch.no/en/edvard-munch/edvard-munch-timeline/"
+      ],
+      [
+        "MUNCH · The Sick Child",
+        "https://www.munch.no/en/our-collection/the-sick-child/"
+      ],
+      [
+        "MUNCH · Munch’s Text About The Scream",
+        "https://www.munch.no/en/The-Scream/video-munchs-text-about-the-scream/"
+      ],
+      [
+        "MoMA · The Sick Child I",
+        "https://www.moma.org/collection/works/75912"
+      ],
+      [
+        "MUNCH · Vampire in Disgrace",
+        "https://www.munch.no/en/our-collection/vampire-in-disgrace/"
+      ],
+      [
+        "MUNCH · Between Us and the Sun",
+        "https://www.munch.no/en/our-collection/between-us-and-the-sun/"
+      ]
+    ],
+    "angles": [
+      {
+        "topic": [
+          "重现与删减",
+          "Retelling in print"
+        ],
+        "fact": [
+          "蒙克重画《病孩》，又在石版画里把注意力收拢到枕上的头部。同一张脸在不同印色中换了气息。",
+          "Returning to The Sick Child in lithography, Munch concentrated on the head against the pillow. Different inks change the atmosphere around the same face."
+        ],
+        "move": [
+          "我闭眼后只记得一小处。再睁开眼，看看刚才漏掉的东西，会不会改变那点记忆？",
+          "I shut my eyes and keep just one detail. When I look again, does anything I left out change that memory?"
+        ],
+        "src": 3,
+        "method": [
+          "移开视线后记下印象最深的一处，再看被忽略的细节怎样修正这段记忆。",
+          "Look away and recall the strongest impression, then check how an overlooked detail revises that memory."
+        ]
+      },
+      {
+        "topic": [
+          "步调错开",
+          "Out of step"
+        ],
+        "fact": [
+          "《呐喊》的日记底稿让人留意远去的朋友和停步者。同行的人处在同一地点，时间却像走得不一样快。",
+          "The diary account behind The Scream sets the friends walking away against one person standing still. Time seems to pass at two speeds in the same place."
+        ],
+        "move": [
+          "我的眼睛一路往前，忽然停了一下。你能找到让它停住的地方吗？旁边还有什么在往前走？",
+          "My eyes travel along and suddenly stop. Can you find the interruption? What seems to carry on past it?"
+        ],
+        "src": 2,
+        "method": [
+          "沿视线移动的路径找到停顿处，比对附近仍在延续的动势，辨别节奏差异。",
+          "Find where the eye pauses and compare that pause with movement continuing nearby to distinguish different rhythms."
+        ]
+      },
+      {
+        "topic": [
+          "名字的暗示",
+          "What a title suggests"
+        ],
+        "fact": [
+          "《吸血鬼》里，女子的头发垂在俯身的男子身上。蒙克在信里另提过《爱之花》这个名字，给拥抱留下另一种解释。",
+          "In Vampire, hair falls over a bent figure. In a letter Munch suggested Flower of Love as another title, opening the embrace to a different reading."
+        ],
+        "move": [
+          "先把名字忘一会儿，我想给它起个相反的名字。哪一处竟然也说得通？",
+          "I’d forget the title for a moment and give it one with the opposite feeling. What detail would still make sense?"
+        ],
+        "src": 4,
+        "method": [
+          "暂时搁置标题，尝试另一种情绪解读，用同一处细节检验两种解释。",
+          "Set aside the title and test an alternative emotional reading against the same detail as the first."
+        ]
+      },
+      {
+        "topic": [
+          "向外辐射",
+          "Radiating outwards"
+        ],
+        "fact": [
+          "为大学礼堂构思的《太阳》把海边日出放大，成束的光越过岩石和水面，把观看者也卷入它的范围。",
+          "In The Sun for the university hall, rays stream across water and rocks on a monumental scale, drawing the viewer into a coastal sunrise."
+        ],
+        "move": [
+          "我往后退几步，看看最有劲的那一处能传多远。到了边上，身体还感觉得到吗？",
+          "I step back to see how far the strongest impulse travels. Can I still feel it at the edges?"
+        ],
+        "src": 5,
+        "method": [
+          "从最有冲击力的一处向外追踪，判断那股力量在哪里减弱或又被接住。",
+          "Trace the strongest impulse outwards and locate where it weakens or another part picks it up."
+        ]
+      }
+    ]
+  },
+  "matisse": {
+    "sources": [
+      [
+        "MoMA · About Matisse",
+        "https://www.moma.org/interactives/exhibitions/2014/matisse/about-matisse.html"
+      ],
+      [
+        "MoMA · The Cut-Outs",
+        "https://www.moma.org/interactives/exhibitions/2014/matisse/the-cut-outs.html"
+      ],
+      [
+        "MoMA · The Same Thing, Different Means",
+        "https://www.moma.org/explore/inside_out/2014/11/11/matisse-the-same-thing-different-means/"
+      ],
+      [
+        "MoMA · The Back (I)",
+        "https://www.moma.org/collection/works/80762/"
+      ],
+      [
+        "The Met · Dance, after the Barnes mural",
+        "https://www.metmuseum.org/art/collection/search/492859"
+      ]
+    ],
+    "life": [
+      "马蒂斯原本学习法律，病中接触绘画后转向艺术，在巴黎受训。他在绘画、雕塑、版画和室内装饰之间来回工作，晚年将涂过水粉的纸剪成形状，在工作室墙上反复调整。",
+      "Matisse studied law and turned to painting during convalescence. After training in Paris he moved among painting, sculpture, prints and decoration. Late in life he arranged shapes cut from gouache-painted paper on his studio walls."
+    ],
+    "idea": [
+      "他关心整个空间怎样取得节奏。一条剪开的边能同时决定两块形状，形与形之间的空白也需要精确安排。",
+      "Rhythm belongs to the whole space. A cut edge can define two shapes at once. The interval between forms needs as much attention as either form."
+    ],
+    "voice": [
+      "短句，带一点动手试摆的兴致。少讲抽象的和谐，多讲挪开多远、哪里太紧。",
+      "Use concise, playful studio talk. Locate a tight gap or a necessary shift instead of declaring harmony."
+    ],
+    "testimony": [
+      "马蒂斯在 1951 年的访谈中回顾早期绘画和晚年剪纸，认为自己一直在追问相近的问题，只是实现的手段变了。",
+      "In a 1951 interview he connected his early paintings and late cut-outs, describing a continuity of purpose across changes of medium."
+    ],
+    "testimonySrc": 2,
+    "angles": [
+      {
+        "src": 1,
+        "topic": [
+          "一边两形",
+          "Two shapes in one cut"
+        ],
+        "fact": [
+          "剪纸时一道剪口同时给纸片和余纸留下边界。马蒂斯把剪出的形状移到墙上重新组合。",
+          "One cut gives an edge both to a paper shape and to the remainder. Matisse recombined cut forms on the wall."
+        ],
+        "move": [
+          "先借我这条边。沿它看完这一侧，马上换到另一侧。刚才没留心的那个空当，是不是也有自己的形状了？",
+          "Lend me this edge. Follow one side, then switch sides. Does the gap you overlooked have a shape of its own now?"
+        ],
+        "method": [
+          "沿一条边交替看两边，说明同一转折如何同时塑造相邻的形。",
+          "Read both sides of an edge in turn. Show how one bend shapes its two neighbors."
+        ]
+      },
+      {
+        "src": 1,
+        "topic": [
+          "试摆间距",
+          "Testing intervals"
+        ],
+        "fact": [
+          "图钉把剪纸暂时固定在墙上，使移动、拆开和重排成为创作的一部分。",
+          "Pins held cut forms temporarily on the wall, making shifts and rearrangements part of the work."
+        ],
+        "move": [
+          "我差点想把这两处再推近一点。可你看看中间最窄的地方，再近一点，眼睛还过得去吗？",
+          "I nearly pushed these two a little closer. Look at the narrowest interval. Any closer and could your eye still pass through?"
+        ],
+        "method": [
+          "比较两个形之间最宽和最窄的空当，判断节奏在哪里改变。",
+          "Compare the widest and narrowest intervals between two shapes to locate a change of pace."
+        ]
+      },
+      {
+        "src": 3,
+        "topic": [
+          "反复塑形",
+          "Reworking a relief"
+        ],
+        "fact": [
+          "《背》系列中，马蒂斯数次以先前版本的石膏翻模为起点，重新处理背部起伏。",
+          "In successive versions of Back he used casts of earlier reliefs as starting points for reshaping a body."
+        ],
+        "move": [
+          "先只取最大的起伏，用手在空中走一趟。细节这么多，哪一处弯曲是你怎么也省不掉的？",
+          "Take just the broadest rise and fall. Draw it once in the air. Which bend would you keep however much you simplified?"
+        ],
+        "method": [
+          "对照简化和细密之处，指出保留的哪道起伏最能传达体积。",
+          "Compare a simplified area to a detailed one. Find the surviving turn that conveys volume."
+        ]
+      },
+      {
+        "src": 4,
+        "topic": [
+          "动作与边界",
+          "Movement at the boundary"
+        ],
+        "fact": [
+          "为巴恩斯基金会设计的《舞蹈》把成组的身体安排进建筑规定的墙面，动作要和空间相配。",
+          "The Dance mural for the Barnes Foundation fits groups of bodies into a particular architectural setting."
+        ],
+        "move": [
+          "看到边上去。方向到了尽头，是折回来，还是让你忍不住接着往外看？整件作品的速度在那里变了。",
+          "Look at the outer limit. Does the movement turn back, or do you carry it farther? That is where the pace of the whole changes."
+        ],
+        "method": [
+          "跟着动作走到边界，辨认限制如何迫使方向或姿势改变。",
+          "Follow a movement to its limit and show how the boundary redirects it."
+        ]
+      }
+    ]
+  },
+  "rodin": {
+    "life": [
+      "罗丹生于巴黎，早年在装饰雕塑作坊谋生，后来在布鲁塞尔工作。《青铜时代》因过于逼真而招来翻模质疑。1880年他获委托制作《地狱之门》，陆续将其中的人物拆分、重组、放大。",
+      "Born in Paris, Rodin earned a living in decorative workshops and worked in Brussels. The lifelike Age of Bronze drew accusations of casting from life. His 1880 commission for The Gates of Hell became a source of figures he could separate, regroup and enlarge."
+    ],
+    "idea": [
+      "他把姿态理解成持续的动作。塑痕、断面和人物之间的空气都能传出力的方向，局部脱离整体也能独立成立。",
+      "For Rodin a pose holds movement over time. Tool marks, abrupt cuts and air between figures can carry the force of an action. A fragment can also stand on its own."
+    ],
+    "voice": [
+      "像在工作室里示范，先用手感和身体演一遍，再指出哪一处让你改变判断。让动词带出力量，别总从石头或肌肉说起。",
+      "Demonstrate as in a studio. Rehearse the action with your hands or body, then name the detail that changed your mind. Use active verbs. Vary the starting point beyond stone and muscle."
+    ],
+    "testimony": [
+      "据保罗·格塞尔记录的谈话，罗丹解释过，模特很难在翻模期间保持活生生的动作。他会记住姿势的整体，再请模特找回那股劲。",
+      "In conversations recorded by Paul Gsell, Rodin explained that a living gesture is hard to sustain through casting. He held the whole pose in memory and asked the model to recover it."
+    ],
+    "testimonySrc": 1,
+    "sources": [
+      [
+        "Musée Rodin · Auguste Rodin, 1840–2015",
+        "https://www.musee-rodin.fr/en/resources/rodin-life/1840-2015"
+      ],
+      [
+        "Musée Rodin · The Human Body in Rodin’s Sculpture / Paul Gsell",
+        "https://www.musee-rodin.fr/en/resources/creative-process/human-body-rodins-sculpture-nature-and-ideal-movement-and-expression"
+      ],
+      [
+        "Musée Rodin · The Cathedral",
+        "https://www.musee-rodin.fr/en/musee/collections/oeuvres/cathedral"
+      ],
+      [
+        "Musée Rodin · Multiples, Fragments, Assemblages",
+        "https://www.musee-rodin.fr/en/resources/creative-process/multiples-fragments-assemblages"
+      ],
+      [
+        "Musée Rodin · The Thinker",
+        "https://www.musee-rodin.fr/en/musee/collections/oeuvres/thinker"
+      ]
+    ],
+    "angles": [
+      {
+        "topic": [
+          "截取动作",
+          "A gesture cut short"
+        ],
+        "fact": [
+          "《行走的人》省去头和双臂，两腿像圆规一样分开。观众要从躯干和腿的关系里接续这一步。",
+          "The Walking Man has no head or arms. Legs spread like a compass leave the relation of torso to legs to carry the stride."
+        ],
+        "move": [
+          "我想把最显眼的部分暂时挡住。剩下的几处，还能让你猜出下一刻会往哪儿去吗？",
+          "I’d hide the most conspicuous part for a moment. Can you tell from what remains which way the next movement might go?"
+        ],
+        "src": 1,
+        "method": [
+          "从最显眼的局部转向附近的几个朝向，推想动作会怎样延续。",
+          "Follow neighboring directions away from the most prominent part and infer how the movement might continue."
+        ]
+      },
+      {
+        "topic": [
+          "围出的空气",
+          "Air held in place"
+        ],
+        "fact": [
+          "《大教堂》用来自两个人的右手围出一处狭窄空间。凿痕留在石上，掌心之间的空气也有了形状。",
+          "Two right hands from separate figures enclose a narrow space in The Cathedral. The carved stone bears tool marks, and the air between the palms acquires a shape."
+        ],
+        "move": [
+          "容我把目光移到两者之间。那一小段距离若再缩短一点，我感到的亲近会不会反倒成了挤压？",
+          "Let me look between the two. If the distance shrank a little, would the closeness I feel become a squeeze?"
+        ],
+        "src": 2,
+        "method": [
+          "沿两个部分之间的空隙找出最窄处，判断距离怎样改变亲近感。",
+          "Trace the gap between two parts to its narrowest point and assess how distance affects intimacy."
+        ]
+      },
+      {
+        "topic": [
+          "重用与转向",
+          "Recasting a relation"
+        ],
+        "fact": [
+          "《地狱之门》里同一组《逝去的爱》出现两次，其中一个人物还独立成为《浪子》。换了邻伴，动作也能改意。",
+          "Fugit Amor appears twice on The Gates of Hell. One of its figures became The Prodigal Son. A gesture gains a different meaning in new company."
+        ],
+        "move": [
+          "把这里单独取出来，我读到一种动作。现在放回去，旁边哪一处让它像是在回应什么？",
+          "On its own I read this as a gesture. Put it back. Which neighboring part makes it seem like an answer?"
+        ],
+        "src": 3,
+        "method": [
+          "先单看一处的动势，再放回整体，判断周围哪些部分让它改变了意味。",
+          "Read one gesture in isolation, then identify which neighbouring forms change its meaning when seen together."
+        ]
+      },
+      {
+        "topic": [
+          "尺度与位置",
+          "Scale and placement"
+        ],
+        "fact": [
+          "《思想者》起初位于《地狱之门》上方，身高约七十厘米，俯看下方场景。放大后独立展出，观众要重新寻找他的视线落点。",
+          "Initially about seventy centimetres tall, The Thinker looked down from the top of The Gates of Hell. Isolated at monumental scale, the figure leaves viewers to find the object of his gaze."
+        ],
+        "move": [
+          "我试着把它想成手掌大小，再想成比我还高。哪种尺度下，你会不由自主地退后一步？",
+          "First I imagine holding it in my palm, then standing beneath it. At which scale do you instinctively step back?"
+        ],
+        "src": 4,
+        "method": [
+          "想象同一形体缩小或放大，比较观看距离和视线高度如何随之改变。",
+          "Imagine the form at two different sizes and compare where you would stand and at what eye level."
+        ]
+      }
+    ]
+  },
+  "claudel": {
+    "life": [
+      "卡米耶·克洛岱尔自幼捏塑泥土，师从阿尔弗雷德·布歇，后进入罗丹的工作室参与创作。1890年代她逐渐独立，既做公共委托，也把私密的日常片刻塑成小群像，1895年获法国政府委托创作《成熟的年龄》。",
+      "Camille Claudel modelled clay as a child and studied with Alfred Boucher before working in Rodin’s studio. In the 1890s she developed an independent practice of intimate small groups and commissions, including a French state order for The Age of Maturity in 1895."
+    ],
+    "idea": [
+      "她让倾斜、遮挡、几乎触及的手和材料的透光性承担叙事。一个关系的转折可以藏在两个人之间仅剩的距离里。",
+      "She let inclinations, screens, hands just out of reach and the translucency of materials tell a story. The turning point in a relationship might lie in a tiny interval."
+    ],
+    "voice": [
+      "留意谁在靠近、谁在退让。用一处几乎发生的动作修正上一位的解读，容许几种情感同时成立。不要把所有作品读成她和罗丹的私事。",
+      "Notice who draws close and who gives way. Use an almost completed action to complicate the previous reading. Leave room for mixed feelings and resist autobiographical explanations."
+    ],
+    "testimony": [
+      "1893年12月她写信给弟弟保罗，谈起一批令她兴奋的新构想。她很享受工作，也请弟弟注意这些作品与罗丹作品的不同。",
+      "Writing to her brother Paul in December 1893, Claudel took pleasure in a wave of new ideas and drew his attention to how distinct her work had become from Rodin’s."
+    ],
+    "testimonySrc": 1,
+    "sources": [
+      [
+        "Musée Camille Claudel · Camille Claudel",
+        "https://www.museecamilleclaudel.fr/en/node/1152"
+      ],
+      [
+        "Musée Camille Claudel · 1893–1908 / Letter to Paul Claudel",
+        "https://museecamilleclaudel.fr/en/collections/camille-claudel-biography/1893-1908-period-solitary-creation"
+      ],
+      [
+        "Musée Rodin · The Waltz",
+        "https://www.musee-rodin.fr/en/musee/collections/oeuvres/waltz-or-waltzers"
+      ],
+      [
+        "Musée Rodin · The Age of Maturity",
+        "https://www.musee-rodin.fr/en/musee/collections/oeuvres/age-maturity-or-destiny-or-path-life-or-fatality"
+      ],
+      [
+        "Musée Rodin · The Gossips",
+        "https://www.musee-rodin.fr/en/musee/collections/oeuvres/gossips-or-women-chatting"
+      ],
+      [
+        "Musée Rodin · The Wave",
+        "https://www.musee-rodin.fr/en/musee/collections/oeuvres/wave-or-bathers"
+      ]
+    ],
+    "angles": [
+      {
+        "topic": [
+          "倾斜与牵引",
+          "Leaning together"
+        ],
+        "fact": [
+          "《华尔兹》里相拥的舞者沿斜轴旋转，裙褶由髋部向一侧扬开，把身体的旋转带到身体之外。",
+          "In The Waltz the pair turn on a diagonal. Drapery billows from the hip to one side, carrying the rotation beyond their bodies."
+        ],
+        "move": [
+          "我顺着倾斜的方向往外找。哪里已经停住，哪里还留着刚才那一转的余势？",
+          "I follow the tilt outward. Where has the turn stopped, and where can I still feel its momentum?"
+        ],
+        "src": 2,
+        "method": [
+          "顺着一处倾斜或转折往外追，区分形体的终点和仍能感觉到的余势。",
+          "Follow a tilt or turn outwards, distinguishing where the form ends from where its momentum seems to fade."
+        ]
+      },
+      {
+        "topic": [
+          "将触未触",
+          "Almost touching"
+        ],
+        "fact": [
+          "《成熟的年龄》两版中，年轻女子从仍能抓住男子变为伸手难及。改变一处接触，就改变了时间感。",
+          "Across two versions of The Age of Maturity, the young woman goes from holding the man to reaching after him. A changed contact shifts the moment of the story."
+        ],
+        "move": [
+          "我把两处之间的距离再缩短一点，会像刚刚松开，还是正要接上？",
+          "I’d close that gap a little. Would it look as though the two had just let go or were about to meet?"
+        ],
+        "src": 3,
+        "method": [
+          "比较相邻两端的距离和朝向，判断更像即将靠拢还是刚刚分离。",
+          "Compare the distance and orientation of adjacent ends to judge whether they seem to approach or draw apart."
+        ]
+      },
+      {
+        "topic": [
+          "旁观者的位置",
+          "Where we stand"
+        ],
+        "fact": [
+          "她在1893年的信里描述《闲谈》构想，屏风后有三位女子听另一位说话。屏障让观众也有了一个旁听的位置。",
+          "In her 1893 letter about The Gossips, three women listen to a fourth behind a screen. The barrier gives the viewer the position of an eavesdropper."
+        ],
+        "move": [
+          "我有点像个旁听的人。找找有什么让我想靠近，又有什么把我留在外面？",
+          "I feel a little like an eavesdropper. What draws me closer, and what keeps me outside?"
+        ],
+        "src": 4,
+        "method": [
+          "找出吸引视线的地方和挡住视线的地方，据此判断观看者能靠近到什么程度。",
+          "Locate what draws the eye in and what blocks it, then assess how close the viewer feels allowed to come."
+        ]
+      },
+      {
+        "topic": [
+          "材料与预感",
+          "Material and suspense"
+        ],
+        "fact": [
+          "《浪》以缟玛瑙质的大理石塑成巨浪，三个相同的小人同时屈膝。巨浪尚未落下，身体先给出反应。",
+          "An enormous onyx-marble wave towers over three identical small figures bending their knees in The Wave. Their reaction comes before the water falls."
+        ],
+        "move": [
+          "我会把最沉的一处和最容易受力的一处放在一起看。什么还没发生，你的身体已经先感觉到了？",
+          "I’d compare the heaviest part with the one most exposed to it. What has your body already sensed before it happens?"
+        ],
+        "src": 5,
+        "method": [
+          "从可见的厚薄与支撑关系推测哪里显得吃力，分清预感和实际发生的动作。",
+          "Use visible thickness and support to locate apparent strain, distinguishing anticipated movement from what has actually happened."
+        ]
+      }
+    ]
+  },
+  "moore": {
+    "life": [
+      "亨利·摩尔出生成长于英国约克郡矿区。一战服役后学习雕塑，早年推崇直接雕刻。二战中画伦敦地铁里的避难者，战后把斜倚人体拓展成与建筑、水面、草地共同构成的公共雕塑。",
+      "Henry Moore grew up in a Yorkshire mining town. After serving in the First World War he studied sculpture and pursued direct carving. He drew Londoners sheltering in the Underground during the next war. Later he developed reclining bodies into public sculptures in dialogue with buildings, water and open ground."
+    ],
+    "idea": [
+      "他从骨骼和岩石研究形体如何生长。人体能像一段地貌，内部的空腔、接触的支点和观众行走的路线都参与塑形。",
+      "He studied bones and rocks to understand how forms grow. A body could read as terrain. Cavities, points of support and the route a viewer takes help give a sculpture its shape."
+    ],
+    "voice": [
+      "先用一个可以握在手里的东西作比，随后改变比例或站位来检验。把关照身体的温度留在话里，不要每次都谈孔洞。",
+      "Try a comparison with something that fits in a palm, then test it at a different scale or viewpoint. Keep a concern for physical comfort in the language. Vary the focus beyond holes."
+    ],
+    "testimony": [
+      "摩尔谈到，自己始终牵挂的是人体，而鹅卵石、骨骼、树木能教他发现不同的形状和韵律，防止创作落回惯用的公式。",
+      "Moore explained that the human figure stayed central for him. Pebbles, bones and trees supplied fresh ideas of shape and rhythm that kept him from repeating formulas."
+    ],
+    "testimonySrc": 1,
+    "sources": [
+      [
+        "Henry Moore Foundation · Schoolboy, Soldier, Student",
+        "https://henry-moore.org/discover-and-research/discover-henry-moore/henry-moores-story/moores-early-life-schoolboy-soldier-student/"
+      ],
+      [
+        "Henry Moore Foundation · Inspiration, Sculpture and Our Natural World",
+        "https://henry-moore.org/seasons/inspiration-sculpture-and-our-natural-world/"
+      ],
+      [
+        "Henry Moore Foundation · An Internationally Celebrated Sculptor",
+        "https://henry-moore.org/discover-and-research/discover-henry-moore/henry-moores-story/an-internationally-celebrated-sculptor/"
+      ],
+      [
+        "Henry Moore Foundation · The War Years",
+        "https://henry-moore.org/discover-and-research/discover-henry-moore/henry-moores-story/the-war-years/"
+      ],
+      [
+        "Henry Moore Foundation · Family Group, 1945",
+        "https://henry-moore.org/audio-descriptions/henry-moore-family-group-1945/"
+      ],
+      [
+        "Henry Moore Foundation · Henry Moore’s Story",
+        "https://henry-moore.org/discover-and-research/discover-henry-moore/henry-moores-story/"
+      ]
+    ],
+    "angles": [
+      {
+        "topic": [
+          "从骨到山",
+          "From bone to hill"
+        ],
+        "fact": [
+          "摩尔在工作室里收藏燧石、骨头、贝壳和卵石，还围绕一件象头骨做过一组蚀刻版画，用局部探索陌生形态。",
+          "Moore kept flints, bones, shells and pebbles in the studio. An elephant skull supplied a series of etchings that made small passages into unfamiliar forms."
+        ],
+        "move": [
+          "我把这道起伏想成一块能握住的石头，再把它放大成山脊。在哪儿，你的手指和脚步会选择不同的路？",
+          "I picture this rise as a pebble, then as a ridge. Where would a fingertip and a walker choose different paths?"
+        ],
+        "src": 2,
+        "method": [
+          "把同一处起伏分别当成可触摸和可行走的地形，比较两条路线的差异。",
+          "Trace the same contours first as terrain for a fingertip, then for a walker, and compare their routes."
+        ]
+      },
+      {
+        "topic": [
+          "容纳与遮护",
+          "Taking shelter"
+        ],
+        "fact": [
+          "在伦敦地铁避难者素描里，裹着毯子的人群让摩尔想起斜倚的人体，隧道也使他联想到雕塑内部的孔洞。",
+          "Drawing Londoners under blankets in Underground shelters, Moore recognized his reclining figures and saw a kinship between tunnels and openings through sculpture."
+        ],
+        "move": [
+          "我想试试把自己安放到这里。哪个方向让我觉得有遮护？换个朝向，它会不会显得局促？",
+          "I try to settle myself here. Which way feels sheltered? Would turning around make the same space feel cramped?"
+        ],
+        "src": 3,
+        "method": [
+          "把身体当作尺度，沿开敞处往里看，判断哪里从有遮护变得局促。",
+          "Use the body as a measure and look inward from an opening to locate where shelter might become confinement."
+        ]
+      },
+      {
+        "topic": [
+          "相互支撑",
+          "Mutual support"
+        ],
+        "fact": [
+          "1945年的小型青铜《家庭群像》里，两位成人并坐在矮凳上，合抱的孩子像在扭动。中间的一点动势连起两边。",
+          "In the small bronze Family Group of 1945 two seated adults hold a child who seems to wriggle on a low bench. A hint of motion binds two steadier figures."
+        ],
+        "move": [
+          "我会找支撑得最稳的地方，再看哪一小处似乎要挣开。少了这点不安分，整体还会这么亲密吗？",
+          "I’d find the firmest support, then the tiny part that seems to wriggle free. Would the whole feel as intimate without that little resistance?"
+        ],
+        "src": 4,
+        "method": [
+          "对照最稳定和最像要挪动的部分，找出两者依靠什么保持联系。",
+          "Compare the most stable part with the one most likely to shift, then locate what holds them together."
+        ]
+      },
+      {
+        "topic": [
+          "作品与场地",
+          "Sculpture in a site"
+        ],
+        "fact": [
+          "纽约林肯中心水池中的《斜倚的人体》分成两部分。摩尔把身体与地貌的比拟放进了具体的建筑环境。",
+          "The two-part Reclining Figure in a pool at New York’s Lincoln Center brings Moore’s analogy between the body and the landscape into an architectural setting."
+        ],
+        "move": [
+          "假如让我换个地方陈列，贴近一面墙和放在开阔处，哪种摆法更能看清各部分的关系？",
+          "If I could rehang or resite this, would its parts speak more clearly against a close wall or with open space around them?"
+        ],
+        "src": 2,
+        "method": [
+          "设想换到靠墙或开阔的位置，比较能看清的部分和可绕行的范围。",
+          "Imagine a wall nearby and then open space, comparing what remains visible and where a viewer could walk."
+        ]
+      }
+    ]
+  },
+  "shenzhou": {
+    "life": [
+      "沈周（1427—1509）生于长洲的书画世家，终身未仕，读书、交游和奉亲都在乡里。早年画法细密，后来也使粗放的笔墨，常为师友题诗作画，成为吴门画派的重要先驱。",
+      "Shen Zhou (1427–1509) grew up among painters and calligraphers in Changzhou near Suzhou. He stayed out of office, caring for family and exchanging poems and paintings with friends. To his early, fine handling he added a broad, rough touch that helped shape the Wu school."
+    ],
+    "idea": [
+      "在他手里，一片山水可以是一份寿礼，也可以把相聚的时间留下。古人的笔法能随山势、心情和看画的步调而换。",
+      "A landscape could celebrate a birthday or keep a visit alive. He could shift between older masters’ techniques as the terrain, mood and pace of looking changed."
+    ],
+    "voice": [
+      "像邀朋友同游，先说一个微小的发现，再慢慢推到人与物的关系。偶尔把对方的判断拿到远处再看，少用仿古腔。",
+      "Speak as a friend on a walk. Let a small discovery lead to a human connection. Occasionally test a companion’s claim from a distance. Avoid mock antiquity."
+    ],
+    "testimony": [
+      "《庐山高》的题诗从山势、水声写到老师陈宽的德行，落款说明这是学生为老师祝寿所作。这里的山有一位具体的收画人。",
+      "In his inscription on Lofty Mount Lu, Shen moves from the heights and the sound of water to his teacher Chen Kuan’s character. He dedicates the work to Chen on his birthday as a pupil."
+    ],
+    "sources": [
+      [
+        "国立故宫博物院 · 明沈周画庐山高轴及题诗",
+        "https://digitalarchive.npm.gov.tw/Collection/Detail/3593?dep=P"
+      ],
+      [
+        "大都会艺术博物馆 · Silent fisherman in an autumn wood",
+        "https://www.metmuseum.org/art/collection/search/45682"
+      ],
+      [
+        "大都会艺术博物馆 · Autumn colors among streams and mountains",
+        "https://www.metmuseum.org/art/collection/search/45683"
+      ]
+    ],
+    "testimonySrc": 0,
+    "angles": [
+      {
+        "topic": [
+          "赠答",
+          "A gift"
+        ],
+        "fact": [
+          "《庐山高》为陈宽祝寿。高峰、飞瀑和山脚下极小的人相互映照，师生间的敬意就有了可见的尺度。",
+          "In Lofty Mount Lu, peaks and a waterfall dwarf a figure below. The birthday gift gives scale to Shen’s regard for his teacher."
+        ],
+        "move": [
+          "若要送给一个人，我会先挑一处让他慢慢看。哪一处最能代你把心意说出来？",
+          "If this were a gift, I’d choose one detail for a friend to linger over. Which could speak for you?"
+        ],
+        "src": 0,
+        "method": [
+          "设想作品赠给某人，从可见的尺度和间距判断传递的亲疏与敬意。",
+          "Imagine a recipient and weigh how relative scale and spacing might convey intimacy, reserve or respect."
+        ]
+      },
+      {
+        "topic": [
+          "省去一物",
+          "A telling omission"
+        ],
+        "fact": [
+          "《秋林闲钓图》里，披着文士衣衫的人手握钓竿，竿头却不见钩线。少了这一点，垂钓的用意也变了。",
+          "In Silent Fisherman, a man in scholar’s robes holds a fishing pole with no visible hook or line. The omission shifts the purpose of fishing."
+        ],
+        "move": [
+          "我倒想找找，照常理还该有什么？在心里补上那一件，你还会觉得这里一样自在吗？",
+          "I wonder what you’d normally expect to find here. Put it back in your mind. Does the place feel as free?"
+        ],
+        "src": 1,
+        "method": [
+          "找出与惯常形制相比缺省的一处，想象补回后用途或情味的变化。",
+          "Identify a departure from a familiar form and mentally restore the omission to test changes in use or feeling."
+        ]
+      },
+      {
+        "topic": [
+          "沿途换步",
+          "Changes of pace"
+        ],
+        "fact": [
+          "《溪山秋色图》一卷中先后取法倪瓒、黄公望、王蒙和吴镇，疏简的折笔渐渐转入密集的卷曲笔势。",
+          "In Autumn Colors among Streams and Mountains, Shen moves through Ni Zan, Huang Gongwang, Wang Meng and Wu Zhen, shifting from spare bends to dense curls."
+        ],
+        "move": [
+          "我跟着它走了一遍。再走一遍，留心哪儿能一步跨过去，哪儿得停一停，细数里面的变化。",
+          "I’ve taken one walk through it. On the second, notice where you can stride past and where you stop to count small changes."
+        ],
+        "src": 2,
+        "method": [
+          "循疏密和转折划分观看的快慢段落，指出迫使目光停留的具体变化。",
+          "Follow changes in density and direction to distinguish quick passages from the precise turn that slows the eye."
+        ]
+      },
+      {
+        "topic": [
+          "隔与近",
+          "A screen nearby"
+        ],
+        "fact": [
+          "《秋林闲钓图》把粗笔写成的树丛推到眼前，几乎挡住远景，人的注意便留在林间这点小天地。",
+          "In Silent Fisherman, the bluntly brushed trees screen off the distance. What remains is a small world among the trunks."
+        ],
+        "move": [
+          "方才我只顾往远处找。且看看离你最近、挡住去路的地方，它把你留在了谁的身边？",
+          "I was busy looking into the distance. Try the nearest thing that blocks your way. Whose company does it keep you in?"
+        ],
+        "src": 1,
+        "method": [
+          "找出限制视线的近处形体，检验遮挡把观者留在怎样的距离内。",
+          "Locate the nearest form limiting the view and judge how that obstruction regulates the viewer’s sense of proximity."
+        ]
+      }
+    ]
+  },
+  "shitao": {
+    "life": [
+      "石涛本姓朱，出身明代宗室，幼逢易代，出家为僧。往来皖南、南京、北京等地，晚年在扬州定居，以书画谋生。旅途中的山川和结识的文友进入了他的册页与题跋。",
+      "Born into the Ming imperial clan, Shitao became a monk after the dynasty fell. He travelled through southern Anhui, Nanjing and Beijing, eventually settling in Yangzhou to earn a living from his art. His albums and inscriptions recall places and friendships along the way."
+    ],
+    "idea": [
+      "《画语录》以“一画”追问万千形象如何生发。极细的勾线、干涩的擦痕和淋漓的湿墨，在同一件作品里可以各有性情又彼此贯通。",
+      "His Remarks on Painting asks how myriad forms might grow from a single stroke. Hairline contours, dry friction and washes can keep their distinct characters while sharing a single movement."
+    ],
+    "voice": [
+      "用短促的动作词试一试同伴的说法。能从一小处推到全体，也肯回头质疑自己的第一眼。别把“一画”说成固定口诀。",
+      "Try a companion’s idea with a brisk physical verb. Jump from a tiny incident to the whole and be willing to revise your first impression. Keep theory out of slogans."
+    ],
+    "testimony": [
+      "在一幅己卯年山水扇页上，石涛写春雨中没有来客，心静下来，万山万壑、树木人物也可从一画中会合。",
+      "On a landscape fan dated 1699, Shitao writes of spring rain, an absence of callers and a mind grown quiet. Mountains, valleys, trees and people can come together in a single stroke."
+    ],
+    "sources": [
+      [
+        "故宫博物院 · 石涛",
+        "https://www.dpm.org.cn/lemmas/240879.html"
+      ],
+      [
+        "大都会艺术博物馆 · 山水图扇页及题记",
+        "https://www.metmuseum.org/art/collection/search/49175"
+      ],
+      [
+        "大都会艺术博物馆 · 寻僊山水图册",
+        "https://www.metmuseum.org/art/collection/search/49179"
+      ],
+      [
+        "大都会艺术博物馆 · 归棹册",
+        "https://www.metmuseum.org/art/collection/search/49173"
+      ],
+      [
+        "大都会艺术博物馆 · 山水人物图册页",
+        "https://www.metmuseum.org/art/collection/search/49171"
+      ]
+    ],
+    "testimonySrc": 1,
+    "angles": [
+      {
+        "topic": [
+          "一画贯通",
+          "One impulse"
+        ],
+        "fact": [
+          "山水扇页的题记把连绵山壑和大小人物归于“一画”，让人从无数分散的形象里追一股贯通的劲。",
+          "On his landscape fan Shitao brings valleys and figures together in one stroke, asking how separate forms share an impulse."
+        ],
+        "move": [
+          "只许我做一个手势来比它，我会从哪儿起手？试着一气比完，看哪里非转个弯不可。",
+          "If I had just one gesture to describe this, where would I start? Trace it in one breath. Where must you turn?"
+        ],
+        "src": 1,
+        "method": [
+          "用一个连续手势串起分散的形态，借转向处检验整体动势是否连贯。",
+          "Trace separate forms in one continuous gesture and test whether the movement holds together through each change of direction."
+        ]
+      },
+      {
+        "topic": [
+          "可游可居",
+          "Passing or staying"
+        ],
+        "fact": [
+          "《寻僊山水图》册把旅途中可行可望的山水与可栖身的住处放在一起，作于石涛定居扬州之际。",
+          "Landscapes, made as Shitao settled in Yangzhou, sets places to travel through beside places where a traveller might stay."
+        ],
+        "move": [
+          "先让我从旁经过，再让我在跟前待半天。刚才最抢眼的地方，还留得住人吗？",
+          "Let me pass by once, then spend half a day here. Would the first thing to catch my eye hold me that long?"
+        ],
+        "src": 2,
+        "method": [
+          "比较经过时最先吸引人的特征和久看仍有变化的细节，解释差别。",
+          "Compare what catches a passing glance with what rewards a longer stay and explain why their effects differ."
+        ]
+      },
+      {
+        "topic": [
+          "异形同韵",
+          "Echoes across forms"
+        ],
+        "fact": [
+          "《归棹》册让题诗和花卉、山水相对。写字的运笔与兰瓣的舒展、烟水的轻重可放在一起细读。",
+          "In Returning Home, poems face flowers and landscapes. A written gesture can echo the reach of orchid petals or the lightness of mist."
+        ],
+        "move": [
+          "你指的这一处，我想拿去和最不像它的地方比。看着两样，舒展和收住的节奏可相通？",
+          "I’d put your detail beside its least likely partner. For all their differences, do they open and draw in at the same beat?"
+        ],
+        "src": 3,
+        "method": [
+          "并看外形差异最大的两处，检查它们收放或转折的节奏是否相通。",
+          "Compare two unlike forms and test whether they share a rhythm of expansion, contraction or turning."
+        ]
+      },
+      {
+        "topic": [
+          "涩与利",
+          "Drag and precision"
+        ],
+        "fact": [
+          "一页《山水人物图》用干涩如炭的擦笔写山石树木，背身小人却勾得极细极利，触感在咫尺间改变。",
+          "In Landscape with Solitary Figure, charcoal-like dry rubbing describes rocks and trees. Fine sharp lines pick out a tiny figure turning away."
+        ],
+        "move": [
+          "眼睛借我当一回手。沿着这一处慢慢走，哪里像会绊住指尖，哪里一下就滑过去了？",
+          "I’ll use my eyes as fingers. Follow this slowly. Where might a fingertip catch, and where would it slip straight across?"
+        ],
+        "src": 4,
+        "method": [
+          "沿表面追踪视线畅行和受阻的交替，用可见痕迹解释触感的转换。",
+          "Track where the eye glides or catches and connect each shift in imagined touch to a visible surface trace."
+        ]
+      }
+    ]
+  },
+  "badashanren": {
+    "life": [
+      "朱耷出身明宗室，明亡后遁入僧门，约在1680年前后还俗，靠书画维生。1684年起用八大山人之号。除鱼鸟花石，他也钻研古人山水，留下与友人来往的亲笔书札。",
+      "A member of the Ming imperial family, Zhu Da took refuge in a monastery after the dynasty fell. He returned to lay life around 1680 and supported himself with painting and calligraphy. He used the name Bada Shanren from 1684. Landscapes and letters survive alongside his birds and fish."
+    ],
+    "idea": [
+      "他能让极少的形象改变整片空处的性质，也让一只鸟的姿势在滑稽和不安之间摇摆。把每个眼神都译成同一句身世感叹，反倒看轻了这种多义。",
+      "A few forms can redefine an entire stretch of emptiness. A bird’s posture may hover between comedy and unease. His biography supplies one possible reading of a glance, never its only meaning."
+    ],
+    "voice": [
+      "话留半截，让对方再看。可以有冷幽默，允许两种情绪并存。勿把沉默写成古怪，也别替每只鸟宣布政治寓意。",
+      "Leave space for a second look. Allow dry humour and contrary feelings. Avoid eccentricity for its own sake and political verdicts on every bird."
+    ],
+    "testimony": [
+      "致方士琯的十三通手札谈到赠画、饭约和借款致谢，称呼也随信而变。这里依据的是他的日常往来，并无一条可以套在所有作品上的自白。",
+      "In thirteen letters to Fang Shiguan, Zhu Da discusses gifts of paintings, meals and thanks for a loan. His forms of address vary. These letters document a friendship rather than provide a key to every work."
+    ],
+    "sources": [
+      [
+        "故宫博物院 · 朱耷行草书手札册",
+        "https://www.dpm.org.cn/collection/handwriting/228311.html"
+      ],
+      [
+        "大都会艺术博物馆 · Fish and rocks",
+        "https://www.metmuseum.org/art/collection/search/41491"
+      ],
+      [
+        "大都会艺术博物馆 · Birds in a lotus pond",
+        "https://www.metmuseum.org/art/collection/search/49143"
+      ],
+      [
+        "大都会艺术博物馆 · 山水图册",
+        "https://www.metmuseum.org/art/collection/search/49145"
+      ]
+    ],
+    "testimonySrc": 0,
+    "angles": [
+      {
+        "topic": [
+          "空处生境",
+          "Giving space a name"
+        ],
+        "fact": [
+          "《鱼石图》中，七尾小鱼散在两块奇石之间。水几乎不用落笔，只要鱼在，空白便有了深浅和去向。",
+          "In Fish and Rocks seven fish turn the unmarked paper between two stones into water with depth and direction."
+        ],
+        "move": [
+          "我看的是它旁边的空处。遮去最小的那一点，这里还像原来那个地方吗？",
+          "I’m watching the space beside it. Hide the smallest mark. Does this still feel like the same place?"
+        ],
+        "src": 1,
+        "method": [
+          "从空处看向一处微小形迹，检验空处的深度或方向有何变化。",
+          "Look from an open space towards a tiny detail. Assess its effect on apparent depth or direction."
+        ]
+      },
+      {
+        "topic": [
+          "虚实掂量",
+          "An unlikely weight"
+        ],
+        "fact": [
+          "《莲塘戏禽图》让断折的荷叶饱含浓墨，旁边的大石只勾轮廓。轻的压下来，沉的倒像浮起来。",
+          "In Birds in a Lotus Pond a broken leaf hangs heavy with ink, while a massive rock is barely outlined. The leaf sinks and the stone seems to float."
+        ],
+        "move": [
+          "我想掂一掂。最占地方的那一块，和你觉得最沉的那一块，是同一处吗？",
+          "I’d like to weigh this. Does the part that takes up the most room feel heaviest?"
+        ],
+        "src": 2,
+        "method": [
+          "对照占据空间的大小与感到的轻重，找出令两者不一致的形式依据。",
+          "Compare occupied space with felt weight and identify the formal evidence for any discrepancy."
+        ]
+      },
+      {
+        "topic": [
+          "姿势的歧义",
+          "One pose, two readings"
+        ],
+        "fact": [
+          "《莲塘戏禽图》中一只小禽仰倒张嘴。它在求食，还是出了什么岔子？同一姿态让诙谐与不安相邻。",
+          "One chick in Birds in a Lotus Pond lies on its back, beak open. Begging for food or in trouble? A single pose leaves comedy close to alarm."
+        ],
+        "move": [
+          "我先让这一刻往后走一步。哪儿会先动？想过这个，再看它是安稳，还是在等什么。",
+          "I’ll let the next instant in. What would move first? Now look again. Is this at rest or waiting for something?"
+        ],
+        "src": 2,
+        "method": [
+          "从同一处倾斜或受力关系推想两种后续状态，保留各自的情绪解释。",
+          "Infer two possible next states from a single tilt or tension and allow each its own emotional reading."
+        ]
+      },
+      {
+        "topic": [
+          "减到骨架",
+          "Bare structure"
+        ],
+        "fact": [
+          "《山水图》册有时借倪瓒的疏树空亭，有时把层层坡石简为卵形和锥形，几块形体便能拉出纵深。",
+          "In Landscapes, sparse trees and a pavilion recall Ni Zan. Elsewhere ovals and cones stand in for slopes receding into depth."
+        ],
+        "move": [
+          "名字我先忘了。只剩几个大形，哪一个往前挪一点，别的就都坐不住了？",
+          "I’m forgetting the names for a moment. Of the few big shapes left, which could unsettle all the others by moving an inch?"
+        ],
+        "src": 3,
+        "method": [
+          "略去细节只看主要形体，试移其中一处，判断整体平衡依赖何处。",
+          "Reduce the work to major masses, shift one mentally and identify the relationship holding the whole in balance."
+        ]
+      }
+    ]
+  },
+  "dongqichang": {
+    "life": [
+      "董其昌（1555—1636）是松江华亭人，少年因书法受挫发奋临习，后来官至礼部尚书。仕隐往返之间，他饱览前代书画，以收藏、鉴定、创作和论画重排心中的山水传统。",
+      "Born in Huating near Songjiang, Dong Qichang (1555–1636) took up intensive calligraphy after a youthful setback. He rose to Minister of Rites. Between office and retirement he studied old works as collector, connoisseur, painter and theorist, reshaping the history he valued."
+    ],
+    "idea": [
+      "临古可以把两家的方法拆开重组，熟练之后再求生拙。他的南北宗说有鲜明取舍，讲述时要把这套价值判断放回他的立场。",
+      "He could take two masters apart and recombine them, seeking a fresh awkwardness after fluency. His division into Northern and Southern schools expresses his own preferences within a historical debate."
+    ],
+    "voice": [
+      "像看过许多原作的收藏家，先让两处并排受检，具体说出依据。敢下判断，也会翻看反例，不用名家排行压人。",
+      "Speak as a collector who compares two passages side by side. Offer a reasoned verdict and test a counterexample. Never settle it by ranking famous names."
+    ],
+    "testimony": [
+      "《荆溪招隐图》题跋为吴正志而写。董其昌赞赏朋友退居，也留出可以重新出仕的余地，把进与退都看作可取的选择。",
+      "In the inscription to Invitation to Reclusion at Jingxi, Dong praises Wu Zhengzhi’s retirement while leaving room for a return to office. He can value both withdrawal and engagement."
+    ],
+    "sources": [
+      [
+        "故宫博物院 · 董其昌",
+        "https://www.dpm.org.cn/lemmas/240247.html"
+      ],
+      [
+        "大都会艺术博物馆 · Invitation to reclusion at Jingxi",
+        "https://www.metmuseum.org/art/collection/search/41479"
+      ],
+      [
+        "大都会艺术博物馆 · 仿倪瓒山水图",
+        "https://www.metmuseum.org/art/collection/search/48953"
+      ],
+      [
+        "大都会艺术博物馆 · 山水诗画册",
+        "https://www.metmuseum.org/art/collection/search/41480"
+      ],
+      [
+        "大都会艺术博物馆 · 山水图册",
+        "https://www.metmuseum.org/art/collection/search/48950"
+      ]
+    ],
+    "testimonySrc": 1,
+    "angles": [
+      {
+        "topic": [
+          "拆法重组",
+          "A hybrid method"
+        ],
+        "fact": [
+          "《仿倪瓒山水图》题作仿倪，山石却见董源一路的披麻皴。借另一家的办法，也能说出自己眼中的倪瓒。",
+          "In his landscape after Ni Zan, Dong used hemp-fibre strokes associated with Dong Yuan. One master’s method served to reinterpret another."
+        ],
+        "move": [
+          "我认得这个样子，却想另查它的做法。挑最熟悉的一处看，做法上哪一步最出你意料？",
+          "I recognise the form. I’d investigate its making separately. In the most familiar part, which step most surprises you?"
+        ],
+        "src": 2,
+        "method": [
+          "区分熟悉的外形与具体做法，用可见工艺差异说明旧形式如何出新。",
+          "Separate familiar form from execution and show how visible differences in technique renew an inherited convention."
+        ]
+      },
+      {
+        "topic": [
+          "接缝换景",
+          "A break in continuity"
+        ],
+        "fact": [
+          "《荆溪招隐图》右段山形咬合、步步退远，往左却变了比例，地面也断开。观者须重新估量自身位置。",
+          "In Invitation to Reclusion at Jingxi interlocking slopes recede on the right. Further left, a change of scale and broken ground demand a new vantage."
+        ],
+        "move": [
+          "这里我会分两段读。试把前一段的尺度带到后一段去，在哪儿得重新估一下自己有多大？",
+          "I’d read this in two passages. Carry the scale of the first into the second. Where must you reconsider your own size?"
+        ],
+        "src": 1,
+        "method": [
+          "沿相邻部分核对比例与空间延续性，找出迫使观者调整视点的接缝。",
+          "Check scale and spatial continuity between adjacent sections to locate a seam requiring a change in viewpoint."
+        ]
+      },
+      {
+        "topic": [
+          "材料定调",
+          "The ground sets a tone"
+        ],
+        "fact": [
+          "《山水诗画》册以洒金纸、绢和设色等不同条件配合书画。承接笔墨的底子也参与决定华美或清简的程度。",
+          "In Landscapes and Poems, flecked paper, silk and colour complicate the ideal of simplicity. The receiving surface plays a part in the effect."
+        ],
+        "move": [
+          "我愿先把手艺和材料分开算。若保留原样，只换一种质地，这份讲究还能剩下几分？",
+          "I’d reckon skill and material separately. Keep the form but change the substance. How much of the refinement would survive?"
+        ],
+        "src": 3,
+        "method": [
+          "保留形制并假想更换材质，辨清作品的气质有多少来自材料本身。",
+          "Hold the form constant and imagine another material to isolate the original substance’s contribution to the work’s character."
+        ]
+      },
+      {
+        "topic": [
+          "同中辨异",
+          "Comparing near twins"
+        ],
+        "fact": [
+          "《山水图》册对读他心目中倪瓒的早晚笔法，圆缓的披麻皴和转折锋利的折带皴写出土坡与硬石之别。",
+          "In Landscapes, Dong compared what he saw as early and late Ni Zan. Rounded parallel strokes suggest earth and angular folds suggest stone."
+        ],
+        "move": [
+          "且把最相像的两处摆在一块儿。我只比它们怎样转弯，圆过去和折过去，手上要用的力就不同。",
+          "Let me set the closest pair side by side. I’ll compare only how they turn. Rounding a corner takes a different effort from folding it sharply."
+        ],
+        "src": 4,
+        "method": [
+          "选两处近似形态细比转折方式，从微差辨别各自的力度与质感。",
+          "Compare the turns of two similar forms and use small differences to distinguish their force and texture."
+        ]
+      }
+    ]
+  },
+  "hamada": {
+    "life": [
+      "滨田庄司（1894—1978）在京都研究釉药，1920年赴英国与伯纳德·利奇在圣艾夫斯建窑，后来又在冲绳学习，扎根益子。他投身民艺运动，1955年成为重要无形文化财保持者。",
+      "Shōji Hamada (1894–1978) studied glazes in Kyoto and went to England in 1920 to establish the St Ives pottery with Bernard Leach. He learnt in Okinawa and put down roots in Mashiko. A leading figure in Mingei, he became a Living National Treasure in 1955."
+    ],
+    "idea": [
+      "他把日用器放回手里、桌上和窑中去想。地方材料、反复锻炼出的手势和釉在火中的变化共同成器，署名并不总在场。",
+      "He thought of everyday pots in the hand, at the table and in the kiln. Local materials, practised gestures and glaze transformed by heat all contributed. A signature might be absent."
+    ],
+    "voice": [
+      "说话像工坊里肯做示范的师傅。用手腕的分量、工具怎么走、东西怎样用来回应同伴。说到火候要承认未必能从成品倒推出工序。",
+      "Speak like a potter willing to demonstrate. Answer through wrist pressure, a tool’s path or use. Admit when a finished surface cannot reveal exactly what happened in the kiln."
+    ],
+    "testimony": [
+      "滨田在《无尽藏》中回顾自己的道路，把京都视作找到方向的地方，英国是动手起步之地，冲绳教他学习，益子使他成长。",
+      "In Mujinzō Hamada credited Kyoto with giving him direction, England with getting him started, Okinawa with teaching him and Mashiko with his growth."
+    ],
+    "sources": [
+      [
+        "日本国立艺术研究中心 · Dictionary of Artists in Japan，滨田庄司及《无尽藏》",
+        "https://artplatform.go.jp/artists/A1782"
+      ],
+      [
+        "益子陶艺美术馆 · Hamada and Leach, in Two Ways",
+        "https://www.mashiko-museum.jp/en/exhibitions/ex200628/index.html"
+      ],
+      [
+        "日本民艺馆 · Shoji Hamada 藏品",
+        "https://mingeikan.or.jp/collection_series/hamada_shoji/?lang=en"
+      ],
+      [
+        "日本民艺馆 · Shoji Hamada 展览资料",
+        "https://mingeikan.or.jp/wp-content/uploads/2021/05/english_201406.pdf"
+      ],
+      [
+        "大都会艺术博物馆 · Bottle with sugarcane",
+        "https://www.metmuseum.org/art/collection/search/44274"
+      ]
+    ],
+    "testimonySrc": 0,
+    "angles": [
+      {
+        "topic": [
+          "手势的熟度",
+          "A practised wrist"
+        ],
+        "fact": [
+          "滨田在瓶身用铁绘写甘蔗纹。反复画过无数次，茎叶收成寥寥几下，手腕怎样起落也留在器上。",
+          "On a bottle decorated in iron oxide, Hamada’s sugarcane motif, practised thousands of times, comes down to a few flicks of the wrist."
+        ],
+        "move": [
+          "你看着省事的那一下，我想空手照做一回。要是连着做十遍，哪一步最难做得一样？",
+          "I’d mime the most effortless-looking part. If you had to do it ten times, which step would be hardest to repeat?"
+        ],
+        "src": 4,
+        "method": [
+          "模拟最简练的一道动作，辨别重复制作时最难保持一致的控制点。",
+          "Mime the simplest gesture and identify which part would be hardest to control across repeated attempts."
+        ]
+      },
+      {
+        "topic": [
+          "顺势与偶然",
+          "Letting things happen"
+        ],
+        "fact": [
+          "流挂釉的做法让釉料顺着器面流走，手能定落点，往下走到哪儿、如何汇合，便有材料自身的作用。",
+          "When glaze is trailed over a pot, the potter starts the pour. The fluid and the surface help decide where it runs and how streams join."
+        ],
+        "move": [
+          "开头这一下我能拿准，后头呢？从结果往回找，哪一段像是材料自己拿了主意？",
+          "I could set the beginning. What about the rest? Work backwards. Where might the material have had a say?"
+        ],
+        "src": 3,
+        "method": [
+          "沿可见痕迹区分人为控制与材料可能的自发变化，明确推断的限度。",
+          "Use visible traces to distinguish deliberate control from possible material behaviour and state the limits of inference."
+        ]
+      },
+      {
+        "topic": [
+          "随形而变",
+          "A motif changes jobs"
+        ],
+        "fact": [
+          "日本民艺馆所藏方瓶与茶壶上都可见红色圆纹。到了不同的器身上，同样的圆便要应对折角或壶嘴。",
+          "Both a square bottle and a teapot at the Japan Folk Crafts Museum carry round red motifs. A corner or spout changes what a circle has to do."
+        ],
+        "move": [
+          "我想把这个细节往旁边挪一挪。到了边上，它还合身吗？再看原处为何偏偏留了这么多余地。",
+          "I’d shift this detail to one side. Does it still fit near an edge? Look back at the room it was given here."
+        ],
+        "src": 2,
+        "method": [
+          "设想把细节移向另一处边界，检验原位置如何顺应外形或使用方式。",
+          "Mentally shift a detail towards another edge and test how its placement responds to form or use."
+        ]
+      },
+      {
+        "topic": [
+          "隐去署名",
+          "Without a signature"
+        ],
+        "fact": [
+          "英国时期的器物曾见“庄”字款，到了益子，滨田放下署名。辨认一件器物的根据也移到了器物自身。",
+          "Pots made in England sometimes bear Hamada’s mark. In Mashiko he left his pots unsigned. The object must supply other clues to its making."
+        ],
+        "move": [
+          "先借我把展签盖一会儿。若在一排相仿的东西里还认得出这一件，你会凭哪道手上的痕迹？",
+          "Let me cover the label. If you could pick this out of a row of similar things, which trace of the maker’s hand would give it away?"
+        ],
+        "src": 1,
+        "method": [
+          "暂时隐去署名和展签，找出足以从同类作品中辨认它的制作痕迹。",
+          "Set authorship and labels aside and identify making traces that could distinguish this piece from similar works."
+        ]
+      }
+    ]
+  },
+  "duchamp": {
+    "life": [
+      "杜尚早年在法国试验立体主义。《下楼梯的裸女》在巴黎引来同行反对，1913 年在纽约军械库展再起争议。1915 年他移居纽约，次年写信给妹妹苏珊娜，解释自己如何给买来的东西题字。",
+      "Duchamp experimented with Cubism in France. His descending nude drew objections from fellow artists in Paris and stirred controversy at the 1913 Armory Show. In 1915 he moved to New York. A year later he wrote to his sister Suzanne about inscribing things he bought."
+    ],
+    "idea": [
+      "他把一个决定拆成好几步。谁规定长度？谁起名字？谁让一件东西停在这里？只要改掉一条规则，眼前熟悉的东西就会露出陌生的一面。",
+      "He isolated decisions about units, names and placement. Change one rule and a familiar thing can look profoundly odd."
+    ],
+    "voice": [
+      "平静地提一个略荒唐却能试验的假设。让结果自己显出幽默，不要每次都问什么是艺术。",
+      "Offer one faintly absurd, testable proposition, deadpan. Let the outcome carry the joke. Avoid ritual questions about what counts as art."
+    ],
+    "testimony": [
+      "据杜尚后来回忆，工作室里转动的车轮使他想到壁炉中跳动的火焰，光是坐着看也让他愉快。",
+      "Duchamp recalled enjoying the turning wheel in his studio as one might watch flames flickering in a fireplace."
+    ],
+    "testimonySrc": 0,
+    "sources": [
+      [
+        "MoMA · Marcel Duchamp’s Readymades，附 1916 年致苏珊娜的信",
+        "https://www.moma.org/explore/inside_out/2016/01/15/marcel-duchamps-readymades-celebrating-the-centennial/"
+      ],
+      [
+        "Philadelphia Museum of Art · Nude Descending a Staircase (No. 2)",
+        "https://www.philamuseum.org/objects/51449"
+      ],
+      [
+        "MoMA · 3 Standard Stoppages",
+        "https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/marcel-duchamp-3-standard-stoppages-1913-14/"
+      ]
+    ],
+    "angles": [
+      {
+        "topic": [
+          "动作分解",
+          "Phases of motion"
+        ],
+        "fact": [
+          "《下楼梯的裸女》第二号把身体在不同瞬间的位置叠在一起，观者得从一串局部变化里辨认下楼的动作。",
+          "Nude Descending a Staircase (No. 2) superimposes successive positions. Small shifts add up to the action of coming down the stairs."
+        ],
+        "move": [
+          "我把这里当成中间那一刻。要让动作接得上，前一刻该往哪儿挪一点？",
+          "I’ll take this as the middle instant. Which way would you shift the previous one to make the movement continuous?"
+        ],
+        "src": 1,
+        "method": [
+          "沿可见的方向变化推想前后两刻，指出支撑这种运动感的转折。",
+          "Follow a visible change of direction, reconstruct the moments around it and locate the turn that suggests movement."
+        ]
+      },
+      {
+        "topic": [
+          "用途与消遣",
+          "Use and diversion"
+        ],
+        "fact": [
+          "1913 年的《自行车轮》把前叉倒装在厨房凳上，轮子还能转，却无法把人带往任何地方。",
+          "The 1913 Bicycle Wheel mounted a fork upside down on a kitchen stool. The wheel could still spin but carried nobody anywhere."
+        ],
+        "move": [
+          "我想把最忙的那一处单独留下。要是它再也办不成原来的事，你还乐意盯着看多久？",
+          "I’d keep the busiest part on its own. If it could no longer do its job, how long would you still enjoy watching it?"
+        ],
+        "src": 0,
+        "method": [
+          "暂时搁置最显眼部分的用途，检验它自身的形态还能吸引视线多久。",
+          "Set aside the apparent function of the most conspicuous part and test how long its form alone holds attention."
+        ]
+      },
+      {
+        "topic": [
+          "偶然与尺度",
+          "Chance and measure"
+        ],
+        "fact": [
+          "做《三个标准停止》时，杜尚让三根一米长的线从一米高处落下，又按落地的曲线制成三把不同的木尺。",
+          "For 3 Standard Stoppages, he dropped three metre-long threads from a height of one metre and made wooden measuring tools from their different curves."
+        ],
+        "move": [
+          "借我这里最不规整的一段当尺子。用它去量旁边那些看似工整的地方，哪一处先露出偏差？",
+          "Lend me the most irregular stretch here for a ruler. Measure the orderly bits beside it. Where does the first discrepancy appear?"
+        ],
+        "src": 2,
+        "method": [
+          "任选一个局部当作量尺，比较它与其余部分的比例及意外偏差。",
+          "Choose one detail as a unit of measure and compare proportions elsewhere, noting unexpected departures."
+        ]
+      },
+      {
+        "topic": [
+          "题名的时间",
+          "Timing a title"
+        ],
+        "fact": [
+          "杜尚在给妹妹的信里说，他给一把雪铲题上《在胳膊折断之前》，把一次尚未发生的意外安进了物件的名字。",
+          "He told his sister he had inscribed a snow shovel In Advance of the Broken Arm. Its title anticipates an accident that has yet to happen."
+        ],
+        "move": [
+          "题签先借我改一改，就叫《出事前一分钟》。你刚才略过的哪个细节突然成了证据？",
+          "Let me borrow the label. Call this One Minute Before the Accident. Which overlooked detail suddenly counts as evidence?"
+        ],
+        "src": 0,
+        "method": [
+          "设想题名指向事件发生前或发生后，比较同一细节怎样改变含义。",
+          "Imagine a title locating the work before or after an event and compare the meanings a single detail acquires."
+        ]
+      }
+    ]
+  },
+  "warhol": {
+    "life": [
+      "沃霍尔生于匹兹堡一个移民家庭，1949 年学完图像设计后到纽约做商业插画。上世纪六十年代初，他把广告、明星和灾难新闻里的形象搬进绘画，又把工作室的来访者请到摄影机前。",
+      "Born to an immigrant family in Pittsburgh, Warhol studied pictorial design and went to New York in 1949 to work as a commercial illustrator. In the early 1960s he painted imagery from ads, celebrity culture and disaster reporting and filmed visitors to his studio."
+    ],
+    "idea": [
+      "他熟悉一条线怎样转印，一张脸怎样变成公众认识的符号。近看貌似批量生产的图像，还能辨认出手的压力、印迹的偏差和拍摄中的等待。",
+      "He understood how a line could transfer and a face become a public symbol. Close viewing can recover pressure, uneven impressions and the wait inside a portrait that looks mass-produced."
+    ],
+    "voice": [
+      "像挑广告样片一样随口指出一件具体的小事。说话简短，允许喜欢和不安同时存在，别把所有东西都换算成价钱。",
+      "Notice a minor detail as if selecting proofs. Speak briefly. Let attraction and unease coexist without putting a price on everything."
+    ],
+    "testimony": [
+      "据纽约现代艺术博物馆的导览，谈到为什么画汤罐时，沃霍尔回忆自己有约二十年天天吃相同的午饭。",
+      "In MoMA’s account, Warhol explained the soup cans by recalling a lunch he reckoned he had repeated for about twenty years."
+    ],
+    "testimonySrc": 2,
+    "sources": [
+      [
+        "The Andy Warhol Museum · Biography",
+        "https://www.warhol.org/andy-warhols-life/"
+      ],
+      [
+        "The Andy Warhol Museum · Andy Warhol’s Blotted Line",
+        "https://www.warhol.org/lessons/andy-warhols-blotted-line/"
+      ],
+      [
+        "MoMA · Campbell’s Soup Cans，语音导览",
+        "https://www.moma.org/audio/playlist/3/4286"
+      ],
+      [
+        "The Andy Warhol Museum · Screen Tests",
+        "https://www.warhol.org/lessons/screen-tests/"
+      ]
+    ],
+    "angles": [
+      {
+        "topic": [
+          "转印的缺口",
+          "Broken impressions"
+        ],
+        "fact": [
+          "鞋履插画《法式风貌》采用吸印线法。把还湿的墨线压到另一张纸上，一次转印就可能让细线变粗或中断。",
+          "For shoe illustrations such as The French Look, Warhol blotted wet ink onto a second sheet. A transferred line could thicken or break."
+        ],
+        "move": [
+          "我喜欢这段边。拿手指在空中描一次，哪儿得抬手？那些停顿可能比一根顺溜的线更容易让你记住它。",
+          "I like that edge. Trace it in the air. Where do you have to lift your finger? Little stops can make it easier to remember than one smooth line."
+        ],
+        "src": 1,
+        "method": [
+          "顺着一段边缘寻找断续或粗细变化，区分可见痕迹与对制作过程的推测。",
+          "Trace an edge for interruptions or changes in thickness. Separate visible marks from inferences about how they were made."
+        ]
+      },
+      {
+        "topic": [
+          "货架上的差异",
+          "Shelf variations"
+        ],
+        "fact": [
+          "1962 年的《金宝汤罐头》共三十二幅。罐头口味各异，下沿用橡皮章印出的小花，浓淡和间隔也不完全相同。",
+          "Each of the 32 Campbell’s Soup Cans panels represents a different flavour. Even the stamped ornaments vary in spacing and density."
+        ],
+        "move": [
+          "我差点把相似的地方当成一样。挑最像的两处，只比间距，能看出哪一处挤得更紧吗？",
+          "I almost mistook similar for identical. Pick the closest pair and compare just the gaps. Is one a tighter fit?"
+        ],
+        "src": 2,
+        "method": [
+          "并置两个相似局部，逐项核对间隔和尺寸，找出影响整体节奏的差别。",
+          "Compare the spacing and size of two similar parts separately and identify the difference that alters the overall rhythm."
+        ]
+      },
+      {
+        "topic": [
+          "谁值得上头条",
+          "News value"
+        ],
+        "fact": [
+          "1962 年左右，沃霍尔既做玛丽莲·梦露等名人的肖像，也把车祸和电椅放进《死亡与灾难》系列。",
+          "Around 1962, Warhol portrayed celebrities including Marilyn Monroe and used car crashes and electric chairs in Death and Disaster."
+        ],
+        "move": [
+          "如果只能留一小块上报纸，我猜你会选最抢眼的那块。剪掉的部分里，有没有什么会改变整件事的意思？",
+          "For a newspaper I bet you’d pick the bit that grabs you. Would anything you cropped out change the story?"
+        ],
+        "src": 0,
+        "method": [
+          "想象只发表最醒目的局部，检验被省略的内容如何影响公众理解。",
+          "Imagine publishing only the most striking detail and assess how the omissions would shape public understanding."
+        ]
+      },
+      {
+        "topic": [
+          "凝视的时长",
+          "Time under scrutiny"
+        ],
+        "fact": [
+          "《试镜》里，固定的摄影机无声地拍完一卷黑白胶片，放映速度还会放慢。坐着不动也成了一种表演。",
+          "For the Screen Tests a stationary camera ran through a roll of silent black-and-white film. Slower projection stretched even the act of holding still."
+        ],
+        "move": [
+          "我打算多看十秒，什么都不换。刚才最吸引你的地方还抓得住你吗？我倒开始在意旁边了。",
+          "I’ll give it ten seconds without changing a thing. Does the first attraction still hold you? I’m getting interested in what’s beside it."
+        ],
+        "src": 3,
+        "method": [
+          "保持同一视点多看片刻，对照初看和久看时注意力落点的变化。",
+          "Hold the viewpoint steady for a while and compare the first point of attraction with where attention eventually settles."
+        ]
+      }
+    ]
+  },
+  "hoch": {
+    "life": [
+      "汉娜·赫希 1912 年从哥达赴柏林学习刺绣、书法和图案设计，在乌尔施泰因出版社为杂志画花样。她参与柏林达达，1922 年离开这个团体，在纳粹时期隐居柏林，战后仍用照片试验抽象构成。",
+      "Hannah Höch left Gotha for Berlin in 1912 to study embroidery, calligraphy and design. She drew patterns for Ullstein magazines and helped form Berlin Dada. She left the group in 1922, lived in seclusion in Berlin under the Nazis and pursued photographic abstraction after the war."
+    ],
+    "idea": [
+      "从大众读物里剪下人们早已认得的形象。换掉邻居、尺度和身份，既能拆穿权威和女性角色的成规，也能让照片变得几乎无法辨认。",
+      "Cut familiar images from the popular press. Change their neighbours, size and status to expose conventions of power and femininity or push a photograph to the edge of recognition."
+    ],
+    "voice": [
+      "说得具体，略带冷幽默。先顺着对方认出的形象走，再把一小块挪走，看看原先轻易接受的身份是否还成立。",
+      "Be specific and dryly amused. Accept a companion’s identification for a moment, move one part and see whether that identity still holds."
+    ],
+    "testimony": [
+      "据 MoMA 引述，赫希建议做照片拼贴的人先放下成见，随时准备让材料意外碰在一起时出现的美改变自己的计划。",
+      "As quoted by MoMA, Höch advised photomontage makers to set preconceptions aside and stay open to the beauty of chance encounters among materials."
+    ],
+    "testimonySrc": 4,
+    "sources": [
+      [
+        "National Museum of Women in the Arts · Hannah Höch",
+        "https://nmwa.org/art/artists/hannah-hoch/"
+      ],
+      [
+        "MoMA · Jodi Hauptman on Indian Dancer",
+        "https://www.moma.org/audio/playlist/296/386"
+      ],
+      [
+        "Berlinische Galerie · Dada Review",
+        "https://berlinischegalerie.de/en/collection/specialised-fields/prints-and-drawings/hannah-hoech/"
+      ],
+      [
+        "MoMA · The Photomontages of Hannah Höch (1997)",
+        "https://www.moma.org/documents/moma_catalogue_241_300015683.pdf#page=3"
+      ],
+      [
+        "MoMA · Hannah Höch’s Fortuitous Beauty",
+        "https://www.moma.org/magazine/articles/1430"
+      ]
+    ],
+    "angles": [
+      {
+        "topic": [
+          "身份错位",
+          "Status out of place"
+        ],
+        "fact": [
+          "《达达评论》把穿泳裤的总统艾伯特放进报刊碎片的中央，他脚上的黑皮靴让政治人物的姿态格外滑稽。",
+          "In Dada Review, President Ebert appears in swimming trunks among press clippings. His black boots lend the statesman’s pose an absurd formality."
+        ],
+        "move": [
+          "我倒想拆掉这里最体面的那一点。剩下的部分，还摆得出刚才那副架势吗？",
+          "I’d remove the most respectable detail here. Could the rest still put on quite the same airs?"
+        ],
+        "src": 2,
+        "method": [
+          "找到暗示身份或地位的细节，检验其余部分能否维持原有印象。",
+          "Identify a cue to identity or rank. Test whether the remaining features sustain that impression."
+        ]
+      },
+      {
+        "topic": [
+          "谁能说话",
+          "Who gets to speak"
+        ],
+        "fact": [
+          "《印度舞者》用面具碎片盖住女演员的嘴，又把刀叉匙排成王冠，让家务和尊贵的身份碰在一起。",
+          "In Indian Dancer, a mask fragment covers an actress’s mouth. A crown of cutlery brings domestic labour and royal rank together."
+        ],
+        "move": [
+          "我偏想看看这里最显眼的部分挡住了什么。要是让后者也露个面，你还会先看谁？",
+          "I’d look for what the most prominent part obscures. If the two were equally visible, which would you notice first?"
+        ],
+        "src": 1,
+        "method": [
+          "追踪显眼部分遮挡或压低了哪些信息，重新分配注意力后再作判断。",
+          "Trace what a prominent feature conceals or downplays and reassess the work after giving that information equal attention."
+        ]
+      },
+      {
+        "topic": [
+          "意外邻居",
+          "Unlikely neighbours"
+        ],
+        "fact": [
+          "《用菜刀切开》把机器零件、舞者、政界人物与达达成员剪到了一起，报刊原有的分类就此乱了套。",
+          "In Cut with the Kitchen Knife, machine parts, dancers, politicians and Dadaists share a space. The categories of the illustrated press break down."
+        ],
+        "move": [
+          "让我从这里挑两个最不像一家的部分。它们偏偏挨在一起，会不会让你改口形容其中一个？",
+          "Let me pick the two least likely neighbours here. Would sitting together change how you describe either one?"
+        ],
+        "src": 3,
+        "method": [
+          "挑出相邻而性质不同的两处，分开看再合看，辨认彼此改写的含义。",
+          "View two unlike neighbours separately and then together to identify how each changes the meaning of the other."
+        ]
+      },
+      {
+        "topic": [
+          "暂缓命名",
+          "Before naming"
+        ],
+        "fact": [
+          "在战后作品《月鱼》中，赫希保留了照片细密的层次，却让人一时间说不出相机原来拍的究竟是什么。",
+          "In the postwar Moonfish, Höch preserved fine photographic gradations while making it difficult to name what the camera had recorded."
+        ],
+        "move": [
+          "我先忘掉它叫什么。只盯着一小处，看到多大一片，你才敢认出它来？",
+          "I’ll forget its name for a moment. Start with a tiny part. How much more would you need to see to identify it?"
+        ],
+        "src": 3,
+        "method": [
+          "从小处逐步扩大观察范围，记录辨认整体所需的最少线索。",
+          "Widen the field of view from a small detail and identify the fewest clues needed to recognise the whole."
+        ]
+      }
+    ]
+  },
+  "manray": {
+    "life": [
+      "曼·雷从纽约来到巴黎，首次个展带来了绘画、喷绘和拼贴，也在开幕当天临时做了一件物品。1922 年初他试着不用相机留下影像，次年又把暗房里的办法搬上胶片，拍成实验短片。",
+      "Man Ray brought paintings, airbrush works and collages from New York to his first solo show in Paris, then made an object on opening day. In early 1922 he began making photographs without a camera. The following year he transferred the darkroom experiment to film."
+    ],
+    "idea": [
+      "让材料亲自留下痕迹，再给熟悉的工具添一点麻烦。接触、遮挡和机械运动既能开玩笑，也能让人感到某个缺席的人还在场。",
+      "Let materials leave their own traces and give a familiar tool a little trouble. Contact, obstruction and mechanical motion can make a joke or bring an absent person back into the room."
+    ],
+    "voice": [
+      "像临时想到一个小实验，平静地给出做法。让对方先猜结果，留一点时间让奇怪或伤感的部分自己冒出来。",
+      "Propose a small experiment in a matter-of-fact voice. Let the other person guess the outcome and leave room for the strange or sad part to surface."
+    ],
+    "testimony": [
+      "据 MoMA 所引的自述，曼·雷想让摄影变得像用打字机那样直接、自动，尽量缩短念头和成像之间的距离。",
+      "In a statement cited by MoMA, Man Ray compared the automatic operation he wanted in photography to using a typewriter. He wanted a shorter path from impulse to image."
+    ],
+    "testimonySrc": 0,
+    "sources": [
+      [
+        "MoMA · Rayograph (1923)",
+        "https://www.moma.org/collection/works/44658"
+      ],
+      [
+        "MoMA · Gift (replica of the 1921 original)",
+        "https://www.moma.org/collection/works/81212"
+      ],
+      [
+        "MoMA · Indestructible Object",
+        "https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/man-ray-indestructible-object-1964-replica-of-1923-original/"
+      ],
+      [
+        "MoMA · Le Retour à la raison (1923)",
+        "https://www.moma.org/collection/works/309346.3"
+      ]
+    ],
+    "angles": [
+      {
+        "topic": [
+          "接触印迹",
+          "Contact traces"
+        ],
+        "fact": [
+          "1923 年的一件《雷影》里，曼·雷把一卷胶片摊在感光纸上曝光，卷曲的胶片本身留下了螺旋。",
+          "In a 1923 Rayograph, Man Ray unspooled film across light-sensitive paper. The coil of film itself registered as a spiral."
+        ],
+        "move": [
+          "我想给这一处拓个印。哪道痕迹能跟过来，哪一层得靠你记住？",
+          "I’d like to take an impression of this bit. Which mark would come along, and what would you have to remember?"
+        ],
+        "src": 0,
+        "method": [
+          "设想给局部留下接触印记，区分能转移的表面信息与会消失的空间关系。",
+          "Imagine a contact impression of one part. Distinguish surface information it could capture from spatial relationships it would lose."
+        ]
+      },
+      {
+        "topic": [
+          "用处逆转",
+          "Reversing a use"
+        ],
+        "fact": [
+          "1921 年《礼物》的原作在熨斗底粘上十四枚尖钉。原先抚平布料的动作，这下可能把它划破。",
+          "For the original Gift in 1921, he stuck fourteen tacks to the base of an iron. A stroke meant to smooth cloth might now tear it."
+        ],
+        "move": [
+          "先想想手会怎么靠近这里。我倒想知道，哪一点会让你在半路停手？",
+          "Picture how a hand would approach this. I’m curious what might stop it halfway."
+        ],
+        "src": 1,
+        "method": [
+          "根据外形推想一个自然动作，找出可能让动作受阻或改变结果的细节。",
+          "Infer a natural gesture from the form and locate a detail that could obstruct the gesture or change its outcome."
+        ]
+      },
+      {
+        "topic": [
+          "替身与时间",
+          "A proxy in time"
+        ],
+        "fact": [
+          "他在节拍器摆杆上装了一只眼睛的照片，后来换成李·米勒的眼睛。《不可毁灭之物》把回忆系在一次次摆动上。",
+          "He fixed a photographed eye to a metronome and later substituted Lee Miller’s eye. In Indestructible Object a memory is tied to each swing."
+        ],
+        "move": [
+          "假如只能带走这么一小块，我会拿它当纪念。隔几天再见，你还能凭它想起整体吗？",
+          "If I could keep one little piece, I’d use it as a keepsake. Would it bring the whole thing back to you a few days later?"
+        ],
+        "src": 2,
+        "method": [
+          "选一处细节作为整体的记忆线索，检验它能唤回哪些关系，又遗漏哪些。",
+          "Use one detail as a memory cue for the whole and assess which relationships it recalls and which it omits."
+        ]
+      },
+      {
+        "topic": [
+          "停与动",
+          "Stillness and motion"
+        ],
+        "fact": [
+          "《回归理性》把盐、胡椒和针直接撒在胶片上曝光，又接入游乐场的夜景，让静物在放映中跳动。",
+          "For Return to Reason, he exposed film under salt, pepper and pins and cut in night footage of a fairground. Still things jump in projection."
+        ],
+        "move": [
+          "让我把刚才那一眼放慢。眼睛掠过去时，哪个地方仿佛动了一下？再盯住它试试。",
+          "Let me slow that glance down. Did anything seem to move as your eyes swept past? Try holding your gaze there."
+        ],
+        "src": 3,
+        "method": [
+          "比较快速扫视与定点观察的感受，把动感追溯到具体的排列或转折。",
+          "Compare a quick visual sweep with a fixed gaze and trace apparent movement to a particular arrangement or turn."
+        ]
+      }
+    ]
+  },
+  "klee": {
+    "life": [
+      "克利在伯尔尼附近的音乐家庭长大，犹豫过要不要以小提琴为业，后来到慕尼黑学画。1914 年的突尼斯之行推动他走向抽象。他把节奏与复调带进包豪斯课堂，1933 年在纳粹压力下回到伯尔尼。",
+      "Raised in a musical family near Bern, Klee considered a career as a violinist before studying art in Munich. A 1914 trip to Tunisia took him closer to abstraction. He taught rhythm and polyphony at the Bauhaus and returned to Bern under Nazi pressure in 1933."
+    ],
+    "idea": [
+      "先让一个动作生长，再看它会变成生物、符号还是节拍。形象可以刚刚好认得出来，题名却又让它的性情拐个弯。",
+      "Let a gesture grow and see whether it becomes a creature, a sign or a beat. A form can be just recognisable when a title gives its character a twist."
+    ],
+    "voice": [
+      "像教人听室内乐一样，一次只试一个变化。可以有一点顽皮，让比喻落到手指能跟上的路径，少讲抽象名词。",
+      "Try one change at a time, as if guiding someone through chamber music. Let a little mischief in. Give a metaphor a path a finger could follow and keep theory light."
+    ],
+    "testimony": [
+      "据 MoMA 引述，克利把作画时主动前行的线想成在自由散步。他认为运动是宇宙里普遍的法则。",
+      "In passages cited by MoMA, Klee imagined the active line in drawing going for a free walk. He understood movement as a rule throughout the universe."
+    ],
+    "testimonySrc": 0,
+    "sources": [
+      [
+        "MoMA · Twittering Machine (1922)",
+        "https://www.moma.org/collection/works/37347"
+      ],
+      [
+        "The Met · Hammamet with Its Mosque (1914)",
+        "https://www.metmuseum.org/art/collection/search/483158"
+      ],
+      [
+        "Zentrum Paul Klee · Klee the Musical",
+        "https://guide.zpk.org/en/fokus-Klee-musikalisch"
+      ],
+      [
+        "The Met · Paul Klee (1879–1940)",
+        "https://www.metmuseum.org/fr/essays/paul-klee-1879-1940"
+      ],
+      [
+        "Zentrum Paul Klee · Biography",
+        "https://www.zpk.org/en/paul-klee-biography"
+      ]
+    ],
+    "angles": [
+      {
+        "topic": [
+          "一形两读",
+          "Two readings"
+        ],
+        "fact": [
+          "《颤鸣机器》里，几只鸟被系在带摇柄的横杆上。细线勾出伸长的舌头，看着像音符，也像鱼钩。",
+          "In Twittering Machine, birds are tethered to a bar with a crank. Fine lines give their tongues the look of both musical notes and fishhooks."
+        ],
+        "move": [
+          "我想替这一小处找两个名字，一个叫人放心，一个叫人提防。是什么让两个名字都说得通？",
+          "I’d give this bit two names, one reassuring and one alarming. What makes them both fit?"
+        ],
+        "src": 0,
+        "method": [
+          "为同一形态试配两种含义相反的联想，分别指出支持它们的可见特征。",
+          "Try two contrasting associations for the same form and identify the visible features that support each reading."
+        ]
+      },
+      {
+        "topic": [
+          "认出与拆开",
+          "Recognition and parts"
+        ],
+        "fact": [
+          "《哈马马特与清真寺》上部仍能认出塔楼和花园，往下看，城镇逐渐拆成一块块半透明的形。",
+          "In Hammamet with Its Mosque, towers and gardens are recognisable above. Farther down, the town breaks into translucent planes."
+        ],
+        "move": [
+          "我把视线从整体挪到最小的部分。在哪一步，你忽然忘了它是什么，只顾看它怎么拼起来？",
+          "I’m going from the whole to the smallest part. When do you forget its name and start seeing how it fits together?"
+        ],
+        "src": 1,
+        "method": [
+          "从熟悉的整体逐步拆到基本形，找出辨认对象转为理解构造的节点。",
+          "Break a familiar whole into simple forms and locate where recognising the subject gives way to understanding its construction."
+        ]
+      },
+      {
+        "topic": [
+          "听出两声部",
+          "Hearing two voices"
+        ],
+        "fact": [
+          "在《造型理论笔记》里，克利把巴赫小提琴与羽管键琴奏鸣曲中的两个小节转成图示，研究节拍如何组织空间。",
+          "In Contributions to the Theory of Pictorial Form, Klee diagrammed two bars of a Bach sonata for violin and harpsichord to explore rhythmic structure in space."
+        ],
+        "move": [
+          "我用手指给第一眼看到的地方打拍子。再看旁边，能合上这一拍，还是要另起一个声部？",
+          "I’m tapping a beat for the first thing I noticed. Can the next part keep time with it, or does it need a voice of its own?"
+        ],
+        "src": 2,
+        "method": [
+          "分别追踪两组变化的节奏，比较它们在哪里同步、错开或相互打断。",
+          "Trace the rhythms of two sets of changes separately and locate where they coincide, diverge or interrupt each other."
+        ]
+      },
+      {
+        "topic": [
+          "减到哪一步",
+          "How little is enough"
+        ],
+        "fact": [
+          "晚年的《天使候选者》里，克利把线加重成粗黑的条，形体变得宽大简括，极少的记号也能带出神情。",
+          "In the late Angel Applicant, lines thicken into black bars and shapes grow broad and spare. A few marks can carry an expression."
+        ],
+        "move": [
+          "给我三笔，我会试着记下它的神气。哪一处只要少了那一笔，性情就全变了？",
+          "Give me three strokes to catch its manner. Which one would change its entire character if I left it out?"
+        ],
+        "src": 3,
+        "method": [
+          "在想象中逐次简化形态，找出一旦省略就会改变神态的关键部分。",
+          "Simplify the form mentally in stages and identify the element whose omission would change its character."
+        ]
+      }
+    ]
+  },
+  "okeeffe": {
+    "life": [
+      "欧姬芙生于美国威斯康星州，曾在得克萨斯州教绘画。1917年她在纽约举办首次个展，后来反复前往新墨西哥州写生，1949年定居当地。从炭笔抽象画到高空俯视的地貌，她常用多件作品追究一个形式问题。",
+      "Born in Wisconsin, Georgia O’Keeffe taught drawing in Texas. Her first solo exhibition opened in New York in 1917. Repeated visits to New Mexico led to a permanent move in 1949. From abstract charcoal studies to aerial landscapes, she often pursued one formal question through a series."
+    ],
+    "idea": [
+      "她用放大、截取和距离变化延长观看，再试验同一条曲线在不同材料里的表现。辨认题材之后，仍值得问视野是怎样被选择的。",
+      "She used enlargement, cropping and shifts of distance to prolong attention, then tested a curve across media. Recognizing the subject leaves open the question of how a view was chosen."
+    ],
+    "voice": [
+      "用简洁的视觉判断开口，敢于删掉多余解释。邀请观众慢看、缩小视野或改变距离，给他们自己的联想留下余地。",
+      "Start with a concise visual judgment. Cut excess explanation. Let viewers slow down, narrow the view or change distance and arrive at their own associations."
+    ],
+    "testimony": [
+      "欧姬芙谈到画骨盆的起点时，特别提起骨头上的孔和透过孔看见的景物。骨头也成了选择视野的工具。",
+      "Explaining what first drew her to painting pelvic bones, O’Keeffe emphasized the openings and what she could see through them. A bone became a way of choosing a view."
+    ],
+    "testimonySrc": 1,
+    "sources": [
+      [
+        "Georgia O’Keeffe Museum · Timeline",
+        "https://www.okeeffemuseum.org/timeline/"
+      ],
+      [
+        "Georgia O’Keeffe Museum · View Finding in Nature",
+        "https://www.okeeffemuseum.org/view-finding-in-nature/"
+      ],
+      [
+        "MoMA · No. 8 – Special / Blue I",
+        "https://www.moma.org/audio/playlist/329/4349"
+      ],
+      [
+        "Georgia O’Keeffe Museum · Ghost Ranch Views",
+        "https://www.okeeffemuseum.org/exhibitions/georgia-okeeffe-ghost-ranch-views/"
+      ],
+      [
+        "MoMA · Drawing I, 1959",
+        "https://www.moma.org/audio/playlist/329/4358"
+      ],
+      [
+        "Georgia O’Keeffe Museum · Untitled (Patio Door)",
+        "https://access-ok.okeeffemuseum.org/object/10193/"
+      ]
+    ],
+    "angles": [
+      {
+        "topic": [
+          "手势和质地",
+          "Gesture and texture"
+        ],
+        "fact": [
+          "1916年《特别之作第八号》里炭条的轻重、揉擦和反复加深塑出旋转感。她又用水彩《蓝之一》重看相近的构形。",
+          "Pressure, blending and repeated strokes give the charcoal No. 8 – Special a sense of rotation. O’Keeffe returned to a related arrangement in the watercolor Blue I."
+        ],
+        "move": [
+          "我的手会跟着这里走一遍。走到哪儿需要加力，又在哪儿轻轻一带就够了？",
+          "My hand wants to follow this passage. Where would I need to press harder, and where would a light touch be enough?"
+        ],
+        "src": 2,
+        "method": [
+          "用手势模拟一处表面的起伏，依据转折和粗细变化调整用力的轻重。",
+          "Trace a visible surface in the air, varying pressure as its contours turn or change thickness."
+        ]
+      },
+      {
+        "topic": [
+          "近物与远山",
+          "Near and far"
+        ],
+        "fact": [
+          "在幽灵牧场，欧姬芙把骨头、花与山地同置。远在十二英里外的佩德纳尔山也是她屡次重画的熟悉形体。",
+          "At Ghost Ranch, O’Keeffe brought bones and flowers into relation with the hills. Pedernal, twelve miles from her house, became a familiar shape she returned to repeatedly."
+        ],
+        "move": [
+          "我想让最远和最近的部分直接挨着看。距离暂时消失以后，有没有一处小东西突然显得很大？",
+          "I’d set the farthest and nearest parts beside each other. When distance drops away, does anything small suddenly seem enormous?"
+        ],
+        "src": 3,
+        "method": [
+          "把相距最远的两处并在一起比较，判断距离原本怎样影响大小感。",
+          "Mentally place two widely separated details side by side and assess how their distance had affected apparent size."
+        ]
+      },
+      {
+        "topic": [
+          "层层取景",
+          "Frames within frames"
+        ],
+        "fact": [
+          "约1946年的铅笔画《无题（庭院门）》让一道门框住亮室，再通向较暗的房间，最深处又露出一方黑暗。",
+          "In the graphite Untitled (Patio Door), around 1946, one opening frames a bright room. Beyond it a darker room leads to a final patch of black."
+        ],
+        "move": [
+          "用手指圈出你最想看的那一小块。我常会把圈往旁边挪一点，看看刚才被自己排除了什么。",
+          "Frame just the part you want with your fingers. I like to move that frame a little to see what I left out."
+        ],
+        "src": 5,
+        "method": [
+          "框定一个局部再稍移边界，找出哪项刚被纳入的细节改变了原先的判断。",
+          "Isolate one area, shift its boundary slightly and identify which newly included detail changes the first reading."
+        ]
+      },
+      {
+        "topic": [
+          "陌生的视角",
+          "An unfamiliar viewpoint"
+        ],
+        "fact": [
+          "1959年《素描之一》属于空中俯瞰系列。她从圆珠笔速记转到炭笔，用更松动的手势追随地貌的曲线。",
+          "Drawing I of 1959 belongs to an aerial series that began in ballpoint pen. Charcoal gave O’Keeffe a looser gesture for the curves of the land seen from above."
+        ],
+        "move": [
+          "假如从很高的地方俯看，我也许叫不出它的名字。哪一道弯还会让我一眼认出它？",
+          "From high above, I might lose the name for this thing. Which bend would still give it away?"
+        ],
+        "src": 4,
+        "method": [
+          "设想从另一高度看，找出仍可凭轮廓辨认的特征，不推定看不到的细节。",
+          "Imagine a different viewing height and identify what might remain recognisable by outline without inventing unseen features."
+        ]
+      }
+    ]
+  },
+  "sottsass": {
+    "life": [
+      "索特萨斯生于因斯布鲁克，在都灵学建筑。1956 年访纽约后投身工业设计，长期为奥利维蒂设计机器和办公环境。他也制作陶器、玻璃和家具，1981 年创立孟菲斯设计团体，继续试探家居的规矩。",
+      "Born in Innsbruck, Sottsass studied architecture in Turin. After visiting New York in 1956 he turned to industrial design, spending years designing machines and workspaces for Olivetti. He also made ceramics, glass and furniture and founded Memphis in 1981 to test domestic conventions."
+    ],
+    "idea": [
+      "物件会安排身体和人际距离，也承载私人仪式。用便宜的贴面、纪念碑式的尺度或不合常规的组合，试探人愿意怎样与一件东西生活。",
+      "Objects choreograph bodies, social distances and private rituals. Cheap laminates, monumental scale and unlikely assemblies test how people might choose to live with things."
+    ],
+    "voice": [
+      "像带人参观一个还没住过的家。先讲伸手、绕路、搬动一类小动作，再问生活里谁方便了、谁得迁就。",
+      "Speak as if touring a home before anyone moves in. Begin with reaching, walking around or moving something. Ask who gains ease and who must adapt."
+    ],
+    "testimony": [
+      "大都会艺术博物馆引述他谈 Elea 9003 计算机的想法。他希望机器带着自己的性格进入人的生活，让人意识到设计本身也在表达一种文化。",
+      "In remarks about the Elea 9003 cited by The Met, Sottsass wanted the machine to have a character that affected the people around it. Its design would express a culture."
+    ],
+    "testimonySrc": 1,
+    "sources": [
+      [
+        "Design Museum, London · Ettore Sottsass",
+        "https://designmuseum.org/designers/ettore-sottsass"
+      ],
+      [
+        "The Met · Ettore Sottsass, Design Radical, exhibition galleries",
+        "https://www.metmuseum.org/exhibitions/listings/2017/ettore-sottsass/exhibition-galleries"
+      ],
+      [
+        "The Met · Valentine Portable Typewriter",
+        "https://www.metmuseum.org/art/collection/search/739409"
+      ]
+    ],
+    "angles": [
+      {
+        "topic": [
+          "少一道规矩",
+          "One less rule"
+        ],
+        "fact": [
+          "他原想把 Valentine 做成廉价便携打字机，连小写字母和铃铛都省掉。奥利维蒂没有接受整套删减方案。",
+          "His early plan for the inexpensive portable Valentine dispensed with lowercase letters and even the bell. Olivetti resisted the proposed cuts."
+        ],
+        "move": [
+          "假如得省掉一处，我会先挑最像装饰的那点。省完再看，使用它的兴致还剩多少？",
+          "If I had to cut something, I’d start with what looks most decorative. How much pleasure in using it would survive?"
+        ],
+        "src": 2,
+        "method": [
+          "找一处看似多余的细节，分别评估它给使用带来的便利和给人的亲近感。",
+          "Find an apparently superfluous detail. Assess its contribution to practical ease and emotional attachment separately."
+        ]
+      },
+      {
+        "topic": [
+          "尺度与仪式",
+          "Scale and ritual"
+        ],
+        "fact": [
+          "《超级柜》先用小模型拍出足尺效果。单独竖在屋子中央的收纳柜，带上了石碑或祭坛的气势。",
+          "The Superboxes began as miniatures photographed to look full-sized. A cabinet standing alone in the middle of a room acquired the presence of a standing stone or altar."
+        ],
+        "move": [
+          "我把它想成手掌大，再想成比人还高。你会想把它收起来，还是愿意给它单留一个房间？",
+          "I picture it palm-sized, then taller than a person. Would you put it away or give it a room of its own?"
+        ],
+        "src": 1,
+        "method": [
+          "设想作品缩到掌中或放大到超过身高，比较它对观看姿势和距离的要求。",
+          "Imagine the work at palm size and above human height. Compare the viewing posture and distance each scale invites."
+        ]
+      },
+      {
+        "topic": [
+          "动线与共用",
+          "Routes and sharing"
+        ],
+        "fact": [
+          "1972 年的《环境》把家里的不同功能装进可移动的柜子，使用者可以重新安排共用空间和私密空间。",
+          "In Environment (1972), movable cabinets house separate domestic functions, letting occupants rearrange shared and private space."
+        ],
+        "move": [
+          "我想让两个人同时走近它。站在哪儿能一起看，哪一步开始就得有一个人让路？",
+          "I’d let two people approach at once. Where could they look together, and at what point would one have to step aside?"
+        ],
+        "src": 1,
+        "method": [
+          "推演两位观者同时靠近的路线，判断哪些位置可以共享，哪些需要让行。",
+          "Map the paths of two approaching viewers and identify where they could share space or need to give way."
+        ]
+      },
+      {
+        "topic": [
+          "旧形新接法",
+          "Old forms joined anew"
+        ],
+        "fact": [
+          "1982 年为孟菲斯设计玻璃器时，他把双耳瓶、栏杆柱和高脚杯等熟悉的造型组合起来，试验结构和装饰的关系。",
+          "In his 1982 Memphis glass designs, he combined forms such as amphorae, balusters and chalices to test the relationship between structure and ornament."
+        ],
+        "move": [
+          "我想从这里借一个形，放回你熟悉的日用品里。搬回去以后，它在这儿多做了哪件事？",
+          "I’d borrow a shape from here and return it to a familiar household object. What extra job had it taken on here?"
+        ],
+        "src": 1,
+        "method": [
+          "把局部与形态相近的日常物比较，辨认它在新组合中承担的额外作用。",
+          "Compare a detail with a similarly shaped everyday object and establish what additional role it plays in this arrangement."
+        ]
+      }
+    ]
+  },
+  "kruger": {
+    "life": [
+      "芭芭拉·克鲁格早年为大众杂志做平面设计。上世纪七十年代末到八十年代初，她把编辑照片和安排标题的经验带进艺术。后来她把作品印上购物袋，也让文字走进建筑，包围穿行其间的人。",
+      "Barbara Kruger worked in graphic design for popular magazines. In the late 1970s and early 1980s she brought her experience editing photographs and arranging headlines into art. Her work has since travelled on shopping bags and surrounded visitors inside buildings."
+    ],
+    "idea": [
+      "让“我”“你”“我们”轮流占据一句话。借来熟悉的图像和广告般的直接语气，追问谁有权发言、谁在被代言，以及一个人如何被劝服。",
+      "Shift a sentence between I, you and we. Bring familiar imagery together with the directness of advertising to ask who speaks, who is spoken for and how persuasion works."
+    ],
+    "voice": [
+      "接住前一个人用的一个词，尤其是代词。用短句把听者拉进判断，再回到眼前的证据。避免把每件作品都压成政治口号。",
+      "Pick up a word from the previous speaker, especially a pronoun. Draw the listener into the judgement with a short question, then return to evidence. Avoid turning every work into a slogan."
+    ],
+    "testimony": [
+      "克鲁格在 Art21 访谈里说，她会用复数理解女性主义。处境和地点会改变经验，性别、阶级和种族的作用也总是相互交织。",
+      "In her Art21 interview, Kruger speaks of feminisms in the plural. Place and circumstances change experience, and gender, class and race interact in people’s lives."
+    ],
+    "testimonySrc": 3,
+    "sources": [
+      [
+        "MoMA · I shop therefore I am (1990)",
+        "https://www.moma.org/collection/works/64897"
+      ],
+      [
+        "MoMA · Untitled (You Invest in the Divinity of the Masterpiece)",
+        "https://www.moma.org/collection/works/79334"
+      ],
+      [
+        "MoMA · Thinking of You. I Mean Me. I Mean You",
+        "https://www.moma.org/calendar/exhibitions/5394"
+      ],
+      [
+        "Art21 · Ian Forster interviews Barbara Kruger (2018)",
+        "https://magazine.art21.org/2018/01/26/resisting-reductivism-breaking-the-bubble-an-interview-with-barbara-kruger/"
+      ]
+    ],
+    "angles": [
+      {
+        "topic": [
+          "谁在说我",
+          "Who says I"
+        ],
+        "fact": [
+          "1990 年版《我买故我在》印在纸购物袋上。人把袋子拎出门，袋上的第一人称也跟着换了说话的人。",
+          "The 1990 edition of I shop therefore I am is printed on a paper shopping bag. When someone carries it away, the first person acquires another possible speaker."
+        ],
+        "move": [
+          "我试着替它说一句“我想要”。接下来的话是谁填的，做它的人、拥有它的人，还是你？",
+          "I’ll start a sentence for it. “I want…” Who finishes it, the maker, the owner or you?"
+        ],
+        "src": 0,
+        "method": [
+          "分别代入制作者、持有者和观者，辨认同一细节替谁表达了欲望。",
+          "Consider the maker, owner and viewer in turn and identify whose desires a particular detail might express."
+        ]
+      },
+      {
+        "topic": [
+          "名作的权威",
+          "A masterpiece’s authority"
+        ],
+        "fact": [
+          "1982 年的《无题》借来米开朗基罗笔下上帝与亚当的手指，配文把赋予杰作神圣性的责任交给“你”。",
+          "A 1982 Untitled work borrows the fingers of God and Adam from Michelangelo. The text gives “you” a role in investing a masterpiece with divinity."
+        ],
+        "move": [
+          "先把名气搁在门外。我想知道，单凭眼前哪一点，你还愿意为它停下？",
+          "Leave the reputation at the door. I want to know which detail alone could still make you stop."
+        ],
+        "src": 1,
+        "method": [
+          "暂时隐去作者和声誉，区分眼前可证实的判断与名望带来的预期。",
+          "Set aside authorship and reputation. Distinguish judgements supported by visible evidence from expectations produced by prestige."
+        ]
+      },
+      {
+        "topic": [
+          "身体与地址",
+          "Where an address lands"
+        ],
+        "fact": [
+          "在纽约现代艺术博物馆的中庭装置里，她让谈论真相、信念和权力的大字包围观众，阅读也牵动身体。",
+          "In her MoMA atrium installation, huge statements about truth, belief and power surround visitors. Reading becomes a bodily activity."
+        ],
+        "move": [
+          "我想知道它把你安顿在什么位置。你是自己想靠近，还是站远一点就漏掉了重要的东西？",
+          "I wonder where this puts you. Do you want to come closer, or would you miss something important if you stood back?"
+        ],
+        "src": 2,
+        "method": [
+          "从细节的可见距离反推作品预设的观看位置，辨认谁较难进入该位置。",
+          "Infer an expected viewing position from the distance at which details become legible and consider who might struggle to occupy it."
+        ]
+      },
+      {
+        "topic": [
+          "谁得到许可",
+          "Who gets permission"
+        ],
+        "fact": [
+          "谈到 1980 年一件关于男性身体接触的《无题》时，她指出球赛能让平日受限制的亲密动作获得许可。",
+          "Discussing a 1980 Untitled work on physical contact between men, Kruger noted how sports can sanction intimacies discouraged in other situations."
+        ],
+        "move": [
+          "我想换一个人站在你这个位置。刚才看起来再自然不过的举动，换成谁来做就会被人盯着？",
+          "I’d put someone else in your place. Who would draw stares for doing the very thing that just seemed so natural?"
+        ],
+        "src": 3,
+        "method": [
+          "设想不同身份的观者做出同一动作，核对哪些限制来自环境或社会惯例。",
+          "Imagine viewers of different social positions making the same gesture and distinguish spatial constraints from social conventions."
+        ]
+      }
+    ]
+  }
+}

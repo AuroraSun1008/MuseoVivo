@@ -179,17 +179,22 @@ const objectVoices=(()=>{
     ['我更在意那个完好的把手。要是连手都伸不进去，你大概就不会在脑海里把钉尖一路推过衬衫了。','The intact handle interests me. Without room for your hand you might never imagine dragging the tacks through a shirt.']]
   }
  };
- function line(id,spot,n,who,lead=true){
+ function line(id,spot,n,who,lead=true,pass=0){
   const close=n<3&&specific[id]?.[who]?.[n];
-  if(close)return l(close);
+  if(close&&pass%4===0)return l(close);
   const i=n===3?spot.nearest??0:n;
-  const method=views[who]?.[i];
+  // Keep physical observations tied to their true location. Only rotate
+  // the guest's spatial exercise, never borrow a painting or a different stop.
+  const offset=close?(pass%4)-1:pass%3;
+  const method=views[who]?.[(i+offset)%3];
   if(!method)return l(spot.question);
-  const anchor=lead?l(spot.observation):t('再看「'+spot.label[0]+'」。','Look again at the '+spot.label[1].toLowerCase()+'.');
-  return anchor+t('',' ')+l(method);
+  if(!lead)return l(method);
+  const anchor=l(spot.observation);
+  return pass%3?l(method)+t('',' ')+anchor:anchor+t('',' ')+l(method);
  }
  function exchange(id,spot,n,guests){
-  const rows=guests.map((speaker,i)=>({speaker,text:line(id,spot,n,speaker,i===0)}));
+  if(!guests.length)return [];
+  const rows=guests.map((speaker,i)=>({speaker,text:line(id,spot,n,speaker,i===0,artistDialogue.round(id))}));
   const takeaway=readingRoom.insight(id,ART[id],n);
   if(rows.length===1)rows[0].text+=t('',' ')+takeaway;
   else rows.push({speaker:guests[0],text:takeaway});

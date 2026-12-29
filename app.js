@@ -291,7 +291,14 @@ function keyOf(id,n=point[id]??0){const spot=n===3?ART[id]?.spots[3]:null;return
 function getThread(id){
  const k=keyOf(id);
  if(!threads.has(k)) threads.set(k,{lines:[],busy:false,draft:'',error:''});
- return threads.get(k);
+ const th=threads.get(k),visit=artistDialogue.round(id);
+ // Preserve a visitor's actual conversation, including its original opening.
+ // Reuse an untouched AI opening only during this visit.
+ if(th.visit!==visit&&!th.lines.length&&!th.busy&&!Object.values(th.guideBusy||{}).some(Boolean)){
+  if(th.guides){th.previous=th.guides;delete th.guides}
+  th.visit=visit;
+ }
+ return th;
 }
 function detailPrompt(id){
  const th=getThread(id),caption=(th.lines.length&&th.opening?.[0]?.caption)||th.guides?.[lang]?.[0]?.caption;
@@ -304,17 +311,7 @@ function initialLines(id){
  if(th.guides?.[lang])return th.guides[lang];
  const s=ART[id].spots[point[id]];
  if(ART[id].objectKind)return objectVoices.exchange(id,s,point[id],party(id));
- const turns=party(id).map((speaker,i)=>{
-  const study=window.galleryStudies[speaker];
-  const original=s.voices[speaker];
-  if(ART[id].custom||point[id]===3||!study)return {speaker,text:l(original||study||GUESTS[speaker].reading)};
-  const close=closeStudies[id]?.[point[id]];
-  if(close&&speaker===id)return {speaker,text:l(close)};
-  if(speaker==='duchamp'&&id==='vermeer'&&!point[id])return {speaker,text:l(original)};
-  const anchor=i===0?l(s.observation):'';
-  return {speaker,text:anchor?anchor+t('',' ')+l(study):l(study)};
- });
- return exchange(id,s,turns);
+ return artistDialogue.tour(id,s,point[id],party(id),speaker=>remark(id,s,point[id],speaker));
 }
 function lineHtml(line,idx){
  const user=line.speaker==='user';
@@ -433,7 +430,7 @@ async function submit(id){
    try{
     const history=titles.concat(th.lines).slice(-8);
     const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({artist:person,...context,history,question:prompt,detail:detailName,followup:true,lang:language?'en':'zh'}),
+      body:JSON.stringify({artist:person,...context,variation:artistDialogue.variation(id,true),stop:point[id]??0,history,question:prompt,detail:detailName,followup:true,lang:language?'en':'zh'}),
       signal:AbortSignal.timeout(24000)});
     if(response.ok)text=(await response.json()).text;
    }catch{}
@@ -732,11 +729,16 @@ function showProfile(id,fromRoster){
  const a=PEOPLE[id],b=biographies[id]||GUESTS[id];
  panel(t('人物与史料','Artist notes'),`<div class="bio">${b.voice?paintedGuest(id):face(id)}<h3>${l(a.full)}</h3>${a.years}</div>
  <button type="button" id="find-artist" class="work-link">${t('查看馆藏作品','Explore works')} ${icon('link')}</button>
- <h4>${t('档案线索','From the archive')}</h4><p>${l(b.evidence)}</p>
+ <div id="artist-study"><h4>${t('档案线索','From the archive')}</h4><p>${l(b.evidence)}</p>
  <a class="work-link" href="${b.url}" target="_blank" rel="noreferrer">${b.source} ${icon('link')}</a>
  ${b.practice?`<h4>${t('一起看其他作品','Looking at other works')}</h4><p>${l(b.practice)}</p>`:''}
- <h4>${t('角色口吻示例 · 虚构','An imagined voice')}</h4><p>${l(b.reading)}</p>
+ <h4>${t('角色口吻示例 · 虚构','An imagined voice')}</h4><p>${l(b.reading)}</p></div>
  <button class="ts-button" id="invite">${!fromRoster||chosen.includes(id)?t('已邀请，返回','Back to the group'):t('邀请同行','Invite to the tour')}${arrow}</button>`);
+ const section=$('#artist-study');
+ artistDialogue.ready.then(()=>{
+  const html=artistDialogue.profile(id);
+  if(section.isConnected&&html)section.innerHTML=html;
+ });
  $('#find-artist').onclick=()=>{drawer.close();window.finder.open('',id)};
  $('#invite').onclick=()=>{drawer.close();if(fromRoster&&!chosen.includes(id))tellArtist(id)};
 }
@@ -774,7 +776,7 @@ async function beginGuide(id,manual=false){
   th.guideBusy[lng]=artist;refresh();
   try{
    const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(21000),
-     body:JSON.stringify({artist,work:id,history:lines,question:s.question[lng],detail:s.label[lng],lang:lng?'en':'zh'})});
+     body:JSON.stringify({artist,work:id,variation:artistDialogue.variation(id),stop:point[id],history:lines,question:s.question[lng],detail:s.label[lng],lang:lng?'en':'zh'})});
    if(!response.ok)throw Error();
    const {text}=await response.json();if(!text)throw Error();
    lines.push({speaker:artist,text,provider:'local'});
