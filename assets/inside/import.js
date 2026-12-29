@@ -238,7 +238,7 @@
           <p role="alert" hidden></p>
         </div>
         <div class="import-foot">
-          <p>${vault}<span>${t('图片仅保存在此浏览器中。清除网站数据会将它移除。','Saved only in this browser. Clearing site data removes your image.')}</span></p>
+          <p>${vault}<span>${t('原图保存在此浏览器。逐件授权后，AI 才会收到缩小的整图和局部。','Originals stay in this browser. Only with your permission will AI receive a smaller image and a detail.')}</span></p>
           <button class="import-submit" type="submit" disabled><span>${t('加入画廊','Add to gallery')}</span>${arrow}</button>
         </div>
        </fieldset>

@@ -208,14 +208,14 @@ function positionTail(){
 function spotInfo(id){
  const slot=point[id],spot=ART[id]?.spots?.[slot];
  if(!spot)return {spot:'',detail:['','']};
- if(slot!==3)return {spot:String(slot),detail:spot.label.slice()};
+ if(slot!==3&&!vision.personal(id))return {spot:String(slot),detail:spot.label.slice()};
  const thread=getThread(id);
  const heading=value=>typeof value==='string'?value.trim():'';
- const title=lng=>heading(thread.guides?.[lng]?.[0]?.caption);
+ const title=lng=>heading(thread.guides?.[lng]?.[0]?.caption||thread.lines.find(row=>row.caption)?.caption);
  const opening=thread.lines.length?heading(thread.opening?.[0]?.caption):'';
  const fallback=opening||title(lang);
  return {
-   spot:'3/'+spot.x+'/'+spot.y,
+   spot:slot===3?'3/'+spot.x+'/'+spot.y:String(slot),
    detail:[opening||title(0)||fallback||spot.label[0],opening||title(1)||fallback||spot.label[1]]
  };
 }
@@ -348,20 +348,23 @@ function syncPlay(){
 function showMessage(){
  if(!view||!on)return;
  const th=getThread(work),msg=queue[index];
- if(mode==='detail'&&step===3)$v('.view-name').textContent=l(spotInfo(work).detail);
+ if(mode==='detail'&&(step===3||vision.personal(work)))$v('.view-name').textContent=l(spotInfo(work).detail);
  let speaker=msg?.speaker||th.guideBusy?.[lang]||th.busy||party(work)[0];
- $v('.explain').hidden=!msg;
+ const personal=vision.personal(work)&&vision.configured;
+ const invite=personal&&!msg&&!th.lines.length&&!th.guideBusy?.[lang]&&!th.busy;
+ $v('.explain').hidden=!msg&&!invite;
+ if(personal)$v('.explain').textContent=invite?t('本地导赏','Local guide'):t('讲简单点','Simpler');
  $v('.deeper').hidden=!msg||staticGallery;
- const offer=!!(msg&&(publicGuide||artistDialogue.pearlPair(work,step,party(work)))&&vision.permitted(work)&&!th.lines.length&&!th.guides?.[lang]);
+ const offer=invite||!!(msg&&(personal||(publicGuide||artistDialogue.pearlPair(work,step,party(work)))&&vision.permitted(work))&&!th.lines.length&&!th.guides?.[lang]);
  const ai=$v('.critique');
  ai.hidden=!offer;
- if(offer)ai.textContent=step<2?t('AI 连讲','AI tour'):t('AI 带看','AI guide');
+ if(offer)ai.textContent=personal?t('AI 看作品','Ask AI'):step<2?t('AI 连讲','AI tour'):t('AI 带看','AI guide');
  $v('.reply-engine').hidden=offer;
  $v('.save-line').hidden=!msg;
  if(msg)window.quoteJournal?.mark($v('.save-line'),work,msg);
- const text=msg?.text||t('正在看这处细节…','Taking a closer look…');
+ const text=invite?(th.error||t('点「AI 看作品」，听同行者一起讨论这个细节。也可以打开「聊一聊」，直接问你关心的问题。','Choose Ask AI to hear your guests discuss this detail, or open Talk to them to ask your own question.')):msg?.text||t('正在看这处细节…','Taking a closer look…');
  const bubble=$v('.bubble');bubble.hidden=false;
- $v('.who').textContent=l(PEOPLE[speaker].name);
+ $v('.who').textContent=invite?t('你的作品','Your artwork'):l(PEOPLE[speaker].name);
  $v('.spoken').textContent=text;$v('.spoken').scrollTop=0;
  const turns=th.guideBusy?.[lang]?Math.max(queue.length,party(work).length):Math.max(queue.length,1);
  $v('.turn-count').textContent=msg?(index+1)+' / '+turns:'';
@@ -596,10 +599,13 @@ function action(k){
    th.demo=th.visit;
    select(0);displayChat(work);break;
   }
-  case 'critique':beginGuide(work,true);break;
+  case 'critique':if(vision.allow(work))beginGuide(work,true);break;
   case 'deeper':
   case 'explain':{
    if(staticGallery){showPanel(true);break}
+   if(vision.personal(work)&&!queue[index]){
+    const th=getThread(work);th.localPreview=true;th.error='';displayChat(work);break;
+   }
    const msg=queue[index];if(!msg)break;
    const name=l(PEOPLE[msg.speaker].name),q=msg.text.slice(0,204);
    const draft=k==='deeper'?t(name+'，请沿着刚才的观察再深入一步。能从作品里找另一处细节支持或挑战你的判断吗？也请解释这种处理对整件作品的意义。',name+', take that reading further. What other detail supports or challenges it, and why does that choice matter to the work as a whole?'):t(name+'，你刚才说「'+q+'」。能不能用更简单的话，就着我选的这个细节解释一下？',name+', when you said “'+q+'”, what did you mean? Could you point to one detail and put it in simpler words?');

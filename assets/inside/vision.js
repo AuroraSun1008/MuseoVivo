@@ -9,7 +9,19 @@ const vision=(()=>{
  }).catch(()=>{});
  const personal=id=>id.startsWith('local_');
  const permitted=id=>configured&&(!personal(id)||grants.has(id));
+ function allow(id){
+   if(!personal(id)||permitted(id))return true;
+   if(!configured||!inside.active||inside.id!==id)return false;
+   if(!confirm(t('允许 OpenAI 解读这一件作品吗？会发送缩小的整图、所选局部和本次相关对话。刷新页面后需要重新授权。','Let OpenAI interpret this work? A reduced image, the selected detail and related conversation will be sent. Permission ends on reload.')))return false;
+   grants.add(id);
+   return true;
+ }
  function statusText(id,th){
+   if(personal(id)){
+     if(th.error)return th.error;
+     if(!grants.has(id))return t('仅在此浏览器中 · 尚未发送图片','Browser only · No image sent');
+     if(!th.lines.length&&!th.guides?.[lang])return t('已允许解读此作品 · 提问时发送图片','Permission granted · Questions include this image');
+   }
    if(publicGuide&&th.error)return th.error;
    if(publicGuide&&!th.busy&&!th.guideBusy?.[lang]&&!th.lines.length&&!th.guides?.[lang]&&permitted(id))return t('预写导览 · 提问时发送给 OpenAI','Written guide · Questions go to OpenAI');
    if(staticGallery)return t('预写导览 · 展示版','Written guide · Preview');
@@ -44,7 +56,13 @@ const vision=(()=>{
    return {coords:{x,y,cropX:100*(X-left)/size,cropY:100*(Y-top)/size},
      whole:jpeg(img,0,0,W,H,780),crop:jpeg(img,left,top,size,size,622)};
  }
- function notice(reason){
+ function notice(reason,id=''){
+   if(personal(id)){
+     if(reason==='rejected')return t('图像服务未接受这次请求，未生成点评。','The image service declined this request. No critique was generated.');
+     if(reason==='quota'||reason==='busy')return t('图像解读暂达用量上限，请稍后再试。','Image analysis is at capacity. Try again later.');
+     if(['object','repeated','incomplete'].includes(reason))return t('这次解读未通过内容检查。可以重试或改选局部。','This reading did not pass our checks. Retry or select another detail.');
+     return t('暂时无法解读这张图片，请稍后重试。','Could not interpret this image. Please try again later.');
+   }
    if(reason==='object')return t('已切换到本件作品的立体导赏。','Showing the guide to the physical work.');
    if(reason==='repeated')return t('这段与前一处重复了，改用本处导赏。','That reply repeated an earlier stop. Showing this detail’s written guide.');
    const label={quota:['暂达提问或预算上限','Question or budget limit reached'],credentials:['API 授权不可用','OpenAI authorization failed'],
@@ -74,7 +92,7 @@ const vision=(()=>{
    if(!permitted(id))throw Error('private');
    const drawing=id!=='salon',a=ART[id],spot=drawing?a.spots[point[id]]:null;
    const body={speakers,variation:drawing?(getThread(id).visit??artistDialogue.round(id)):artistDialogue.variation(id,!!question),lang:language?'en':'zh',kind:!drawing?'salon':personal(id)?'personal':'art',work:id,
-     permission:personal(id)&&grants.has(id),intro:!question,duet:true,exchange:!question&&drawing&&speakers.length>1,question,history:history.slice(-14).map(({speaker,text})=>({speaker,text}))};
+     permission:personal(id)&&grants.has(id),intro:!question,duet:true,exchange:!question&&drawing&&speakers.length>1,question,history:history.filter(row=>!row.clueId?.startsWith('local_')&&(!personal(id)||row.provider==='openai'||row.speaker==='user')).slice(-14).map(({speaker,text})=>({speaker,text}))};
    const prior=drawing&&!question?priorStops(id,language,speakers):[];
    if(drawing&&!question){
      const previous=getThread(id).previous?.[language]||[];
@@ -121,7 +139,15 @@ const vision=(()=>{
      if(!objectKind&&!body.free_point&&spot.observation?.[language]){
        body.label.observation=spot.observation[language].slice(0,320);
      }
+     if(personal(id)){
+       // Personal filenames, author labels and local color heuristics stay in this browser.
+       body.label={};
+       delete body.route.focus;
+       delete body.sample_srgb;
+       if(body.intro)body.question='';
+     }
      Object.assign(body,await images(id,spot,objectKind));
+     if(!permitted(id))throw Error('private');
    }
    if(publicGuide){
      try{body.visitor=localStorage.museoVisitor ||= crypto.randomUUID()}catch{body.visitor='private'}
@@ -142,7 +168,7 @@ const vision=(()=>{
    return data.lines.map(line=>({...line,provider:'openai',caption:data.caption||''}));
  }
  function disclosure(id){
-  if(publicGuide&&id!=='salon'&&permitted(id))return `<button type="button" data-read-detail="${id}" class="allow-vision">${t('请同行者解读这里 · AI','Interpret this detail · AI')}</button>`;
+  if((publicGuide||personal(id))&&id!=='salon'&&permitted(id))return `<button type="button" data-read-detail="${id}" class="allow-vision">${t('请同行者解读这里 · AI','Interpret this detail · AI')}</button>`;
   if(!personal(id)||!configured||grants.has(id))return '';
   return `<button type="button" data-allow-vision="${id}" class="allow-vision">${t('允许 OpenAI 看这件作品','Let OpenAI see this work')}</button>`;
  }
@@ -153,13 +179,12 @@ const vision=(()=>{
    if(!id||!personal(id)||!inside.active||inside.id!==id)return;
    const th=getThread(id);
    if(th.busy||th.guideBusy?.[lang])return;
-   if(!confirm(t('本次页面停留期间，允许把这件作品的缩略图、选中局部、作品信息和相关对话发给 OpenAI 进行解读？刷新后需重新允许。','Send a reduced image of this work, the selected detail, its label and related messages to OpenAI for analysis? Permission expires when this page reloads.')))return;
-   grants.add(id);
+   if(!allow(id))return;
    document.querySelectorAll('[data-allow-vision="'+id+'"]').forEach(btn=>btn.hidden=true);
    if(!th.lines.length){delete th.guides?.[lang];beginGuide(id,true)}
    else toast(t('这件作品已获允许，下次提问时会附上局部。','Your next question will include this image and its detail.'));
    displayChat(id,true);
  });
  window.addEventListener('artdeleted',e=>grants.delete(e.detail.id));
- return {ready,lines,statusText,disclosure,notice,permitted,personal,get configured(){return configured}};
+ return {ready,lines,allow,statusText,disclosure,notice,permitted,personal,get configured(){return configured}};
 })();

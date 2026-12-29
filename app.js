@@ -304,7 +304,8 @@ function getThread(id,n=point[id]??0){
  return th;
 }
 function detailPrompt(id){
- const th=getThread(id),caption=(th.lines.length&&th.opening?.[0]?.caption)||th.guides?.[lang]?.[0]?.caption;
+ const th=getThread(id),caption=(th.lines.length&&th.opening?.[0]?.caption)||th.guides?.[lang]?.[0]?.caption||th.lines.find(row=>row.caption)?.caption;
+ if(vision.personal(id)&&vision.configured&&!caption&&!th.localPreview)return t('你最想听他们聊哪一处？','What would you like to explore?');
  return (ART[id].custom||point[id]===3)&&caption?caption:l(ART[id].spots[point[id]].question);
 }
 function initialLines(id){
@@ -313,6 +314,7 @@ function initialLines(id){
  if(th.opening&&th.lines.length)return th.opening;
  if(th.demo!==undefined&&th.demo===th.visit&&artistDialogue.pearlPair(id,point[id],party(id)))return artistDialogue.pearlLines(0);
  if(th.guides?.[lang])return th.guides[lang];
+ if(vision.personal(id)&&vision.configured&&!th.localPreview)return [];
  const s=ART[id].spots[point[id]];
  const discussion=looking.conversation(id,point[id],party(id));
  if(discussion)return discussion;
@@ -338,14 +340,14 @@ function displayChat(id,scrollEnd=false){
  const th=getThread(id),box=$(`[data-chat="${id}"]`),log=$('.transcript',box);
  const lines=initialLines(id).concat(th.lines);
  const waiting=th.guideBusy?.[lang];
- if(publicGuide){
+ if(publicGuide||vision.personal(id)){
   const option=$('.cloud-option',box);
   option.innerHTML=vision.disclosure(id);
   option.hidden=vision.permitted(id)&&!!(th.lines.length||waiting||th.guides?.[lang]);
  }
  if(id!=='salon')$('.question',box.closest('.study')).textContent=detailPrompt(id);
  $('.notice',box).textContent=vision.statusText(id,th);
- const empty=`<div class="empty">${icon('star')}<p>${t('同行者都已入座。','Everyone is here.')}</p>${t('从桌上挑一件东西，开启谈话。','Choose something on the table to start a conversation.')}</div>`;
+ const empty=vision.personal(id)?`<div class="empty">${t('选一个局部，或直接提问。比如，哪处细节最能改变你对整件作品的看法？','Choose a detail or ask a question. Which detail most changes how you see the whole work?')}</div>`:`<div class="empty">${icon('star')}<p>${t('同行者都已入座。','Everyone is here.')}</p>${t('从桌上挑一件东西，开启谈话。','Choose something on the table to start a conversation.')}</div>`;
  log.innerHTML=(lines.length ? lines.map((line,i)=>lineHtml(line,i,id)).join('') : (id==='salon'?empty:''))
   +(th.busy||waiting?`<div class="typing">${l(PEOPLE[th.busy||waiting].name)} ${t('正在想','is thinking')}<span>···</span></div>`:'')
   +(th.error?`<p class="error">${esc(th.error)}</p>`:'');
@@ -413,6 +415,7 @@ async function submit(id){
  const th=getThread(id),prompt=th.draft.trim();
  if(th.busy||!prompt){if(!prompt)$(`[data-chat="${id}"] input`).focus();return}
  if(th.guideBusy?.[lang])return;
+ if(vision.personal(id)&&vision.configured&&!vision.allow(id))return;
  const selected=party(id).includes(th.to)?[th.to]:party(id).slice(),language=lang,topic=topicData.find(d=>l(d.q)===prompt);
  const titles=initialLines(id),k=keyOf(id),context=contextFor(id,language);
  const detailName=id==='salon'?'':ART[id].spots[point[id]].label[language];
@@ -426,7 +429,15 @@ async function submit(id){
   try{
    const answers=await vision.lines(id,selected,language,prompt,titles.concat(th.lines.slice(0,-1)));
    th.lines.push(...answers);
-  }catch(e){th.error=vision.notice(e.message);toast(th.error)}
+  }catch(e){
+   th.error=vision.notice(e.message,id);
+   if(vision.personal(id)){
+    th.lines.pop();th.draft=prompt;th.busy=false;
+    if(ART[id]&&inside.active&&inside.id===id&&keyOf(id)===k)toast(th.error);
+    update();return;
+   }
+   toast(th.error);
+  }
   if(th.lines.length>start){
    th.busy=false;update();if(ART[id])capture(id,th,k);return;
   }
@@ -513,7 +524,7 @@ function guide(){
   [t('向他们提问','Ask them'),t('写下你的问题；也可以用「我是什么意思？」引用一句话继续追问。','Type a question, or use What do you mean? to quote a line and follow up.')],
   [t('听他们说话','Listen'),t('开启朗读后，每位同行者都有自己的声音、语速和语调。','With reading on, each companion has their own voice, pace and tone.')],
   [t('留下一句','Keep a line'),t('点书签保存一句话或整段对话，之后在「漫游手记」里阅读、复制或下载。','Use a bookmark to keep a line or a whole conversation, then read, copy or download it in My journal.')],
-  [t('找到其他作品','Find other works'),t('「找作品」可以按关键词或颜色搜索馆藏；「上传」可以加入你自己的图片。','Find art searches the collection by keyword or colour. Upload adds an image of your own.')],
+  [t('找到其他作品','Find other works'),t('按关键词或颜色找馆藏，也可以上传自己的作品。点「AI 看作品」授权后，可和同行者讨论构图、身体、欲望或观看关系。','Search by keyword or colour, or upload your own art. Choose Ask AI and allow access to discuss form, the body, desire or the viewer’s gaze.')],
   [t('做自己的展览','Curate your show'),t('看过详情或收藏的作品都可以在会客厅递给同行者。想把作品挂到自己的展墙上，点「收藏」再选「展出」。','Share viewed or saved works with guests in the salon. To put a work on your own wall, choose Save and then Exhibit.')],
   [t('拼合工坊','Puzzle studio'),t('按纹饰与轮廓拼合六块碎片，读解锁的手记。','Join six fragments along the patterns and contours to unlock a note.')],
   [t('围坐漫谈','Table talk'),t('「围桌漫谈」最多可以请三位同行者入座，适合就一个话题展开讨论。','Table talk seats up to three companions around one topic.')]
@@ -765,7 +776,7 @@ async function beginGuide(id,manual=false){
  const visible=()=>ART[id]&&lng===lang&&keyOf(id)===key;
  const refresh=()=>{if(visible())displayChat(id,true)};
  if(vision.permitted(id)){
-  th.guideBusy[lng]=speakers[0];th.guides[lng]=[];th.error='';refresh();
+  delete th.localPreview;th.guideBusy[lng]=speakers[0];th.guides[lng]=[];th.error='';refresh();
   // Skip transient views while flipping between works or details.
   await new Promise(resolve=>setTimeout(resolve,point[id]===3?360:1350));
   if(!visible()||!inside.active||inside.id!==id){
@@ -773,7 +784,7 @@ async function beginGuide(id,manual=false){
   }
   try{th.guides[lng]=await vision.lines(id,speakers,lng)}
   catch(e){
-   delete th.guides[lng];th.error=vision.notice(e.message);
+   delete th.guides[lng];th.error=vision.notice(e.message,id);
    if(visible()&&inside.active&&inside.id===id)toast(th.error);
   }finally{
    th.guideBusy[lng]=false;refresh();if(visible())capture(id,th,key);
