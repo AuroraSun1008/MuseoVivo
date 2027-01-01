@@ -1,0 +1,42 @@
+/* The cut paper lifts away from the painted figures as the cursor moves. */
+@media (prefers-reduced-motion:no-preference) {
+ .stage .paper-cut .dots {translate:calc(var(--mx)*-3%) calc(var(--my)*-3%)}
+ .stage .paper-cut .disc {translate:calc(var(--mx)*1.9%) calc(var(--my)*2.4%)}
+ .stage .paper-cut .check {translate:calc(var(--mx)*3%) calc(var(--my)*3.5%);rotate:calc(var(--my)*2deg)}
+ .stage .paper-cut .cut-ink {translate:calc(var(--mx)*-1.6%) calc(var(--my)*-2.1%)}
+ .stage .paper-cut .disc path:last-child {translate:0 calc(var(--my)*-4%)}
+ .stage .paper-cut .cut-ink circle {translate:calc(var(--mx)*3.6%) calc(var(--my)*4%)}
+ .stage .figure img {transform-origin:var(--hand);rotate:calc(var(--my)*1deg*(1 - var(--meet)))}
+ .stage .left {--hand:100% 19%;--rim-source:url(../scene/laurel.webp);--ray:to right}
+ .stage .right {--hand:0% 13.5%;--rim-source:url(../scene/painter.webp);--ray:to left}
+ .stage .figure::after {
+   content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--lit,0);
+   background:var(--rim-source) center/100% 100% no-repeat;
+   filter:brightness(0) invert(1) drop-shadow(0 0 5px #ffc664);
+   mix-blend-mode:soft-light;
+   mask-image:linear-gradient(var(--ray),transparent var(--ray-start,100%),#000 calc(var(--ray-start,100%) + 21%),transparent calc(var(--ray-start,100%) + 38%));
+ }
+ #lobby:not(.etch) .stage .figure.rim img {filter:drop-shadow(0 0 2px rgba(255,235,180,var(--lit))) drop-shadow(0 0 12px rgba(255,185,59,var(--lit)))}
+ .stage .figure.rim img:not(:hover) {transition:none}
+ .stage .door img {object-position:var(--view-x,50%) var(--view-y,50%)}
+ .stage #keyButton {opacity:calc(var(--key-lit,0)*var(--key-visible,1));pointer-events:auto}
+ .stage #keyButton[inert] {pointer-events:none}
+ .hero-copy {text-shadow:0 1px 7px #03120f99}
+ .stage .chapter-list button {text-shadow:0 1px 3px #03120fc9,0 0 9px #03120fb5}
+ .stage .chapter-list button::before {
+   content:"";position:absolute;inset:-65% -25%;z-index:-1;pointer-events:none;
+   opacity:var(--index-shade,0);background:radial-gradient(ellipse,#080e0dd9,transparent 72%)
+ }
+ #spine.opened:not(.foot-ink)>div {text-shadow:0 1px 3px #080e0d,0 0 9px #080e0d}
+ .stage .figure:not(.rim)::after {display:none}
+ .stage #keyButton.spent {pointer-events:none}
+ .stage .figure:has(.object-link:is(:hover,:focus-visible)) .paper-cut .disc {rotate:-14deg}
+ .stage .figure:has(.object-link:is(:hover,:focus-visible)) .paper-cut .check {rotate:6deg}
+ .stage .paper-cut :is(.disc,.check) {transition:rotate .48s var(--ease)}
+
+ #spine:not(.at-table) {transition:color .25s}
+}
+@media (prefers-reduced-motion:no-preference) and (max-aspect-ratio:1/1) {
+ .stage .paper-cut .check {translate:calc(var(--meet)*6%) calc(var(--meet)*5%)}
+ .stage .paper-cut .disc {translate:calc(var(--meet)*-4%) calc(var(--meet)*-5%)}
+}

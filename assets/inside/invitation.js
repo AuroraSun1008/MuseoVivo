@@ -106,6 +106,7 @@
   node.querySelectorAll('svg').forEach(svg=>svg.setAttribute('aria-hidden','true'));
   document.body.append(node);
   const paper = node.querySelector('.mv-folio');
+  const key = document.getElementById('keyButton');
   const slip = node.querySelector('.mv-slip');
   const ticket = node.querySelector('.mv-gilt-paper');
   const ease = v => { const t = Math.max(0, Math.min(v, 1)); return t*t*(3-2*t); };
@@ -115,6 +116,9 @@
     const top = artists.getBoundingClientRect().top;
     const height = stage.offsetHeight;
     const p = 1-top/height;
+    const fadeKey = ease(p/.19);
+    key.style.setProperty('--key-visible',1-fadeKey);
+    key.classList.toggle('spent',fadeKey>=.98);
     node.hidden = reduce.matches || p <= 0 || p >= .86;
     if (node.hidden) {
       if (artists.classList.contains('mv-turning')) {
@@ -132,8 +136,13 @@
     const small = innerWidth <= 850;
     const x = small ? 85-33*enter-21*exit : 86-29*enter-21*exit;
     const y = top-height*(.095+.05*(1-enter)-.04*exit);
-    const scale = .38+.62*enter-.71*exit;
-    paper.style.transform = `translate3d(${innerWidth*x/100}px,${y}px,0) translate(-50%,-50%) scale(${scale/2})`;
+    // The invitation opens from the moving key, using its real portrait/desktop layout.
+    const rect = key.getBoundingClientRect();
+    const join = ease(p/.35);
+    const px = (rect.left+rect.width*.5)*(1-join) + (innerWidth*x/100)*join;
+    const py = (rect.top+rect.height*.5)*(1-join) + y*join;
+    const scale = .12+.88*enter-.71*exit;
+    paper.style.transform = `translate3d(${px}px,${py}px,0) translate(-50%,-50%) scale(${scale/2})`;
     paper.style.opacity = ease(p/.18)*(1-ease((p-.60)/.24));
     ticket.style.transform = `rotateZ(${-49+43*enter+26*exit}deg) rotateY(${56-62*enter-38*exit}deg) rotateX(${-45+50*enter+40*exit}deg)`;
     hit.hidden = p < .32 || p > .59;

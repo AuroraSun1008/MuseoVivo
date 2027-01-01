@@ -4,15 +4,15 @@
   ['ticket','.mv-tear:not([hidden])','撕下票根','Tear off the stub','轻点右侧票根，或按住向外拖。撕开后，自动进入选人区。','Tap the right end or drag it outwards. You’ll glide to the artists.'],
   ['company','#company-row','想和谁一起看？','Who’s coming with you?','横滑头像或展开全部。点头像邀请，再点取消。名额满了，先取消一位再换人。','Swipe the portraits or expand the row. Tap to invite or remove someone. If all seats are taken, free one first.'],
   ['start','#startVisit','准备出发','Ready to go?','选好同行者，点这里开始。想让系统帮你选，可以试试旁边的随机组合。','Tap here to begin with your guests, or use Surprise me for a new group.'],
-  ['firstWork','#classical .follow-eye, #classical .leaf-intro [data-study="vermeer"]','第一幅画，从珍珠看起','Start with the pearl','点「近看」打开画作，再点耳环。找找珍珠上最亮的白点，听同行者讲它为什么看起来是圆的。','Open the painting and tap the earring. Find its brightest fleck of white and hear how it makes the pearl look round.'],
-  ['open','.follow-eye,.to-art .art-image','走近作品','Take a closer look','点开作品，再点一个吸引你的细节，听听同行者各自看到了什么。','Open a work, then tap a detail to hear what each companion notices.'],
+  ['firstWork','#classical .follow-eye, #classical .leaf-intro [data-study="vermeer"]','第一幅画，从珍珠看起','Start with the pearl','点「近看」，镜头会带你靠近耳环。找找珍珠上最亮的白点，听同行者讲它为什么看起来是圆的。','Open the painting and follow the camera to the earring. Find its brightest fleck of white and hear how it makes the pearl look round.'],
+  ['open','.follow-eye,.to-art .art-image','走近作品','Take a closer look','打开作品，同行者会依次带你看三处细节。','Open a work. Your companions will guide you through three details.'],
   ['decision','.jury-options','你是策展人','You’re the curator','选「展出」把《泉》收入你的展览。想试试别的摆法？盖章后点「去布置我的展览」。','Exhibit Fountain to collect it. Use the link below the stamp to arrange your show.'],
   ['theme','#motifs [data-tag="6"]','顺着一个词看展','Follow a thread','任选一个词展开关联词。点「返回」退一层，点带圆点的作品近看细节。','Pick a word to reveal related words. Go back one step or open a marked detail.'],
   ['color','.spectrum-chips','跟着颜色找作品','Follow a color','滑动色轮或点色块，再从这里选一种深浅。横滑下方作品可快速换画。','Spin the wheel or tap a color. Choose a shade here, then swipe through the matching works.'],
-  ['table','#salon [data-topic] span','让他们聊起来','Start a conversation','点桌上的物件选话题。往下滑，还能把收藏的细节交给同行者。','Tap a tabletop object for a topic. Scroll down to share a collected detail with a guest.']
+  ['table','#salon [data-topic] span','让他们聊起来','Start a conversation','点咖啡、信笺或手机，听听他们怎么说。打开线索匣，还能把作品细节拖给座上的艺术家。','Choose coffee, a letter or a phone to start a conversation. Open Clues to give a saved detail to a guest.'],
  ];
  const viewing=[
-  ['detail','.showing .pin,.showing .v-subject','先看一处细节','Start with a detail','点画面上的一处，或切换观察点。想了解作品背景，打开「作品导赏」。','Tap the artwork or switch viewpoints. Open Art guide for context.'],
+  ['detail','.showing .v-subject','跟着镜头看作品','Follow the guided tour','同行者讲完，镜头会自动移到下一处，最后回到全貌。点对话框里的暂停可以细看，也可以点上方的短线跳转。','The camera moves after each discussion and returns to the whole work at the end. Pause in the speech bubble or use the bars above to change stops.'],
   ['talk','.showing .foot-left','接着问下去','Join the discussion','打开对话，回看同行者的发言。点书签可以把喜欢的句子留在手记里。','Open the discussion to revisit comments. Bookmark a line to keep it in your journal.'],
   ['jury','.showing [data-jury]','留下这件作品','Keep this work','点这里选择展出，把作品和当前细节带到自己的展览。','Choose Exhibit to keep the work and this detail for your show.']
  ];
@@ -76,8 +76,7 @@
     if(!company&&(!top||(!el.contains(top)&&!top.contains(el)&&!el.closest('.mv-flight'))))continue;
     (modal||document.body).append(tip);
     box.querySelector('strong').textContent=(company?'1 / 2　':id==='start'?'2 / 2　':'')+t(zh,en);
-    box.querySelector('p').textContent=id==='detail'&&inside.id==='vermeer'&&el.matches('.pin[data-n="0"]')?
-     t('看亮点下面那片灰白的反光。试着点一下它，再点眼睛，听同行者比较两处光泽。','Tap the pale reflection below the highlight. Then tap the eye and compare the two glints with your companions.'):t(z,e);
+    box.querySelector('p').textContent=t(z,e);
     skip.textContent=t('跳过全部','Skip all');ok.textContent=id==='firstWork'?t('打开画作 →','Open painting →'):company?t('下一步 →','Next →'):t('知道了','Got it');
     tip.hidden=false;
     const bh=box.offsetHeight,bw=box.offsetWidth;

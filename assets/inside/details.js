@@ -28,8 +28,7 @@ window.galleryStudies={
 "sottsass":["我会看这里的颜色有没有顺着形体的分界走。假如颜色提前换了，眼睛就可能把完整的一块读成两块。你凭什么判断一部分到哪里结束？","Does the color change where the form divides? An early change can make one continuous piece read as two. I look at what tells us where a part ends."],
 "kruger":["你是先看到这里，还是读了标题才回来找它？我会把最抢眼的部分和标题强调的部分对照。两者若不一致，谁在决定什么值得看？","Did you see this first or come back after reading the title? I compare what commands attention with what the label emphasizes. If they differ, who decides what matters?"]
 };
-// Measurements are local to a decoded image. The voices below are
-// scripted looking exercises, separate from the descriptions of sampled pixels.
+// Compare local edges and tonal masses with the whole decoded image.
 (() => {
   'use strict';
   const cache=new WeakMap();
@@ -85,7 +84,7 @@ window.galleryStudies={
     ctx.imageSmoothingQuality='medium';
     ctx.drawImage(img,0,0,W,H);
     const pix=ctx.getImageData(0,0,W,H).data;
-    const n=W*H, colors=new Uint8Array(n), light=new Float32Array(n), edge=new Float32Array(n);
+    const n=W*H, colors=new Uint8Array(n), light=new Float32Array(n), edge=new Float32Array(n),direction=new Float32Array(n);
     let sum=0,area=0;
     for(let i=0;i<n;i++){
       const p=4*i,r=pix[p],g=pix[p+1],b=pix[p+2],a=pix[p+3]/255;
@@ -102,13 +101,13 @@ window.galleryStudies={
     }
     for(let i=0;i<n;i++){
       const dx=i%W?change(i-1,i):0,dy=i>=W?change(i-W,i):0;
-      edge[i]=Math.hypot(dx,dy);
+      edge[i]=Math.hypot(dx,dy);direction[i]=dy-dx;
     }
     const aspect=clamp(Math.sqrt(w/h),.65,1.55);
     const rx=Math.max(1.5,W*.069/aspect),ry=Math.max(1.5,H*.069*aspect);
     function patch(x,y){
       const cx=x*(W-1),cy=y*(H-1),votes=new Float32Array(names.length);
-      let mass=0,total=0,r=0,g=0,b=0,l=0,ll=0,texture=0;
+      let mass=0,total=0,r=0,g=0,b=0,l=0,ll=0,texture=0,axis=0;
       for(let v=Math.max(0,Math.floor(cy-ry));v<=Math.min(H-1,cy+ry);v++){
         for(let u=Math.max(0,Math.floor(cx-rx));u<=Math.min(W-1,cx+rx);u++){
           const d=((u-cx)/rx)**2+((v-cy)/ry)**2;
@@ -118,7 +117,7 @@ window.galleryStudies={
           if(colors[j]===transparent)continue;
           mass+=a;votes[colors[j]]+=a*(1.1-d);
           r+=a*pix[p];g+=a*pix[p+1];b+=a*pix[p+2];
-          l+=a*light[j];ll+=a*light[j]**2;texture+=k*edge[j];
+          l+=a*light[j];ll+=a*light[j]**2;texture+=k*edge[j];axis+=k*direction[j];
         }
       }
       // Name an actual locally frequent color, never the color obtained
@@ -128,7 +127,7 @@ window.galleryStudies={
       mass=mass||1;
       r/=mass;g/=mass;b/=mass;l/=mass;
       return {x,y,color,alpha,r,g,b,l,chroma:Math.max(r,g,b)-Math.min(r,g,b),
-        texture:texture/mass,contrast:Math.sqrt(Math.max(0,ll/mass-l*l))};
+        axis:axis/Math.max(1,texture),texture:texture/mass,contrast:Math.sqrt(Math.max(0,ll/mass-l*l))};
     }
     const result={key,aspect,patch,mean:sum/(area||1)};
     cache.set(img,result);
@@ -209,7 +208,7 @@ window.galleryStudies={
     ][row*3+col];
   }
   const title=s=>s[0].toUpperCase()+s.slice(1);
-  function describe(a,ref,kind){
+  function describe(a,ref,kind,mean){
     const {b,zh:side,en:way,dl,diff,change}=ref;
     const [pos,place]=position(a),[c,hue]=names[a.color],[d,other]=names[b.color];
     const open=a.color===transparent,across=b.color===transparent;
@@ -258,27 +257,11 @@ window.galleryStudies={
         kind===1?['只留一半，还会是同一种感觉吗？','What would change if you covered half of this area?']:
           ['如果只加一个小点，你会把它放在哪儿？','Where would you place one tiny dot?'];
     }
-    const voices={};
-    for(const [key,study] of Object.entries(window.galleryStudies)){
-      voices[key]=[observation[0]+study[0],observation[1]+' '+study[1]];
-    }
-    if(!open&&!across){
-      if(colorChange)voices.vangogh=[
-        `在画面${pos}，我会先看${c}，再往${side}看${d}。用手挡住后者，再放开。留意先前那片颜色有没有突然向前跳。相邻的色彩可以改变彼此的强弱，连空间的远近也会跟着变。`,
-        `${where}, look at the ${hue}, then the ${other} ${way}. Cover the second color and release it. Does the first jump forward? I watch how neighboring colors change each other’s intensity and even our sense of depth.`];
-      if(dl>=15)voices.vermeer=[
-        `把画面${pos}的${c}和${side}那块${shade}的地方一起看。眯起眼，两处之间最清楚的边往往能把目光留住。再看全幅，我想知道它把你引向了主体，还是引开了。`,
-        `${where}, compare the ${hue} with the ${tone} area ${way}. Squint. The edge that stays distinct can hold the eye. I look back at the whole to see whether it leads toward or away from the subject.`];
-      if(textureChange)voices.kusama=[
-        `从${pos}的${c}往${side}看，细节的对比${marks}了。我会试着把视线拉远，看看哪一边先融成一片。刚才能一一分辨的痕迹，合在一起就有了明暗的分量。`,
-        `Move from the ${hue} near the ${place} toward the ${finer?'stronger':'softer'} contrasts ${way}. I step back to see which area merges first. Marks we could count up close begin to carry the weight of a single tone.`];
-    }
-    question=['从这处细节到整件作品，目光是怎样移动的？','How does this detail lead the eye through the work?'];
-    return {x:+(a.x*100).toFixed(2),y:+(a.y*100).toFixed(2),label,question,observation,voices,reading:{place:[pos,place],here:[c,hue],there:[d,other],side:[side,way],delta:dl,edge:change,clear:!open&&!across}};
+    return {x:+(a.x*100).toFixed(2),y:+(a.y*100).toFixed(2),label,question,observation,voices:{},reading:{axis:a.axis,relative:a.l-mean,finer,place:[pos,place],here:[c,hue],there:[d,other],side:[side,way],delta:dl,edge:change,clear:!open&&!across}};
   }
   window.samplePainting=img=>{
     const data=analyse(img),selected=select(data);
-    const spots=selected.map(({a,refs},i)=>describe(a,refs[i],i));
+    const spots=selected.map(({a,refs},i)=>describe(a,refs[i],i,data.mean));
     spots.forEach((spot,i)=>{
       if(spots.some((other,j)=>j!==i&&other.label[1]===spot.label[1])){
         const [zh,en]=position(selected[i].a);
@@ -294,7 +277,7 @@ window.galleryStudies={
     const pct=n=>Number.isFinite(+n)?clamp(+n/100):.5;
     const data=analyse(img),a=data.patch(pct(xPercent),pct(yPercent));
     const pairs=surround(data,a),ref=neighbor(a,pairs,1);
-    return describe(a,ref,ref.change>8&&ref.dl<25?2:ref.dl>=35?0:1);
+    return describe(a,ref,ref.change>8&&ref.dl<25?2:ref.dl>=35?0:1,data.mean);
   };
 })();
 

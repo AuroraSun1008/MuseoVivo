@@ -60,9 +60,10 @@
 #upload .import-ready:empty {display:none}
 #upload .import-fields {display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:22px}
 #upload label {font:500 14px/1.3 var(--import-ui);min-width:0}
-#upload input[type=text] {display:block;width:100%;border:0;border-radius:0;border-bottom:1px solid var(--import-line);height:42px;padding:0;color:inherit;background:transparent;font:400 16px/1.3 var(--import-ui)}
+#upload .import-kind {grid-column:1/-1}
+#upload select,#upload input[type=text] {display:block;width:100%;border:0;border-radius:0;border-bottom:1px solid var(--import-line);height:42px;padding:0;color:inherit;background:transparent;font:400 16px/1.3 var(--import-ui)}
 #upload input::placeholder {color:#776e5d}
-#upload input[type=text]:focus {outline:none;border-color:#5c301b;box-shadow:0 1px #5c301b}
+#upload select:focus,#upload input[type=text]:focus {outline:none;border-color:#5c301b;box-shadow:0 1px #5c301b}
 #upload [role=alert] {margin-top:16px;color:#8c321e;font-size:14px}
 #upload .import-foot p {display:flex;align-items:flex-start;gap:8px;color:#625943;font-size:13px;line-height:1.5;max-width:310px}
 #upload .import-foot p svg {width:17px;height:17px;margin-top:1px}

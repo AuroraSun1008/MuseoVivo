@@ -35,7 +35,7 @@
  pointer-events:auto;opacity:1;touch-action:pan-y pinch-zoom;
 }
 #ceramics .kiln-jar:disabled{cursor:default;pointer-events:none}
-#ceramics .kiln-jar canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#ceramics .kiln-stage :is(.kiln-photo,canvas){position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #ceramics .kiln-jar:focus-visible{outline:1px solid #f7e4b9;outline-offset:10px;border-radius:47%}
 #ceramics .kiln-hint{
  display:flex;position:absolute;left:calc(var(--folio) + 1.6vw);bottom:var(--edge);
@@ -45,8 +45,12 @@
 #ceramics .kiln-hint svg{width:28px;height:28px;color:#f4dca7;transition:transform .68s var(--ease)}
 #ceramics .kiln-hint:is(:hover,:focus-visible) svg{transform:rotate(90deg) scale(1.08)}
 #ceramics .kiln-still .kiln-hint{display:none}
-#ceramics .kiln .hero-letter{width:35vw;top:46%;pointer-events:none;will-change:transform,opacity}
-#ceramics .kiln.spent .hero-letter{display:none}
+#ceramics .kiln .hero-letter{
+ width:35vw;top:46%;pointer-events:none;opacity:1;transform:translateY(-43%);
+ transition:opacity .2s ease,visibility .2s;
+}
+/* Finish the fade even when the visitor stops scrolling midway through it. */
+#ceramics .kiln:is(.jar-near,.spent) .hero-letter{opacity:0;visibility:hidden}
 #ceramics .kiln .hero-letter button{pointer-events:auto}
 #ceramics .kiln .hero-letter h2{font-size:min(7.45vw,14svh);margin:.15em 0 .25em -.04em;line-height:.91}
 #ceramics .kiln .hero-letter h2 button{max-width:4.3em}
@@ -54,6 +58,10 @@
 #ceramics:lang(zh-CN) .kiln .hero-letter h2{line-height:1.16}
 #ceramics:lang(zh-CN) .kiln .hero-letter p{font-size:min(2.1vw,4svh)}
 #ceramics .kiln .sky-credit{visibility:visible;pointer-events:auto;max-width:32%;text-shadow:0 1px 7px #071928}
+/* Keep the loose flower on the leading edge of the paper. The stock below
+   must cover the entire tail of the sprite, including on a narrow screen. */
+#ceramics .leaf-crown{clip-path:inset(-110svh -100vw 0)}
+#ceramics .outgoing.cut-flower{mask-image:radial-gradient(ellipse 63% 63% at 46% 46%,#000 49%,transparent 82%)}
 @media(max-width:760px) and (min-height:456px){
  #ceramics .kiln{
    --pot-x:50%;
@@ -63,7 +71,7 @@
    width:min(calc(72vw + 16vw * var(--jar-centre)),calc(39svh + 31svh * var(--jar-centre)));
    transform:translate3d(-50%,-50%,0) scale(calc(1 + .115 * var(--jar-close)));
  }
- #ceramics .kiln .hero-letter{left:var(--edge);top:59%;width:91%;transform:translateY(calc(var(--rise)*.5))}
+ #ceramics .kiln .hero-letter{left:var(--edge);top:59%;width:91%;transform:none}
  #ceramics .kiln .hero-letter i{display:none}
  #ceramics .kiln .hero-letter h2{font-size:min(10.45vw,6.5svh);line-height:1.02;margin:.1em 0 .28em}
  #ceramics .kiln .hero-letter h2 button{max-width:none}
@@ -74,6 +82,7 @@
  #ceramics .kiln .sky-credit{max-width:53%;font-size:10px;bottom:4.4svh}
  #ceramics .kiln-hint{left:var(--edge);bottom:4svh;gap:6px;font-size:12px}
  #ceramics .kiln-hint svg{width:23px;height:23px}
+ #ceramics .outgoing.cut-flower{--start:3vw;--span:min(51vw,26svh);--dx:10vw;--dy:6svh}
 }
 @media(max-height:455px){
  #ceramics .kiln .hero-letter{left:14vw;width:39vw;top:46%}

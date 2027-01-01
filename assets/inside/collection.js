@@ -503,13 +503,12 @@ async function inspect(m,route=tour,sample=null,guide=false){
     ART[m.id].spots[3]=readingRoom.tap(ART[m.id],img,sample.x,sample.y);
     if(!ART[m.id].objectKind)ART[m.id].spots[3].sampleHex=sample.hex;
     if(sample.word&&!ART[m.id].objectKind)ART[m.id].spots[3].label=sample.word;
-    point[m.id]=3;
    }
   }
   if(modal)window.finder.close();
   if(drawer.open)drawer.close();
   sequence=route.slice();
-  inside.enter(m.id);
+  inside.enter(m.id,sample?3:0);
   if(guide)requestAnimationFrame(()=>{if(inside.active&&inside.id===m.id)inside.guide()});
  }catch(err){
   const msg=t('暂时无法打开这件作品，请重试或查看馆方页面。','Image unavailable. Retry or visit the museum record.');

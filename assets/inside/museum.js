@@ -65,13 +65,13 @@ cma_132819:[
  '馆方指出，这匹唐代陶马来自一组随葬的出行仪仗俑。绿、琥珀色和透明的浅釉与墓主人较高的社会地位有关。把它放回队列中，就能理解塑造马匹姿态的意义。',
  'Cleveland places this Tang horse in a procession of tomb figures. The green, amber and clear pale glazes signaled the occupant’s high status. Imagine this posture within a larger procession.',
  [31,31,'马颈','Neck','从耳尖沿马颈往下，哪一段最有张力？','Trace the neck from the ears. Where is tension strongest?'],
- [55,45,'鞍具','Saddle','釉色在哪里顺着鞍具往下流？','Where does the glaze run down the saddle?'],
+ [55,45,'鞍具','Saddle','鞍具的边缘怎样贴合马背的起伏？','How does the saddle follow the curve of the back?'],
  [59,82,'马蹄','Hooves','比较前后腿的角度，马像要迈步吗？','Compare the legs. Is a step imminent?']],
 cma_137198:[
  '克利夫兰艺术博物馆将这只罐列为元代青花瓷的典型，特别提到器形、蓝色和纹样轮廓。肩部釉面有刻字，馆方据此推测它可能曾放在宫中的特定位置。',
  'Cleveland highlights the silhouette, blue and sharply outlined patterns of this Yuan jar. Marks scratched into the glaze at the shoulder suggest it may once have had an assigned place in a palace.',
- [24,44,'狮首','Lion mask','狮首怎样打断瓶身流畅的外缘？','How does the mask interrupt the silhouette?'],
- [50,50,'腹部纹饰','Central motif','比较蓝线和白地，哪一部分先跳出来？','Which registers first, blue outlines or white ground?'],
+ [24,44,'狮首','Lion mask','从罐口沿外缘往下看，狮首让罐肩的弧线在哪里拐了弯？','How does the mask interrupt the silhouette?'],
+ [50,50,'腹部纹饰','Central motif','沿着花枝往两侧走，花纹怎样提示罐腹的弧度？','Follow the stems sideways. How do they reveal the curve of the belly?'],
  [50,75,'下腹纹带','Lower band','器身变窄时，纹样的间距怎么变？','How does spacing change as the body narrows?']],
 cma_138689:[
  '馆方将这件方卣归为商代晚期的青铜礼器，用于盛酒。此类器物常将鸟与龙纹结合，这件却以少见的鸟纹装饰见长。细看不同纹带，能发现铸造时对秩序的把握。',
@@ -116,16 +116,92 @@ hokusai:['浪尖像要扑下来了，我的眼睛却还在往上爬。','The wav
 arc_almond:['我总觉得树枝还要往画外长。你看，画框正好把它截断了。','It feels as if the branch keeps growing past that cut at the frame.','你顺着树枝走，我看的是它切出来的一块块蓝。每一块都不一样。','You follow branches. I see the blue shapes between them. No two are alike.','这么一看，哪怕没有花，那些蓝的宽窄变化也能把视线带到枝头。','Even without flowers, those narrowing patches of blue lead right to the tips.'],
 cma_140441:['我一眼就看到了左边的塔。它这么细，为什么没淹在树里？','How does that slender tower on the left hold its own against the trees?','看树点有多密，再看看塔旁边，那里一下就空了。','See how the dots of foliage crowd together, then clear around the tower.','那片空白还真有分量。拿手挡掉一半，塔就往树丛里退了。','That blank space carries weight. Cover half of it and the tower sinks into the trees.'],
 cma_149563:['我盯着托住下巴的手，自己肩膀都绷紧了。','Looking at that hand beneath the chin makes my shoulder tense.','我还看到肩、膝、手背上几处相似的亮斑。把它们连起来试试。','Try joining the glints on the shoulder, knee and hand.','绕了一圈又回到脸上。原来全身都在用力，脸却几乎藏进阴影里了。','I end up at the face again. The whole body strains while the face almost disappears in shadow.'],
-cma_137198:['我还以为这圈蓝会一直绕下去，到了狮头这里偏偏凸出来了。','I expected the blue to circle the jar until this lion broke the outline.','可它两边各有一只，连打断的地方也在重复。','Yet there’s one on either side. Even the interruption repeats.','对，先是眼睛沿花纹走，到了这里，就想绕到罐子背后去了。','Exactly. First the pattern draws my eye along. Then I want to walk behind the jar.'],
+cma_137198:['我还以为这圈纹样会一直绕下去，到了狮头这里偏偏凸出来了。','I expected the blue to circle the jar until this lion broke the outline.','可它两边各有一只，连打断的地方也在重复。','Yet there’s one on either side. Even the interruption repeats.','对，先是眼睛沿花纹走，到了这里，就想绕到罐子背后去了。','Exactly. First the pattern draws my eye along. Then I want to walk behind the jar.'],
 cma_132819:['我看这匹马要动了，脖子往前探得这么远。','That reaching neck makes me think the horse is about to move.','可你看脚底，四条腿都收在一小块底板上。','Yet look underneath. Four legs gathered onto one little platform.','上下两股劲拧着，才有了将走未走的这一刻。','That pull between reaching and standing still catches a moment before a step.'],
 cma_138689:['我先看到一道圆弧，下面却是方的。','My eye catches the arc before the angular body.','往下看，每层纹样又把方正的轮廓重复了一遍。','And each band below repeats the angular outline.','要是遮住提梁，器身就沉下去了。那道弧像是已经把重量提了起来。','Hide the handle and the body settles. The arc almost lifts its weight.'],
 cma_143278:['这一大块红怎么没把画面拉到左边去？','Why doesn’t all that red pull the picture left?','先别管红，遮住右边那一小条黄试试。','Forget the red for a second. Hide the thin yellow on the right.','还真偏了。原来细细一条颜色，贴着边也能撑住这么大的红。','It tilts. A sliver at the edge can balance a whole field of red.'],
 dada_fountain:['我差点把这当成一尊雕像。那一道阴影把白瓷托得多庄重。','That shadow makes the porcelain look almost monumental.','你说的是照片里的光吧？要是换个角度拍，它还这么庄重吗？','You mean the light in the photograph? What if the camera moved?','这倒有意思。我们在评杜尚选的东西，也在评摄影师让它怎么被看见。','Interesting. We’re judging both Duchamp’s choice and the photographer’s way of showing it.'],
 pm_carlton:['那两道斜线真像举起来的胳膊。','Those diagonals look like raised arms.','再加上顶端的方脑袋，我都忘了要往哪里放书。','Add the square head and I forget where the books go.','我也差点忘了。等书摆上去，这个姿势还看得出来吗？','Me too. Would the pose survive a shelf full of books?']
 };
+// The first stop already has a dialogue above. At the two returns, look
+// for a different unit of repetition and what it changes in the whole.
+const echoes={
+ vangogh:[
+ ['我在柏树里又看见了天上的旋涡。试着只描树边的弯钩，短短几下，这棵树就像跟着天空一起转了。','I see the sky curling again in the cypress. Trace just the little hooks at its edge. How few it takes to set the tree spinning.'],
+ ['把窗子当作星星来数。到了屋檐下，每个光点都被框住了。难怪同样闪着光，村子却能睡着。','Count the windows as stars. Under the eaves each light is boxed in. No wonder the village can glitter and still sleep.']],
+ vermeer:[
+ ['瞳孔里也藏了一粒亮点。来回看它和耳环，哪一个像在看你？两个小点一呼一应，脸就转过来了。','There’s another speck in the eye. Move between it and the pearl. Which one looks back? Two dots in dialogue turn a face toward us.'],
+ ['头巾上能找到几处像耳环那样的小亮点？我找着找着，才发觉这大片安静的布让那一点光变得多孤单。','Can you find another pearl-sized glint in the turban? Looking for one made me feel how solitary the earring is beside that broad quiet fold.']],
+ monet:[
+ ['把粉色的小笔触一瓣一瓣数过去。在哪一刻，你忘了自己在数笔触，忽然看见一整朵花？','Count the pink touches one at a time. When do you forget the counting and suddenly see a flower?'],
+ ['我想数倒影被叶子截断了几次。每截断一次，眼睛就从深水里浮上来一次。','I count the breaks the pads make in the reflection. With each interruption my eyes surface from the depths.']],
+ cassatt:[
+ ['看小狗缩成的圆，再看椅背的大弧。一个形状套进另一个，像是给它多围了一层窝。','Compare the curl of the dog with the sweep of the chair. One curve nests inside another, a second bed for the dog.'],
+ ['沿着一把把椅背跳到墙角。那些弧线突然撞上一道直角，你有没有也停了一下？','Hop from chair back to chair back. Those curves come up against a corner. Did you stop there too?']],
+ leonardo:[
+ ['数一数桥孔。重复的小弧比手指还小，竟然让人想象得出那么远的一段路。','Count the arches. Curves smaller than a finger can make me imagine a very long road.'],
+ ['我沿着指缝一条条往下看。手指都朝同一个方向吗？那一点错开，让我感觉一只手真的搭在另一只上。','Follow the gaps between the fingers. Do they all run the same way? A slight shift makes one hand settle on the other.']],
+ hokusai:[
+ ['试着在浪里再找一座小富士。形状这么像，一座站得住，另一座眼看就要碎了。','Find another little Fuji in the waves. Almost the same shape, yet one stands still and the other is about to break.'],
+ ['把船上的背一个一个数过去。排得这么紧，人组成的弧线也像浪的一部分了。','Count the backs in the boat. Packed close, they make a curve that almost belongs to the wave.']],
+ arc_almond:[
+ ['先别数花，数枝条围出来的空隙。它们越分越小的地方，你能看出枝梢正往哪儿伸吗？','Count the gaps instead of the flowers. Where the gaps get smaller, can you tell which way the twigs reach?'],
+ ['从一朵花跳到下一朵，试着每次走一样远。哪儿得连跳两步？那段距离让花簇一团团分了开来。','Hop from flower to flower in equal steps. Where do you need a double hop? That interval separates one cluster from another.']],
+ cma_137198:[
+ ['我沿花枝找下一个转弯。到罐腹两边，转弯挨得近了。假如把这圈纹样摊平，间隔还会这样吗？','I follow the stems from bend to bend. They crowd together near the sides. Would they keep those intervals if we unrolled the pattern?'],
+ ['用指尖比一下纹带里一个小形有多宽，再挪到旁边。眼睛可以顺着它们绕一圈，手却会碰到一个收紧的罐底。','Measure a unit in the band with a fingertip and shift it sideways. The eye circles round while the hand would meet a narrowing foot.']],
+ cma_149563:[
+ ['我顺着肩、肘、腕找折角。每转一次，身体就往里收一点。试着把手臂伸直，刚才的紧张还在吗？','I follow the bends from shoulder to elbow to wrist. Each turn folds the body inward. Straighten the arm in your mind. Is the strain still there?'],
+ ['把弯膝和弯肘一起看。两个折角靠得这么近，沉思就像把全身都折进去了。','Put bent knee beside bent elbow. The two angles come so close, it feels as if thought has folded the entire body into itself.']],
+ cma_132819:[
+ ['用眼睛描一遍鞍的弧，再描马背。两段弧在哪儿贴合，在哪儿分开？我靠这点距离感觉鞍的厚度。','Trace the saddle and then the back. Where do the curves meet and part? That gap gives me the thickness of the saddle.'],
+ ['数蹄子的时候，顺便数一下腿之间的空当。要是把距离调成一模一样，这匹马还像要迈步吗？','Count the spaces between the legs as well as the hooves. Would an even spacing still suggest a step?']],
+ cma_138689:[
+ ['横纹这么多，试着挑出真正能把器物分开的那道缝。重复的线差点把开合的机关藏起来了。','Pick the seam that actually opens among all those bands. Repeated lines almost hide the opening.'],
+ ['以凸棱为中心，左右各找一只鸟。要是只有一只，眼睛还会回到正中吗？','Find a bird on each side of the ridge. Would just one bird draw your eye back to the middle?']],
+ cma_140441:[
+ ['从树点最密处开始数，到哪儿就数不清了？我在那儿第一次看见整片树林。','Count the densest dots of foliage. Where I lose count is where I first see a forest.'],
+ ['我把船当尺子，试着往旁边的空白再排几只。船这么小，一下就量出了水有多宽。','Use the boat as a unit. How many would fit across the blank paper? A tiny boat measures an expanse of water.']],
+ cma_135836:[
+ ['把山腰上挤在一起的墨迹和旁边的淡处比一比。遮掉这一团，山还压得住吗？','Compare the crowded marks halfway up with the paler passages. Cover that cluster. Does the mountain still carry its weight?'],
+ ['从山脚开始数每一次转弯。弯越多，眼睛走的路就越长。','Count each turn from the foot of the mountain. Every bend lengthens the journey for the eye.']],
+ cma_143278:[
+ ['想象在上边重复一次这道蓝。上下都一样重，这块画面会不会反而失去方向？','Repeat that blue along the top in your mind. With equal weights above and below, would the picture lose its direction?'],
+ ['把黄条的宽度往左量过去。要排多少条才够那片红？差得这么多，它们居然能互相牵住。','How many yellow strips would fill the red area? Such unequal parts can still hold each other in check.']],
+ dada_fountain:[
+ ['看弧形阴影怎样又描了一次外缘。我分不清是瓷器本身，还是这第二道轮廓，让它显得那么厚。','The shadow traces the rim again. How much of that thickness belongs to the porcelain and how much to its double?'],
+ ['要是把同样的底座排成一行，每个都放一件《泉》，你会想到展厅还是商店？','Repeat that pedestal in a row with a Fountain on each. Are we in a gallery or a shop?']],
+ pm_carlton:[
+ ['我想把左边的斜撑翻到右边。对得上的地方像一双手臂，差一点的地方才让它有了姿势。','Flip a diagonal to the other side. Matching parts give it arms. A mismatch could give it a gesture.'],
+ ['下面的横块要是也跟着上面倾斜，还能托住那张“脸”吗？','If the blocks below tilted like the upper ones, would that face still feel supported?']],
+ met_436105:[
+ ['我数的是杯边几根快碰到一起的手指。差那么一点，眼睛就一次次回去等它们碰上。','I count the fingers almost meeting by the cup. That tiny interval keeps me returning to wait for contact.'],
+ ['找几颗低垂的头，再回去看那根举起的手指。向下的动作重复得越多，向上的那一下就越坚决。','Find the bowed heads, then return to the raised finger. Each downward gesture makes the one upward thrust more resolute.']]
+};
+// Each guest starts with a shape, tests a relationship, then steps back.
+// Questions allow comparisons without claiming to identify unseen subjects.
+const firstEcho={
+ vermeer:['看耳环，再往上找眼睛和嘴唇的亮点。把三个点连起来，你的视线绕了一个多大的圈？','Join the glints on the earring, lips and eye. How far did three specks carry you?'],
+ vangogh:['我会先数旋涡里的短笔。它们没连起来，隔着缝却能一起转。遮住几个试试，弧线在哪里断开？','Count the dashes in the swirl. They turn together across little gaps. Cover a few. Where does the curve break?'],
+ monet:['我试着把叶片数成一排排。空出来的蓝也有了宽窄，像是叶子把水面一段段量了出来。','Count the pads in rows. The gaps of blue widen and narrow, as if the pads measured the surface.'],
+ cassatt:['用椅背的弧框住女孩，再找下一把椅子。同一种弧线重复出现，才显出她的坐姿有多不规矩。','Frame the girl with the curve of the chair, then find another chair. Repeating that curve makes her pose look all the more unruly.'],
+ leonardo:['我在嘴角找到一道很短的弧。再去眼角找，有没有一条弧线也藏得这么浅？','Look for a short arc at the mouth. Is there another just as faint at the corner of the eye?'],
+ hokusai:['我想把浪尖的小钩放大。你看，连一个弯钩都在重复整道浪往下扑的动作。','Enlarge one of the little hooks of foam. Even a single hook repeats the downward sweep of the breaker.'],
+ cma_137198:['把两个狮首连成一条线。两端都凸出来一点，眼睛就知道这只罐子在哪儿最宽了。','Link the two projecting masks. They make a pair of markers for the breadth of the jar.'],
+ cma_149563:['让视线从托着下巴的手跳到肩和膝。把这几处隆起连起来，身体像是向哪儿折叠？','Hop from the supporting hand to shoulder and knee. Connect those projections. Which way does the body fold?'],
+ cma_132819:['描一遍马颈的弧线，再找马背上的弧。哪一段弯得急，让你觉得它快动了？','Compare the curves of neck and back. Which turn feels sharp enough to set the horse in motion?'],
+ cma_138689:['提梁画了一个大弧。试着在下面一层层方正的纹带里也找个弯，容易吗？','Start with the arc of the handle. How easy is it to find another curve among the angular bands?'],
+ dada_fountain:['我想把署名复制到一排相同的瓷器上。每件都有同一个名字，你还会特别看这一件吗？','Repeat the signature on a row of identical objects. Would this one still hold your attention?'],
+ pm_carlton:['顶部的小方框像个脑袋。要是复制成整整一排，它还像一个人吗？','The square at the top reads like a head. Would a row of those squares still look human?']
+};
 function remark(id,spot,n,speaker){
  const pair=openingTalk[id];
- if(speaker==='kusama'&&n===0&&pair)return t(pair[2],pair[3]);
+ if(speaker==='kusama'&&n<3){
+  if(n===0&&firstEcho[id])return l(firstEcho[id]);
+  if(n===0&&pair)return t(pair[2],pair[3]);
+  if(echoes[id]?.[n-1])return l(echoes[id][n-1]);
+ }
  if(n<3&&speaker===id&&closeStudies[id]?.[n])return l(closeStudies[id][n]);
- return spot.voices?.[speaker]?l(spot.voices[speaker]):'';
+ if(spot.voices?.[speaker])return l(spot.voices[speaker]);
+ return '';
 }

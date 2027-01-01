@@ -168,7 +168,7 @@ const vision=(()=>{
    return data.lines.map(line=>({...line,provider:'openai',caption:data.caption||''}));
  }
  function disclosure(id){
-  if((publicGuide||personal(id))&&id!=='salon'&&permitted(id))return `<button type="button" data-read-detail="${id}" class="allow-vision">${t('请同行者解读这里 · AI','Interpret this detail · AI')}</button>`;
+  if((publicGuide||personal(id))&&id!=='salon'&&permitted(id))return `<button type="button" data-read-detail="${id}" class="allow-vision">${point[id]<2?t('AI 连讲 · 从这里讲到最后一处','AI tour from this stop onward'):t('请同行者解读这里 · AI','Interpret this detail · AI')}</button>`;
   if(!personal(id)||!configured||grants.has(id))return '';
   return `<button type="button" data-allow-vision="${id}" class="allow-vision">${t('允许 OpenAI 看这件作品','Let OpenAI see this work')}</button>`;
  }

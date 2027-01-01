@@ -177,6 +177,7 @@ const curator=(()=>{
   ${looking.salon()}<p aria-live="polite"></p>`;
   const rail=slot.querySelector('.clue-rail');
   if(rail&&!reset)rail.scrollLeft=offset;
+  salonRoom.clueCount(rows.length);
   updateSelectionHint();
  }
  function updateSelectionHint(){
@@ -185,7 +186,7 @@ const curator=(()=>{
   if(!text)return;
   const m=armed&&get(armed);
   for(const b of $$('#salon [data-clue]'))b.setAttribute('aria-pressed',String(b.dataset.clue===armed));
-  for(const avatar of $$('#present [data-profile],#tableGuests [data-profile]')){
+  for(const avatar of $$('#tableGuests [data-profile]')){
    avatar.dataset.receive=avatar.dataset.profile;
    avatar.classList.toggle('awaiting-clue',!!m);
   }
@@ -194,6 +195,10 @@ const curator=(()=>{
    t('点开作品详情或收藏作品，就能在这里选它和艺术家聊聊。','Open or save a work to discuss it with a guest here.');
  }
  window.renderClueShelf=shelf;
+
+ document.getElementById('salon').addEventListener('close-clues',()=>{
+  if(armed){armed='';updateSelectionHint()}
+ });
  function respond(a,who){
   const m=get(a.id),spot=a.n===3?null:ART[a.id]?.spots[a.n||0];
   const pass=getThread('salon').lines.filter(row=>row.clueId===a.id&&row.speaker===who).length;
@@ -218,10 +223,10 @@ const curator=(()=>{
   if(th.busy){toast(t('等同行者说完再递线索。','Please wait for the reply.'));return}
   th.to=who;th.error='';
   th.lines.push({speaker:who,text:respond(a,who),provider:'written',clueId:id});
-  armed='';focus=id;updateSelectionHint();displayChat('salon',true);markSpeaker('salon',who);
+  armed='';focus=id;updateSelectionHint();salonRoom.closeClues();displayChat('salon',true);
  }
  document.addEventListener('click',e=>{
-  const b=e.target.closest('#salon-clues [data-clue],#salon-clues [data-page],#present [data-receive],#tableGuests [data-receive]');
+  const b=e.target.closest('#salon [data-clue],#salon-clues [data-page],#tableGuests [data-receive]');
   if(!b)return;
   if(b.dataset.receive){
    if(armed){e.stopPropagation();deliver(armed,b.dataset.receive)}

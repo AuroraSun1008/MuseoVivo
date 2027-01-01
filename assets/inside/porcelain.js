@@ -10,12 +10,7 @@ window.porcelainMotion=(()=>{
 
   // Trace the jar itself, including the two projecting lion heads. Keep the
   // real silhouette, handles, rim and foot throughout the firing sequence.
-  function vessel(image){
-    const photo=document.createElement('canvas');
-    photo.width=W;photo.height=H;
-    const ctx=photo.getContext('2d');
-    ctx.translate(-X,-Y);
-    ctx.clip(new Path2D(`
+  const silhouette=`
       M829 379 C831 369 1060 354 1150 355 C1287 355 1442 360 1450 374
       L1451 449 Q1452 459 1428 479 C1408 513 1402 553 1410 575
       Q1437 587 1436 602 L1437 624 Q1534 739 1655 819
@@ -30,7 +25,29 @@ window.porcelainMotion=(()=>{
       Q500 997 464 988 Q419 973 429 939 Q415 902 441 886
       Q432 869 447 863 Q440 830 486 840 Q489 815 524 824
       Q574 796 641 829 Q769 736 848 637 L849 607
-      Q843 596 874 578 Q885 505 835 462 Z`));
+      Q843 596 874 578 Q885 505 835 462 Z`;
+
+  // A real image, independent of both the 2D upload canvas and the GL surface.
+  // WebKit can reclaim either drawing buffer after visiting another gallery.
+  function printOf(image){
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox',`${X} ${Y} ${W} ${H}`);
+    svg.setAttribute('aria-hidden','true');
+    svg.classList.add('kiln-photo');
+    svg.innerHTML=`<defs><clipPath id="kiln-silhouette"><path d="${silhouette}"/></clipPath></defs>
+      <image width="2300" height="2166" clip-path="url(#kiln-silhouette)" preserveAspectRatio="none"/>`;
+    svg.querySelector('image').setAttribute('href',image.currentSrc||image.src);
+    return svg;
+  }
+
+  function vessel(image,canvas){
+    const photo=document.createElement('canvas');
+    photo.width=canvas.width;photo.height=canvas.height;
+    const ctx=photo.getContext('2d');
+    if(!ctx)return null;
+    ctx.scale(photo.width/W,photo.height/H);
+    ctx.translate(-X,-Y);
+    ctx.clip(new Path2D(silhouette));
     ctx.drawImage(image,0,0,2300,2166);
     return photo;
   }
@@ -267,7 +284,7 @@ window.porcelainMotion=(()=>{
     const button=document.createElement('button');
     const hint=document.createElement('button');
     const layer=document.createElement('canvas');
-    // The texture stays at full resolution. Keep a smaller persistent framebuffer on phones.
+    // Match the upload texture to the smaller phone framebuffer.
     const ratio=innerWidth<=760?.7:1;
     layer.width=W*ratio;layer.height=H*ratio;
     stage.className='kiln-stage';
@@ -280,7 +297,7 @@ window.porcelainMotion=(()=>{
       '</g><circle cx="16" cy="16" r="2.3" fill="currentColor"/></svg><span>'+t('点染青花','Tap to add blue')+'</span>';
     layer.setAttribute('aria-hidden','true');
     const controller=new AbortController(),options={signal:controller.signal};
-    let active=false,dead=false,photo,renderer,initialized=false,failed=false,frame=0,last=0;
+    let active=false,dead=false,renderer,initialized=false,failed=false,frame=0,last=0;
     let goal=-2,at=-2,aim=0,light=0,place=0,force=true;
     const pools=new Float32Array(12);
     function visible(){
@@ -291,19 +308,21 @@ window.porcelainMotion=(()=>{
       if(visible()&&!frame&&image.complete&&image.naturalWidth)frame=requestAnimationFrame(paint);
     }
     function prepare(){
-      if(!photo){
-        photo=vessel(image);
-        button.append(photo,layer);stage.append(button);field.append(stage,hint);
+      if(!stage.isConnected){
+        stage.append(printOf(image),layer,button);field.append(stage,hint);
         sky.classList.add('kiln');
       }
       if(!renderer&&!reduce.matches&&!failed){
-        try{renderer=glaze(layer,photo)}catch{renderer=null}
+        let texture;
+        try{
+          texture=vessel(image,layer);
+          if(texture)renderer=glaze(layer,texture);
+        }catch{renderer=null}
+        finally{if(texture)texture.width=texture.height=0}
         failed=!renderer;
       }
       const still=reduce.matches||!renderer;
-      // The clipped museum photograph remains behind the animation through
-      // tab changes, context loss and iOS compositor surface recycling.
-      photo.hidden=false;layer.hidden=still;
+      layer.hidden=still;
       button.disabled=still;
       sky.classList.toggle('kiln-still',still);
     }
@@ -323,7 +342,12 @@ window.porcelainMotion=(()=>{
       const offset=close*(ramp(at,.51,.94)*3-.8);
       const set=(name,value)=>sky.style.setProperty('--jar-'+name,value.toFixed(4));
       set('centre',centre);set('close',close);set('offset',offset);
-      if(!renderer||reduce.matches)return;
+      sky.classList.toggle('jar-near',centre>.18);
+      if(!renderer||reduce.matches){
+        if(!reduce.matches&&Math.abs(at-goal)>.0001)request();
+        else last=0;
+        return;
+      }
       const progress=Math.min(1.06,Math.max(-.04,(at-.057)/1.187));
       let busy=false;
       for(let i=2;i<pools.length;i+=3){
@@ -344,7 +368,7 @@ window.porcelainMotion=(()=>{
       if(value===goal)return;
       const prior=goal;
       goal=value;
-      if(prior<-.75||goal>2.8||goal<-.85||prior>2.8){
+      if(Math.abs(goal-prior)>.85||prior<-.75||goal>2.8||goal<-.85||prior>2.8){
         pools.fill(0);force=true;
       }
       request();
@@ -394,7 +418,7 @@ window.porcelainMotion=(()=>{
       dead=true;
       controller.abort();view.disconnect();viewer.disconnect();cancelAnimationFrame(frame);
       renderer?.destroy();stage.remove();hint.remove();
-      sky.classList.remove('kiln','kiln-still');
+      sky.classList.remove('kiln','kiln-still','jar-near');
       for(const key of ['centre','close','offset'])sky.style.removeProperty('--jar-'+key);
     }};
   }

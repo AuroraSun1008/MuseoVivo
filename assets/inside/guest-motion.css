@@ -1,0 +1,102 @@
+/* The perforated end of the invitation becomes the spine of the guest list. */
+.guest-party {
+  --seal-size: clamp(36px, 4vw, 58px);
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: clamp(6px, .76vw, 12px);
+  padding-right: 12px;
+  background: #f4e7c9 url(paper-grain.svg);
+  background-blend-mode: soft-light;
+  box-shadow: inset 0 0 0 3px #f4e7c9, inset 0 0 0 4px #b58447a8, 0 2px 4px #5b331121;
+}
+.guest-stub {
+  display: block;
+  flex: none;
+  height: calc(var(--seal-size) + 16px);
+  aspect-ratio: 146/316;
+  background: #883125;
+  color: #ffe5a3;
+  -webkit-mask: radial-gradient(circle at left, transparent 1px, black 1.3px) left / 100% 5% repeat-y;
+  mask: radial-gradient(circle at left, transparent 1px, black 1.3px) left / 100% 5% repeat-y;
+  pointer-events: none;
+}
+.guest-stub svg { display: block; height: 100%; width: auto }
+.guest-party .chosen-head {
+  width: var(--seal-size);
+  min-width: 0;
+  border-radius: 50%;
+  background: #fffae8;
+  outline-offset: 3px;
+}
+.guest-party .chosen-head::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1px dashed #8a3527b8;
+  box-shadow: 0 0 0 1px #fff9e080;
+}
+.guest-party .chosen-head .face { display: block; transform: scale(.91) }
+.guest-party .chosen-head > span:last-child { right: -4px; top: -3px }
+@media (max-width: 540px) {
+  .guest-party { --seal-size: clamp(36px, 10vw, 44px); gap: 9px; padding-right: 10px }
+}
+body:has(> .mv-flight:not([hidden]) .mv-tear) .guest-party .guest-stub {
+  opacity: .2;
+}
+.guest-stub.in-transit { visibility: hidden }
+.guest-flying, .guest-print {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10001;
+  pointer-events: none;
+  user-select: none;
+  transform-origin: center;
+}
+.guest-print {
+  display: grid;
+  place-items: center;
+  width: 100px;
+  height: 100px;
+  padding: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 1px 5px 9px #100a0359;
+}
+.guest-print > img { width: 92px; height: 92px; object-fit: contain }
+.guest-print > svg { width: 58%; height: 58% }
+#salon-clues .clue-rail [aria-pressed="true"] > span {
+  box-shadow: 0 1px 4px #34150054;
+  rotate: -3deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #salon-clues:not([hidden]) .clue-rail { animation: guest-deal .32s ease-out }
+  #salon-clues .clue-rail [data-clue] > span { transition: rotate .2s ease-out }
+
+  .mv-tear.guest-glint::before, .mv-tear.guest-glint::after {
+    content: "";
+    position: absolute;
+    width: 102%;
+    aspect-ratio: 1;
+    left: 45%;
+    top: -8%;
+    background: radial-gradient(closest-side, #fffce9, #ffdd7fa3 32%, transparent);
+    animation: guest-foil .92s ease-out both;
+    pointer-events: none;
+  }
+  .mv-tear.guest-glint::after {
+    background: #fffbdc;
+    clip-path: polygon(50% 0, 55% 43%, 88% 50%, 55% 57%, 50% 100%, 45% 57%, 12% 50%, 45% 43%);
+  }
+}
+@keyframes guest-foil {
+  0% { opacity: 0; transform: scale(.25) rotate(-16deg) }
+  32% { opacity: 1; transform: scale(1) rotate(0deg) }
+  100% { opacity: 0; transform: scale(.26) rotate(18deg) }
+}
+@keyframes guest-deal {
+  from { opacity: .3; translate: 0 10px }
+  to { opacity: 1; translate: 0 0 }
+}

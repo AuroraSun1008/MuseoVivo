@@ -33,7 +33,7 @@ const write = (key,value) => {try{localStorage.setItem('mv1-'+key,JSON.stringify
 // One choice controls the canvas loops, scroll choreography and CSS together.
 const systemMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const motion=window.galleryMotion=new EventTarget();
-let fullMotion=read('fullMotion',true);
+let fullMotion=read('fullMotion',false);
 const originalQueries=new Map();
 function syncMotion(stylesOnly=false){
  const override=fullMotion&&systemMotion.matches;
@@ -63,7 +63,7 @@ function finishMotionStyles(){
 }
 document.addEventListener('DOMContentLoaded',finishMotionStyles,{once:true});
 window.addEventListener('load',finishMotionStyles,{once:true});
-systemMotion.addEventListener('change',()=>{syncMotion();updateHeader()});
+systemMotion.addEventListener('change',()=>{syncMotion();updateHeader();measure();schedule()});
 let lang = read('lang',1)===0 ? 0 : 1;
 const t = (zh,en) => lang ? en : zh;
 const l = x => x[lang];
@@ -155,7 +155,7 @@ function chapter(i){
  if(i===2)setMode('table');
  if(i===0&&rosterReturn)setMode(experience);
  if(i===0&&scrollY<floor&&!motion.matches&&innerWidth<=850)return playConnection();
- if(scrollY<floor&&!motion.matches)cinematicScroll(i===0?floor*1.63:$('#artists').getBoundingClientRect().top+scrollY,i===0?1680:2260);
+ if(scrollY<floor&&!motion.matches)cinematicScroll(i===0?floor*1.63:$('#artists').getBoundingClientRect().top+scrollY,i===0?2180:2260);
  else go('artists');
 }
 function setMode(kind,position=''){
@@ -225,12 +225,11 @@ function randomGroup(){
 function drawGuests(){
  const cast=kind=>groups[kind].map(id=>`<button class="cast-member" data-profile="${id}" title="${l(PEOPLE[id].full)}">${face(id)}<span>${l(PEOPLE[id].name)}</span></button>`).join('');
  $$('.cast').forEach(el=>el.innerHTML=cast('walk'));
- $('#present').innerHTML=cast('table');
- $('#tableGuests').innerHTML=groups.table.map((id,i)=>`<button data-profile="${id}" class="table-person" style="--order:${i}" aria-label="${l(PEOPLE[id].full)}">${face(id)}<img class="served" src="assets/scene/cup.webp" alt=""></button>`).join('');
+ salonRoom.seat();
  window.renderClueShelf?.();
 }
 function markSpeaker(id,speaker){
- const target=id==='salon'?'#tableGuests, #present':`[data-cast="${id}"]`;
+ const target=id==='salon'?'#tableGuests':`[data-cast="${id}"]`;
  $$(target).forEach(el=>$$('[data-profile]',el).forEach(p=>p.classList.toggle('speaking',p.dataset.profile===speaker)));
 }
 function pour(){
@@ -239,7 +238,7 @@ function pour(){
  if(!served)return;
  $$('.served').forEach((el,i)=>{
   if(motion.matches)return;
-  const a=$('.o0').getBoundingClientRect(),b=el.getBoundingClientRect();
+  const a=$('#salon [data-topic="0"]').getBoundingClientRect(),b=el.getBoundingClientRect();
   const x=a.left+a.width*.48-b.left,y=a.top+a.height*.46-b.top;
   el.animate([{transform:`translate(${x}px,${y}px) scale(1.6) rotate(14deg)`,opacity:0},{opacity:1,transform:`translate(${x*.5}px,${y*.38-60}px) rotate(-15deg)`,offset:.55},{transform:'none',opacity:1}],{duration:840,delay:i*130,fill:'backwards',easing:'ease-in-out'});
  });
@@ -257,25 +256,10 @@ function sentenceButton(index){
  const label=t('收藏一句','Save a line');
  return `<button type="button" class="save-line" ${index===undefined?'data-view="sentence"':'data-sentence="'+index+'"'} aria-label="${label}" title="${label}">${icon('save')}<span>${label}</span></button>`;
 }
-function salon(){
- $('#salon').innerHTML=`<div class="tableau">
- <div class="still"><img loading="lazy" src="assets/scene/salon.webp" alt="${t('烛光下的咖啡、信笺与手机','A coffee, letter and phone by candlelight')}">
-  ${topicData.map((d,i)=>`<button class="object o${i}" data-topic="${i}"><span>${icon('star')}${l(d.label)}</span></button>`).join('')}
- </div>
- <div id="tableGuests"></div><div class="salon-title"><h2>${t('围桌漫谈','Table talk')}</h2><p>${t('轻点桌上的物件，选个话题。','Pick an object to start a conversation.')}</p></div>
- </div>
- <div class="seat paper"><div class="discuss">
-   <div class="study-title"><h2>${t('会客厅','The salon')}</h2>${saveBtn('salon')}</div>
-   <div class="guests"><div id="present"></div><button class="sub-btn" data-change="table">${t("换人","Change")}</button></div>
-   <div id="salon-clues"></div>
-   ${conversation('salon')}
-   <div class="cv-links"><button data-studio="clues">${t('递给同行者一条线索','Give a guest a clue')} ↗</button><button data-studio="wall">${t('去布展','Arrange my show')} →</button></div>
-   <div class="bottom-line"><button id="clearChat" class="sub-btn">${t('另起话题','New conversation')}</button>${goBtn('lobby',t('回到序厅','Back to lobby')+icon('up'),'text-btn')}</div>
- </div></div>`;
-}
 function conversation(id){
- return `<div class="dialogue" data-chat="${id}">
-  <div class="transcript" tabindex="0" role="log" aria-live="polite"></div>
+ const log='<div class="transcript" tabindex="0" role="log" aria-live="polite"></div>';
+ return `<div class="dialogue" ${id==='salon'?'':'data-chat="'+id+'"'}>
+  ${id==='salon'?salonRoom.history(log):log}
   <div class="cloud-option">${vision.disclosure(id)}</div>
   <label class="reply-to">${t('提问对象','Ask')}<select aria-label="${t('提问对象','Ask whom?')}" data-audience="${id}"></select></label>
   <form class="ask" data-ask="${id}">
@@ -288,7 +272,7 @@ function render(){
  updateHeader();people();
  $('#exhibit').innerHTML=artists.map(room).join('');
  window.workshelf?.render();
- salon();refreshChats();recap();measure();inside.reconnect();
+ salonRoom.render();refreshChats();recap();measure();inside.reconnect();
 }
 function keyOf(id,n=point[id]??0){const spot=n===3?ART[id]?.spots[3]:null;return [id,n,...(spot?[spot.x,spot.y]:[]),...party(id)].join('/')}
 function getThread(id,n=point[id]??0){
@@ -363,7 +347,7 @@ function displayChat(id,scrollEnd=false){
  else log.scrollTop=0;
  const save=$(`[data-save="${id}"]`);save.disabled=!!(th.busy||waiting||!lines.length);
  save.classList.toggle('saved',notes.some(n=>n.token===token(id)));
- if(id==='salon'){$('#clearChat').disabled=!!th.busy;markSpeaker(id,th.busy)}else inside.chat(id);
+ if(id==='salon'){$('#clearChat').disabled=!!th.busy;salonRoom.update(th)}else inside.chat(id);
 }
 function refreshChats(){
  drawGuests();inside.cast();
@@ -388,20 +372,9 @@ function detail(id,n,automatic=false,followAI=false){
 function topic(n){
  const th=getThread('salon');
  if(th.busy){toast(t('等对方说完再问吧。','Please wait for the reply.'));return}
- if(n===0)pour();th.draft=l(topicData[n].q);
- if(staticGallery){submit('salon');return}
- const field=$('#salon input');field.value=th.draft;
- clearTimeout(topicTimer);
- const touch=matchMedia('(pointer:coarse)').matches;
- if(!touch)field.focus({preventScroll:true});
- field.setSelectionRange(0,0);
- if(field.getBoundingClientRect().bottom>innerHeight){
-  const y=scrollY;
-  topicTimer=setTimeout(()=>{
-   if(Math.abs(scrollY-y)<2&&field.isConnected&&field.value===th.draft)
-    field.scrollIntoView({block:'end',behavior:motion.matches?'instant':'smooth'});
-  },n===0&&served&&!motion.matches?1120:0);
- }
+ if(n===0&&!served)pour();
+ // A prop opens a written exchange. A visitor's unsent question stays put.
+ submit('salon',topicData[n]);
 }
 function contextFor(id,language){
  const a=ART[id];
@@ -411,8 +384,8 @@ function contextFor(id,language){
    medium:a.medium||'',source:a.museum[language],observation:g.observation?.[language]||g.label[language],
    note:readingRoom.source(a)?.fact[language]||a.description?.[language]||''}};
 }
-async function submit(id){
- const th=getThread(id),prompt=th.draft.trim();
+async function submit(id,scripted=null){
+ const th=getThread(id),prompt=scripted?l(scripted.q):th.draft.trim();
  if(th.busy||!prompt){if(!prompt)$(`[data-chat="${id}"] input`).focus();return}
  if(th.guideBusy?.[lang])return;
  if(vision.personal(id)&&vision.configured&&!vision.allow(id))return;
@@ -420,11 +393,12 @@ async function submit(id){
  const titles=initialLines(id),k=keyOf(id),context=contextFor(id,language);
  const detailName=id==='salon'?'':ART[id].spots[point[id]].label[language];
  const update=()=>{if((id==='salon'||ART[id])&&keyOf(id)===k)displayChat(id,true)};
- th.draft='';th.error='';
+ if(!scripted)th.draft='';
+ th.error='';
  if(!th.lines.length)th.opening=titles.slice();
  th.lines.push({speaker:'user',text:prompt,to:th.to||''});
  const start=th.lines.length;
- if(vision.permitted(id)){
+ if(!scripted&&vision.permitted(id)){
   th.busy=selected[0];update();
   try{
    const answers=await vision.lines(id,selected,language,prompt,titles.concat(th.lines.slice(0,-1)));
@@ -443,9 +417,9 @@ async function submit(id){
   }
  }
  for(const person of selected){
-  th.busy=person;update();
+  if(!scripted){th.busy=person;update()}
   let text='',provider='local';
-  if(live){
+  if(!scripted&&live){
    try{
     const history=titles.concat(th.lines).slice(-8);
     const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},
@@ -457,7 +431,7 @@ async function submit(id){
   if(!text&&topic){
    provider='written';
    text=(modernReadings.table[person]?.[topicData.indexOf(topic)]||topic.answers[originals.indexOf(person)]||GUESTS[person]?.reading||biographies[person].reading)[language];
-   th.error=['本轮为预写对话。','This is a scripted exchange.'][language];
+   if(!scripted)th.error=['本轮为预写对话。','This is a scripted exchange.'][language];
   }
   if(!text){
    th.error=['未能连接本机 AI。可先点画中细节或会客厅的物件，体验预写对话。','Local AI unavailable. Select a painting detail or a salon object for a scripted exchange.'][language];
@@ -520,14 +494,14 @@ function about(){
 function guide(){
  const steps=[
   [t('从序厅进入','Begin in the lobby'),t('选「艺术家」浏览全部同行者，或选「结伴看展」挑几位一起逛展。','Choose The artists to browse everyone, or Gallery walk to pick a few companions for a tour.')],
-  [t('在作品前停下','Stop in front of a work'),t('点一幅画，再点画上的光、树或影子。每位同行者会从自己的角度解读你点到的地方。','Open a painting, then tap a light, tree or shadow in it. Each companion reads that spot from their own angle.')],
+  [t('在作品前停下','Stop in front of a work'),t('打开作品后，镜头会跟着同行者的讲解自动放大三处细节，再退回全貌。点暂停可以多看一会儿，点画面可自由探索。','Open a work for a guided tour of three details and a return to the whole. Pause to linger or tap the image to explore on your own.')],
   [t('向他们提问','Ask them'),t('写下你的问题；也可以用「我是什么意思？」引用一句话继续追问。','Type a question, or use What do you mean? to quote a line and follow up.')],
-  [t('听他们说话','Listen'),t('开启朗读后，每位同行者都有自己的声音、语速和语调。','With reading on, each companion has their own voice, pace and tone.')],
+  [t('听他们说话','Listen'),t('同行者会依次解说。点喇叭可切换为只看字幕。选「AI 连讲」后，余下的鉴赏点也会请求 AI 解读，额度不足时自动用预写导赏。','Companions take turns speaking. Use the speaker for captions only. AI tour requests live readings for the remaining stops, with written notes if the quota runs out.')],
   [t('留下一句','Keep a line'),t('点书签保存一句话或整段对话，之后在「漫游手记」里阅读、复制或下载。','Use a bookmark to keep a line or a whole conversation, then read, copy or download it in My journal.')],
   [t('找到其他作品','Find other works'),t('按关键词或颜色找馆藏，也可以上传自己的作品。点「AI 看作品」授权后，可和同行者讨论构图、身体、欲望或观看关系。','Search by keyword or colour, or upload your own art. Choose Ask AI and allow access to discuss form, the body, desire or the viewer’s gaze.')],
   [t('做自己的展览','Curate your show'),t('看过详情或收藏的作品都可以在会客厅递给同行者。想把作品挂到自己的展墙上，点「收藏」再选「展出」。','Share viewed or saved works with guests in the salon. To put a work on your own wall, choose Save and then Exhibit.')],
   [t('拼合工坊','Puzzle studio'),t('按纹饰与轮廓拼合六块碎片，读解锁的手记。','Join six fragments along the patterns and contours to unlock a note.')],
-  [t('围坐漫谈','Table talk'),t('「围桌漫谈」最多可以请三位同行者入座，适合就一个话题展开讨论。','Table talk seats up to three companions around one topic.')]
+  [t('围坐漫谈','Table talk'),t('请一至三位艺术家入座。点桌上物件开启话题，打开线索匣递出作品细节，也可以直接提问。点「对话记录」回看和收藏。','Seat up to three artists. Pick a tabletop object, share a detail from Clues or ask a question. Open History to revisit and save the exchange.')]
  ];
  panel(t('新手引导','Quick tour'),`<button class="ts-button" data-replay-tour>${t('从选择艺术家开始','Start with the artists')} →</button>
  <h3 class="tour-heading">${t('功能索引','Feature index')}</h3>
@@ -635,9 +609,8 @@ function paint(){
  const act=areas.filter(a=>a.top<=y+floor*.12).at(-1)?.el||$('#lobby');
  active=act.id||act.parentElement.id;
  const section=active;
- const onPaper=act.matches('.paper')||active==='salon'&&(innerWidth>850||$('.seat').getBoundingClientRect().top<floor*.1);
+ const onPaper=act.matches('.paper');
  $('#header').classList.toggle('dark',onPaper);
- $('#header').classList.toggle('half',section==='salon'&&innerWidth>850);
  const mark=(el,v)=>v?el.setAttribute('aria-current','location'):el.removeAttribute('aria-current');
  $$('#nav button').forEach(el=>mark(el,el.dataset.go===section));
  currentArt=inside.active?inside.id:'';
@@ -848,8 +821,8 @@ function playConnection(){
  const origin=scrollY,start=performance.now();
  function tick(now){
   const elapsed=now-start;
-  const approach=smooth(elapsed/1480),exit=smooth((elapsed-1870)/1290);
-  scrollTo(0,origin*(1-approach)+floor*(.88*approach+.75*exit));
+  const approach=smooth(elapsed/1360),tip=smooth((elapsed-1570)/500),exit=smooth((elapsed-2190)/970);
+  scrollTo(0,origin*(1-approach)+floor*(.88*approach+.18*tip+.57*exit));
   scrollJob=elapsed<3160?requestAnimationFrame(tick):0;
  }
  scrollJob=requestAnimationFrame(tick);
@@ -902,6 +875,8 @@ document.addEventListener('click',e=>{
 const smooth=n=>{n=clamp(n);return n*n*(3-2*n)};
 let edges=[],lastY=-1,wipe=0;
 const sp=$('#spine'),stage=$('.stage'),door=$('.door');
+const silhouettes=$$('.stage .figure'),brass=$('#keyButton');
+let viewX=.5,viewY=.5,irisX=0,irisY=0;
 function mapIndex(){
  edges=[$('.hero-copy h1'),...$$('.chapter-list button')].map((el,i)=>{
   el.style.transform='none';
@@ -928,18 +903,30 @@ function stageEffect(y){
  if(y===lastY)return;
  lastY=y;
  // Keep the index in one piece as it docks along the left edge.
- const compact=w<=850,phase=short||compact?0:smooth(unit/.46);
+ const compact=w<=850;
  for(const {el,dx,dy,scale} of edges){
+  const phase=short||compact?0:smooth((unit-(el.tagName==='BUTTON'?.018:0))/.49);
   el.style.transform=`translate3d(${phase*dx}px,${phase*dy}px,0) scale(${1+phase*(scale-1)})`;
-  const fade=compact?smooth(unit/.28):smooth((unit-.54)/.05);
-  const crossing=el.tagName==='BUTTON'&&!compact?smooth((unit-.04)/.105)*(1-smooth((unit-.34)/.11)):0;
-  el.style.opacity=short?'1':String((1-fade)*(1-crossing));
+  el.style.opacity=short?'1':compact?String(1-smooth(unit/.28)):unit>.575?'0':'1';
  }
+ const cross=compact||short?0:smooth(unit/.27)*(1-smooth((unit-.58)/.29));
+ stage.style.setProperty('--index-shade',cross);
+ const trace=smooth((unit-.715)/.25);
+ const lit=short?0:smooth((unit-.72)/.12)*(1-smooth((unit-.90)/.17));
+ silhouettes.forEach(el=>el.classList.toggle('rim',lit>0));
+ stage.style.setProperty('--ray-start',(85-trace*129)+'%');
+ stage.style.setProperty('--lit',lit);
+ stage.style.setProperty('--key-lit',short?0:smooth((unit-1.16)/.125));
+ // Hold the brush tip in frame until the glint leaves it, even in portrait.
+ viewX=w<=h?.393+.297*smooth((unit-1.14)/.36):.5;
+ viewY=.18+.32*smooth((unit-1.14)/.36);
+ stage.style.setProperty('--view-x',viewX*100+'%');
+ stage.style.setProperty('--view-y',viewY*100+'%');
  const p=short?0:meet;
  stage.style.setProperty('--z',short?0:z);
  stage.style.setProperty('--meet',p);
  stage.style.setProperty('--second',short?0:arrive);
- $('.hero-copy').inert=!short&&unit>(compact?.245:.121);
+ $('.hero-copy').inert=!short&&unit>(compact?.245:.575);
  $('.hero-bottom').inert=!short&&unit>.32;
  $('#playMotion').hidden=!short&&unit>.26;
  $('#playMotion').style.opacity=short?'1':1-smooth(unit/.26);
@@ -948,34 +935,58 @@ function stageEffect(y){
  stage.style.setProperty('--travel',tx);
  window.keyProgress=tx;
  wipe=short?0:clamp((unit-.88)/.57);
+ const pull=smooth((unit-.88)/.18)*(1-smooth((unit-1.08)/.28));
+ irisX=w*(.50-.09*pull);irisY=h*(.465-.15*pull);
  if(wipe<=0||wipe>=1){door.style.clipPath='none';door.style.visibility=wipe?'visible':'hidden'}
  else{
   door.style.visibility='visible';
   const r=Math.hypot(w,h)*.59*wipe;
-  door.style.clipPath='polygon('+rim.map(([x,y,a])=>`${(w/2+x*r*a).toFixed(1)}px ${(h*.465+y*r*a).toFixed(1)}px`).join(',')+')';
+  door.style.clipPath='polygon('+rim.map(([x,y,a])=>`${(irisX+x*r*a).toFixed(1)}px ${(irisY+y*r*a).toFixed(1)}px`).join(',')+')';
  }
 }
+// A single trail ties the two paintings to the key. Every point is reversible on scroll.
 function drawBurst(w,h,time){
  const p=scrollY/floor;
- if(p<.72||p>1.48)return;
- const X=w*.50,Y=h*.465,d=Math.hypot(w,h),a=smooth((p-.73)/.18)*(1-smooth((p-.915)/.26));
+ if(p<.72||p>1.36)return;
+ const X=w*.5,Y=h*.465,d=Math.hypot(w,h),radius=d*.59*wipe;
+ const peak=Math.sin(wipe*Math.PI);
  ctx.save();ctx.globalCompositeOperation='lighter';
- if(a>.001){
-  const size=d*.18*a;
-  const glow=ctx.createRadialGradient(X,Y,0,X,Y,size);
-  glow.addColorStop(0,'white');glow.addColorStop(.115,'#fffadc');glow.addColorStop(.32,'#ffefd264');glow.addColorStop(1,'#ffe8be00');
-  ctx.fillStyle=glow;ctx.fillRect(X-size,Y-size,2*size,2*size);
- }
- const radius=d*.59*wipe,peak=Math.sin(wipe*Math.PI);
- for(let i=0;i<rim.length;i++){
-  const [x,y,k]=rim[i],n=rim[(i+1)%rim.length];
-  ctx.beginPath();ctx.moveTo(X+x*radius*k,Y+y*radius*k);ctx.lineTo(X+n[0]*radius*n[2],Y+n[1]*radius*n[2]);
-  ctx.strokeStyle='rgba(255,245,212,'+peak+')';ctx.lineWidth=1+Math.random()*3;ctx.stroke();
-  for(let j=0;j<9;j++){
-   const r=k*radius+(Math.random()-.5)*(14+35*peak),size=Math.random()*2.9;
-   ctx.fillStyle='rgba(255,246,231,'+(peak*Math.random()+a*.35)+')';
-   ctx.fillRect(X+x*r+(Math.random()-.5)*13,Y+y*r+(Math.random()-.5)*13,size,size);
+ if(peak>0){
+  ctx.beginPath();
+  for(const [x,y,k] of rim)ctx.lineTo(irisX+x*radius*k,irisY+y*radius*k);
+  ctx.closePath();ctx.strokeStyle='rgba(255,243,210,'+peak+')';ctx.lineWidth=1.6;ctx.stroke();
+  ctx.fillStyle='rgba(255,245,201,'+peak*.85+')';
+  for(let i=0;i<rim.length;i++){
+   const [x,y,k]=rim[i],r=k*radius+Math.sin(i*77+time*.001)*16;
+   ctx.fillRect(irisX+x*r,irisY+y*r,1+i%2,1+i%2);
   }
+ }
+ const box=door.firstElementChild.getBoundingClientRect(),key=brass.getBoundingClientRect();
+ const fit=Math.max(box.width/1672,box.height/941);
+ const penX=box.left+box.width*viewX+(700-1672*viewX)*fit;
+ const penY=box.top+box.height*viewY+(226-941*viewY)*fit;
+ const endX=key.left+key.width*.5,endY=key.top+key.height*.5;
+ const where=q=>{
+  const first=smooth((q-.881)/.166),next=smooth((q-1.07)/.15);
+  return [X+(penX-X)*first+(endX-penX)*next,
+   Y+(penY-Y)*first+(endY-penY)*next-4*next*(1-next)*Math.min(80,h*.085)];
+ };
+ const light=smooth((p-.73)/.155)*(1-smooth((p-1.21)/.15));
+ if(light>0){
+  const [lx,ly]=where(p);
+  const size=Math.min(320,d*(.039+.119*(1-smooth((p-.894)/.132))))*light;
+  const glow=ctx.createRadialGradient(lx,ly,0,lx,ly,size);
+  glow.addColorStop(0,'white');glow.addColorStop(.066,'#fffadc');glow.addColorStop(.29,'#ffd49773');glow.addColorStop(1,'#ffe8be00');
+  ctx.fillStyle=glow;ctx.fillRect(lx-size,ly-size,2*size,2*size);
+  for(let i=0;i<25;i++){
+   ctx.globalAlpha=(1-i/25)*light;ctx.strokeStyle='#ffe2ac';ctx.lineWidth=2-i/14;
+   ctx.beginPath();ctx.moveTo(...where(p-i*.004));ctx.lineTo(...where(p-(i+1)*.004));ctx.stroke();
+  }
+  ctx.globalAlpha=light;
+  const r=(18+Math.sin(time*.003)*2)*light;
+  ctx.translate(lx,ly);ctx.fillStyle='#fff8c8';ctx.beginPath();ctx.moveTo(0,-r*1.6);
+  for(let i=0;i<4;i++){ctx.quadraticCurveTo(1,-1,r,0);ctx.rotate(Math.PI/2)}
+  ctx.fill();
  }
  ctx.restore();
 }
@@ -1019,6 +1030,9 @@ function openingPose(time){
  copy.style.visibility=phase<.34?'hidden':'';
  copy.style.opacity=smooth((phase-.34)/.66);
  const peak=smooth((time-openAt-620)/290)*(1-smooth((time-openAt-1110)/410));
+ stage.style.setProperty('--lit',peak*.8);
+ stage.style.setProperty('--ray-start',(85-129*smooth((time-openAt-620)/700))+'%');
+ silhouettes.forEach(el=>el.classList.toggle('rim',peak>0));
  if(peak>0){
   const X=canvas.width/2,Y=canvas.height*.465,R=canvas.width*.29*peak;
   const glow=ctx.createRadialGradient(X,Y,0,X,Y,R);

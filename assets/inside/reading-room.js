@@ -270,8 +270,8 @@ const readingRoom=(()=>{
   if(objectKind(m))return objectSpots(m);
   const path=paths[kind(m)],spots=samplePainting(img);
   spots.forEach((s,i)=>{
-   const {place,here,there,side,delta,edge,clear}=s.reading;
-   const focus=[['明暗','Light'],['色调','Color'],['疏密','Density']][i];
+   const {place,here,there,side,delta,edge,clear,relative,axis}=s.reading;
+   const focus=[['视觉重心','Focus'],['空间层次','Depth'],['线条与节奏','Rhythm']][i];
    s.label=[place[0]+' · '+focus[0],focus[1]+' · '+place[1]];
    if(!clear){s.question=path[i+1];return}
    const cue=[
@@ -283,6 +283,20 @@ const readingRoom=(()=>{
      ['从这里的'+here[0]+'移到'+side[0]+'，细节对比的变化让视线在哪里停下？','Move from this '+here[1]+' to the area '+side[1]+'. Where does changing contrast slow your eye?']
    ];
    s.question=cue[i];
+   if(i===0&&Math.abs(relative)>25){
+    const brighter=relative>0;
+    s.observation=[place[0]+'这一带比全幅的平均明暗'+(brighter?'亮':'暗')+'。试着眯眼看，哪些部分会和它连成一块？',
+     'This area near the '+place[1]+' is '+(brighter?'lighter':'darker')+' than the image on average. Squint. What merges with it?'];
+   }
+   if(i===1&&['ink','line','photo','print'].includes(kind(m)))s.question=path[2];
+   if(i===2){
+    const horizontal=axis>0;
+    if(Math.abs(axis)>.16&&edge>2){
+     s.observation=[place[0]+'这一小片，'+(horizontal?'横':'竖')+'向的边缘更明显。沿着它们移动，在哪里得换方向？',
+      'Near the '+place[1]+', '+(horizontal?'horizontal':'vertical')+' edges stand out. Follow them. Where do you need to turn?'];
+    }
+    s.question=path[3];
+   }
   });
   return spots;
  }
@@ -321,12 +335,14 @@ const readingRoom=(()=>{
   if(local)return l(local);
   if(lookingNotes[id]&&n<3)return l(lookingNotes[id]);
   const r=art.spots[n]?.reading;
-  if(!r?.clear)return l(paths[kind(art)][0]);
+  if(!r?.clear)return l(art.spots[n].question);
   const {here,there,side,delta,edge,place}=r;
-  if(n===2&&edge>3)return t(
+  if(n===2&&edge<=3)return t('从'+place[0]+'慢慢退回全幅。如果近看时的小痕迹先消失，记住最后还看得清的那条边。它决定了远看时形状能不能立住。','Step back from the '+place[1]+'. As small marks fade, notice which edge survives. That is what holds this shape together at a distance.');
+  if(n===2)return t(
    '从'+place[0]+'的'+here[0]+'朝'+side[0]+'看。细节对比强的一侧，眼睛容易逐个辨认，柔和的一侧则更容易一眼扫过。疏密就这样控制了我们看一幅作品的速度。',
    'Move from the '+here[1]+' near the '+place[1]+' toward the area '+side[1]+'. Stronger contrasts let you pick out individual marks while softer ones invite a quick sweep. That change of pace gives the work rhythm.');
-  if(n===1&&here[0]!==there[0])return t(
+  if(n===1&&(here[0]===there[0]||kind(art)!=='painting'))return t('比较'+place[0]+'和它'+side[0]+'的两处边缘。清楚的一边常常显得离我们更近。假如把它们处理得一样清晰，前后关系还看得出来吗？','Compare the edge near the '+place[1]+' with another '+side[1]+'. A sharper edge often feels nearer. Would you still sense the distance if both were equally clear?');
+  if(n===1)return t(
    '暂时挡住'+side[0]+'的'+there[0]+'，再看'+place[0]+'的'+here[0]+'。如果它一下子没那么显眼了，刚才吸引你的就有两种颜色相互衬托的功劳。换一幅画，也可以用这个办法找出容易被忽略的配色。',
    'Cover the '+there[1]+' '+side[1]+' and look again at the '+here[1]+' near the '+place[1]+'. If it loses intensity, its neighbor was doing part of the work. Try this with a quiet supporting color in another picture.');
   if(delta>=15)return t(
@@ -374,11 +390,11 @@ const detailReadings={
   ['从肩膀沿手臂看向下巴，注意亮面怎样换方向。身体没有真的转动，几个朝向不同的面却让你感到它在扭。','Follow the arm from shoulder to chin. The lit planes change direction. The bronze stays still while the body seems to twist.'],
   ['把膝盖看成支点，再看上面压下来的身体。脚下有支撑，躯干仍向前倾，沉思就带上了肌肉的紧张感。','Read the knee as a support for the leaning torso. With the body braced yet pitched forward, thought takes on muscular tension.']],
  cma_132819:[
-  ['比较鞍具的边和垂下的釉色。一条线交代东西安放在哪里，另一条让你感到重力。表面也有自己的动势。','Compare the edge of the saddle with the descending glaze. One fixes an object in place, the other lets you feel gravity. The surface has its own motion.'],
+  ['顺着鞍具的下沿看，它横跨在前腿和后腿之间。马颈斜向前探，鞍具却把视线稳在背上，让人想到它还能承受骑手的重量。','Trace the lower edge of the saddle between the legs. The neck reaches forward while the saddle steadies the back, inviting you to imagine the weight of a rider.'],
   ['只看蹄子接触地面的几处，再抬眼看马颈。底下越稳，向前探出的姿态越像是克制住的一步。','Look at the hoof contacts, then the neck. The steadier the footing looks, the more the forward reach feels like a step held back.']],
  cma_137198:[
-  ['只看蓝线之间剩下的白。它们把密集的纹饰分成一组组，眼睛才有机会看清每一组怎么接下去。','Isolate the white between blue lines. It separates dense ornament into groups so the eye can follow how each leads to the next.'],
-  ['沿下腹的一圈纹样看到侧边。照片里纹样越往边上越挤，正提示罐身转向了背面。平面的图案给了你立体的线索。','Follow the lower band sideways. Its apparent compression at the edge tells you the jar turns away. Flat decoration gives a clue to volume.']],
+  ['正面的花纹舒展开，两侧的纹样却像被挤窄了。顺着它们想象看不见的另一面，罐腹的圆度就出来了。','The ornament spreads out at the front and appears squeezed at the sides. Follow it around the unseen back to sense the roundness of the jar.'],
+  ['把下腹的一圈纹样遮住，再放开。横向的分界把宽腹和窄足分开，让眼睛读出器身收紧的过程。','Hide the lower band, then uncover it. The horizontal division separates the wide belly from the narrow foot and makes the taper easier to follow.']],
  cma_138689:[
   ['把盖与器身的接缝同纹带相比。它们都横着走，一条用于开合，一条组织装饰。用途也参与了图案的节奏。','Compare the lid seam with a horizontal band. One allows opening, the other organizes ornament. Function joins the visual rhythm.'],
   ['用手指沿凸棱划一下，再看左右鸟纹。凸棱像一条对折线，把繁密的形状整理成容易辨认的两半。','Trace the ridge between birds. Like a fold in paper, it organizes intricate forms into two legible halves.']],
