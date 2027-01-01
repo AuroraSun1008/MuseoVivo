@@ -118,6 +118,10 @@
       if(index===-1){
         const stage=field.querySelector(jar?'.kiln-stage':'.atelier-stage');
         if(!stage)return;
+        // A study can start partway through a scroll transition.
+        stopScroll();
+        if(Math.abs(el.getBoundingClientRect().top)>1)
+          el.scrollIntoView({block:'start',behavior:'instant'});
         stage.append(mark);
         sky.classList.add('mv-observing');
         start.setAttribute('aria-expanded','true');
@@ -137,6 +141,10 @@
     sky.addEventListener('keydown',e=>{
       if(e.key==='Escape' && index>=0){e.stopPropagation();close()}
     });
+    // A chapter jump can skip the final frame of this scene.
+    new IntersectionObserver(([entry])=>{
+      if(index>=0 && !entry.isIntersecting && (el.getBoundingClientRect().bottom<=0 || el.getBoundingClientRect().top>=innerHeight))close(false);
+    }).observe(el);
     return local=>{if(local<-.35||local>.29)close(false)};
   }
 

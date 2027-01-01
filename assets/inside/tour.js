@@ -27,6 +27,7 @@
  tip.innerHTML='<div class="lit"></div><article><strong></strong><p></p><footer><button type="button"></button><button type="button"></button></footer><svg viewBox="0 0 18 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 0V28" stroke-dasharray="4 3"/><path d="M2 21L9 29L16 21"/></svg></article>';
  const box=tip.querySelector('article'),lit=tip.firstChild,[skip,ok]=tip.querySelectorAll('button');
  let seen=read('walkTipsV2',{}),timer,current,step;
+ let coverPrompt=null;
  function accept(){
   if(step){seen[step]=true;write('walkTipsV2',seen)}
  }
@@ -35,6 +36,7 @@
   if(inside.active)inside.leave(true);
   if(['wall','clues','play'].includes(key))return curator.open(key);
   if(key==='classical'){
+   coverPrompt=null;
    delete seen.skip;
    for(const k of ['firstWork','detail','talk','jury'])delete seen[k];
    write('walkTipsV2',seen);
@@ -63,6 +65,8 @@
    if(id==='start'&&!seen.company)continue;
    for(const el of document.querySelectorAll(selector)){
     const r=el.getBoundingClientRect(),w=innerWidth,h=innerHeight;
+    if(id==='open'&&coverPrompt&&coverPrompt!==el)continue;
+    if(el.closest('.mv-observing'))continue;
     if(!r.width||!r.height||r.bottom<62||r.top>h-30||r.right<20||r.left>w-20)continue;
     if(el.checkVisibility&&!el.checkVisibility({opacityProperty:true,visibilityProperty:true}))continue;
     if(id==='firstWork'&&el.matches('.follow-eye')&&Number(getComputedStyle(el.parentElement).opacity)<.55)continue;
@@ -92,6 +96,7 @@
     box.style.left=left+'px';box.style.top=(below?bottom+42:y-42-bh)+'px';
     Object.assign(lit.style,{left:x-6+'px',top:y-6+'px',width:right-x+12+'px',height:bottom-y+12+'px'});
     document.body.classList.toggle('explaining-ticket',id==='ticket');
+    if(id==='open'||id==='firstWork')coverPrompt=el;
     current=el;step=id;return;
    }
   }
@@ -117,7 +122,7 @@
   }
   if(e.target.closest('[data-tour-guide]')){hide();guide();return}
   if(e.target.closest('[data-replay-tour]')){
-   seen={};write('walkTipsV2',seen);jump('artists');return;
+   coverPrompt=null;seen={};write('walkTipsV2',seen);jump('artists');return;
   }
   const stop=e.target.closest('[data-tour-stop]');
   if(stop){
